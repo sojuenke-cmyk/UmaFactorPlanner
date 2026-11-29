@@ -48,7 +48,8 @@ public sealed class FactorNameMatcher(FactorCatalog factors, ITextRenderer rende
     }
 
     /// <summary>名前が確定した枠から、文字の形を覚える。</summary>
-    public void Learn(TextMask target, FactorDefinition factor)
+    /// <param name="replace">すでに上限まで覚えた文字も、古いものと入れ替えるか。</param>
+    public void Learn(TextMask target, FactorDefinition factor, bool replace = true)
     {
         var index = factors.Factors.Index().First(x => x.Item.Id == factor.Id).Index;
         var fitting = _masks.Value[index].Where(m => IsSimilarWidth(m, target)).ToArray();
@@ -60,7 +61,10 @@ public sealed class FactorNameMatcher(FactorCatalog factors, ITextRenderer rende
         var best = fitting.MaxBy(m => GetScore(target, factor.Name, m, FindVerticalShift(target, m)))!;
         foreach (var (character, left, right) in GetCharacters(target, factor.Name, best))
         {
-            glyphs.Add(character, target.Slice(left, right));
+            if (replace || glyphs.Get(character).Count < GlyphStore.Capacity)
+            {
+                glyphs.Add(character, target.Slice(left, right));
+            }
         }
     }
 

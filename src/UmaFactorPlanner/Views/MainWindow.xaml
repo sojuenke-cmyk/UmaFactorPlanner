@@ -3,24 +3,29 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:views="clr-namespace:UmaFactorPlanner.Views"
         xmlns:vm="clr-namespace:UmaFactorPlanner.ViewModels"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
-        Title="{Binding Title}"
-        Width="1100" Height="700">
-    <DockPanel Margin="16">
+        Title="{Binding Title}" FontFamily="BIZ UDPGothic, Meiryo"
+        Width="1280" Height="800">
+    <DockPanel Margin="8">
         <DockPanel DockPanel.Dock="Bottom" DataContext="{Binding ImageUpdate}">
             <Button DockPanel.Dock="Right" Margin="8,0,0,0" Padding="12,4"
                     Content="中断" Command="{Binding UpdateCancelCommand}" />
             <Button DockPanel.Dock="Right" Margin="8,0,0,0" Padding="12,4"
                     Content="不足画像を取得" Command="{Binding UpdateCommand}" />
-            <TextBlock DockPanel.Dock="Right" Margin="8,0,0,0" VerticalAlignment="Center">
+            <TextBlock DockPanel.Dock="Right" Margin="8,0,0,0" VerticalAlignment="Center" Visibility="{Binding Total, Converter={StaticResource HideEmpty}}">
                 <Run Text="{Binding Completed, Mode=OneWay}" /><Run Text=" / " /><Run Text="{Binding Total, Mode=OneWay}" />
             </TextBlock>
             <ProgressBar DockPanel.Dock="Right" Width="200" Height="12" VerticalAlignment="Center"
-                         Maximum="{Binding Total, Mode=OneWay}" Value="{Binding Completed, Mode=OneWay}" />
+                         Visibility="{Binding Total, Converter={StaticResource HideEmpty}}" Maximum="{Binding Total, Mode=OneWay}" Value="{Binding Completed, Mode=OneWay}" />
             <TextBlock VerticalAlignment="Center" Text="{Binding Message}" TextTrimming="CharacterEllipsis" />
         </DockPanel>
-        <TextBlock Text="{Binding Title}" FontSize="24" />
+        <TabControl Margin="0,0,0,8">
+            <TabItem Header="所持" Padding="16,4">
+                <views:OwnedView DataContext="{Binding Owned}" />
+            </TabItem>
+        </TabControl>
     </DockPanel>
 </Window>

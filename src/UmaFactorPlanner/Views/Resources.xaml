@@ -1,0 +1,36 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:core="clr-namespace:UmaFactorPlanner.Core.Factors;assembly=UmaFactorPlanner.Core"
+                    xmlns:views="clr-namespace:UmaFactorPlanner.Views">
+    <views:PathToImageConverter x:Key="PathToImage" />
+    <views:CellToImageConverter x:Key="CellToImage" />
+    <views:FactorColorConverter x:Key="FactorColor" />
+    <views:StarsConverter x:Key="Stars" />
+    <views:HideEmptyConverter x:Key="HideEmpty" />
+
+    <!-- 因子 1 つの表示 -->
+    <DataTemplate DataType="{x:Type core:Factor}">
+        <Border Margin="0,0,4,4" Padding="8,2" CornerRadius="4"
+                Background="{Binding Definition.Color, Converter={StaticResource FactorColor}}">
+            <StackPanel Orientation="Horizontal">
+                <StackPanel.Style>
+                    <Style TargetType="StackPanel">
+                        <Setter Property="TextElement.Foreground" Value="White" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Definition.Color}" Value="{x:Static core:FactorColor.White}">
+                                <Setter Property="TextElement.Foreground" Value="#5A3A1E" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </StackPanel.Style>
+                <TextBlock Text="{Binding Definition.Name}" />
+                <TextBlock Margin="6,0,0,0" Text="{Binding Stars, Converter={StaticResource Stars}}" />
+            </StackPanel>
+        </Border>
+    </DataTemplate>
+
+    <Style x:Key="CommandButton" TargetType="Button">
+        <Setter Property="Margin" Value="0,0,8,0" />
+        <Setter Property="Padding" Value="12,4" />
+    </Style>
+</ResourceDictionary>

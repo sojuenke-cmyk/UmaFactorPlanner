@@ -34,6 +34,8 @@ public partial class App : Application
         builder.Services.AddSingleton<FarmingCalculator>();
         builder.Services.AddSingleton(p => new UserDataStore(
             GetDataPath("user-data.json"), p.GetRequiredService<FactorCatalog>()));
+        builder.Services.AddSingleton<UserDataSession>();
+        builder.Services.AddSingleton<IDialogService, WpfDialogService>();
         builder.Services.AddSingleton<IImageLoader, WpfImageLoader>();
         builder.Services.AddSingleton<ITextRenderer, WpfTextRenderer>();
         builder.Services.AddSingleton(_ => new GlyphStore(GetDataPath("glyphs")));
@@ -45,6 +47,7 @@ public partial class App : Application
             GetDataPath("images"), p.GetRequiredService<CardCatalog>(), p.GetRequiredService<ImageSources>()));
         builder.Services.AddSingleton<CardImageDownloader>();
         builder.Services.AddSingleton<ImageUpdateViewModel>();
+        builder.Services.AddSingleton<OwnedViewModel>();
         builder.Services.AddSingleton<MainViewModel>();
         builder.Services.AddSingleton<MainWindow>();
         _host = builder.Build();
@@ -55,6 +58,7 @@ public partial class App : Application
         base.OnStartup(e);
         _host.Start();
         _host.Services.GetRequiredService<MainWindow>().Show();
+        _host.Services.GetRequiredService<OwnedViewModel>().LoadCommand.Execute(null);
 
         // 不足している画像を裏で取得する。すべて揃っていれば通信しない。
         _host.Services.GetRequiredService<ImageUpdateViewModel>().UpdateCommand.Execute(null);

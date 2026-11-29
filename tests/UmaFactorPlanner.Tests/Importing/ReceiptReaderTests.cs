@@ -10,8 +10,6 @@ public sealed class ReceiptReaderTests : IDisposable
 {
     private static readonly FactorCatalog Factors = FactorCatalog.LoadDefault();
 
-    private static readonly CachedRenderer Renderer = new();
-
     private static readonly Factor[][] Umas =
     [
         [Factor("根性", 2), Factor("ダート", 1), Factor("グッときて♪Chu", 2), Factor("有馬記念", 3), Factor("中距離の遺伝子", 2)],
@@ -26,7 +24,7 @@ public sealed class ReceiptReaderTests : IDisposable
 
     public ReceiptReaderTests()
     {
-        _matcher = new(Factors, Renderer, new(_folder));
+        _matcher = new(Factors, SharedRenderer.Instance, new(_folder));
         _reader = new(_matcher, CardCatalog.LoadDefault());
     }
 
@@ -145,14 +143,5 @@ public sealed class ReceiptReaderTests : IDisposable
         File.WriteAllText(path, "画像ではない");
 
         Assert.Throws<InvalidDataException>(() => new WpfImageLoader().Load(path));
-    }
-
-    /// <summary>描画に時間がかかるので、テストの間で使い回す。</summary>
-    private sealed class CachedRenderer : ITextRenderer
-    {
-        private readonly Lazy<IReadOnlyList<IReadOnlyList<TextMask>>> _masks =
-            new(() => new WpfTextRenderer().RenderAll([.. Factors.Factors.Select(f => f.Name)]));
-
-        public IReadOnlyList<IReadOnlyList<TextMask>> RenderAll(IReadOnlyList<string> texts) => _masks.Value;
     }
 }

@@ -30,6 +30,19 @@ public sealed class PixelImage
         return (_pixels[i + 2], _pixels[i + 1], _pixels[i]);
     }
 
+    /// <summary>一部を切り出した画素(BGRA)。範囲外は端の色。</summary>
+    public byte[] Crop(int x, int y, int width, int height)
+    {
+        var result = new byte[width * height * 4];
+        for (var i = 0; i < width * height; i++)
+        {
+            var (r, g, b) = Get(x + i % width, y + i / width);
+            (result[i * 4], result[i * 4 + 1], result[i * 4 + 2], result[i * 4 + 3]) = (b, g, r, 255);
+        }
+
+        return result;
+    }
+
     /// <summary>補間した明るさ(0〜255)。</summary>
     public float GetBrightness(double x, double y)
     {
