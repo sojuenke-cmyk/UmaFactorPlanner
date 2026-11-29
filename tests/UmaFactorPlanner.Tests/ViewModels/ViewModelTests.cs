@@ -1,0 +1,517 @@
+using System.IO;
+using UmaFactorPlanner.Core.Cards;
+using UmaFactorPlanner.Core.Decks;
+using UmaFactorPlanner.Core.Factors;
+using UmaFactorPlanner.Core.Images;
+using UmaFactorPlanner.Core.Planning;
+using UmaFactorPlanner.Core.Racing;
+using UmaFactorPlanner.Core.Scenarios;
+using UmaFactorPlanner.Core.Skills;
+using UmaFactorPlanner.Core.Succession;
+using UmaFactorPlanner.Services;
+using UmaFactorPlanner.ViewModels;
+
+namespace UmaFactorPlanner.Tests.ViewModels;
+
+public sealed class ViewModelTests : IDisposable
+{
+    private static readonly CardCatalog Cards = CardCatalog.LoadDefault();
+    private static readonly SkillCatalog Skills = SkillCatalog.LoadDefault();
+    private static readonly CourseCatalog Courses = CourseCatalog.LoadDefault();
+    private static readonly CardImageStore Images = new("images", Cards, ImageSources.LoadDefault());
+    private static readonly CharacterChoices Characters = new(Cards, Images);
+    private static readonly SupportChoices Supports = new(Cards, Skills, Images);
+    private static readonly DeckAnalyzer Analyzer = new(Skills, Cards, TrainingEventCatalog.LoadDefault(), ScenarioCatalog.LoadDefault());
+
+    private readonly string _folder = Path.Combine(Path.GetTempPath(), "UmaFactorPlannerTests", Guid.NewGuid().ToString("N"));
+
+    public void Dispose()
+    {
+        if (Directory.Exists(_folder))
+        {
+            Directory.Delete(_folder, true);
+        }
+    }
+
+    private PlanStore CreateStore() => new(Path.Combine(_folder, "plans.json"));
+
+    private static PlannerViewModel CreatePlanner(PlanStore store) => new(
+        store, Courses, Skills, Analyzer, new(Cards, Analyzer), new(FactorCatalog.LoadDefault()), Supports, Characters,
+        ScenarioCatalog.LoadDefault(), new YesDialogs());
+
+    private static BlueprintViewModel CreateBlueprint(PlanStore store) => new(
+        store, new(Cards, AffinityCalculator.LoadDefault(), SuccessionParameters.LoadDefault()), Characters, new YesDialogs());
+
+    private static SupportChoice Support(string title) => Supports.All.First(c => c.Card.Title == title);
+
+    [Fact]
+    public async Task 収益の高いスキルを並べ本育成で取れるものを除く()
+    {
+        var planner = CreatePlanner(CreateStore());
+        planner.Condition.Course = Courses.Get("東京", Surface.Turf, 2400);
+        await planner.EvaluateAsync();
+
+        Assert.Equal(40, planner.Rows.Count(r => r.IsTarget));
+        Assert.Equal(planner.Rows.OrderByDescending(r => r.Average).Select(r => r.Skill.Id), planner.Rows.Select(r => r.Skill.Id));
+        Assert.DoesNotContain(planner.Rows, r => r.Name is "逃げ直線○" or "短距離直線○");
+        Assert.NotEmpty(planner.Candidates);
+
+        // 本育成のカードのヒントにあるスキルは、一覧からも狙いからも外れる。
+        var hint = planner.Rows.First(r => r.IsTarget && Cards.Supports.Any(c => c.HintSkillIds.Contains(r.Skill.Id)));
+        var card = Supports.All.First(c => c.Card.HintSkillIds.Contains(hint.Skill.Id));
+        planner.MainDeck.AddCommand.Execute(card);
+        await planner.Refreshing;
+        Assert.DoesNotContain(planner.Rows, r => r.Skill.Id == hint.Skill.Id);
+
+        planner.ShowObtainable = true;
+        var row = planner.Rows.Single(r => r.Skill.Id == hint.Skill.Id);
+        Assert.Equal((false, AvailabilityKind.Certain), (row.IsTarget, row.MainKind));
+        Assert.Contains(card.Card.Name, row.MainText);
+
+        // 手で狙うことも、戻すこともできる。
+        row.IsTarget = true;
+        await planner.Refreshing;
+        Assert.True(planner.Rows.Single(r => r.Skill.Id == hint.Skill.Id).IsTarget);
+        planner.ResetOverridesCommand.Execute(null);
+        await planner.Refreshing;
+        Assert.False(planner.Rows.Single(r => r.Skill.Id == hint.Skill.Id).IsTarget);
+    }
+
+    [Fact]
+    public async Task 択一のスキルは残り手で除ける()
+    {
+        // 東京レース場○は、スペシャルウィークの育成イベントの択一。
+        var planner = CreatePlanner(CreateStore());
+        planner.Condition.Course = Courses.Get("東京", Surface.Turf, 2400);
+        planner.Character.Select(100101);
+        planner.TargetCount = 500;
+        await planner.EvaluateAsync();
+
+        var row = planner.Rows.Single(r => r.Name == "東京レース場○");
+        Assert.Equal((true, AvailabilityKind.Choice), (row.IsTarget, row.MainKind));
+        Assert.StartsWith("択一", row.MainText);
+
+        row.IsTarget = false;
+        await planner.Refreshing;
+        Assert.False(planner.Rows.Single(r => r.Name == "東京レース場○").IsTarget);
+        Assert.DoesNotContain(planner.Coverage, c => c.Name == "東京レース場○");
+    }
+
+    [Fact]
+    public async Task 因子周回の編成で不足が減る()
+    {
+        var planner = CreatePlanner(CreateStore());
+        await planner.EvaluateAsync();
+        Assert.All(planner.Coverage, c => Assert.True(c.Kind == AvailabilityKind.None || c.Cards == "駿大祭(択一)"));
+
+        var best = planner.SelectedCandidate = planner.Candidates[0];
+        planner.AddToFarmCommand.Execute(best.Choice);
+        await planner.Refreshing;
+
+        Assert.Equal(best.Choice, Assert.Single(planner.FarmDeck.Cards));
+        Assert.True(planner.CertainRate > 0);
+        Assert.Contains(planner.Coverage, c => c.Kind == AvailabilityKind.Certain && c.Cards.Contains(best.Choice.Card.Name));
+
+        // 入れたカードと、同じウマ娘のカードは候補から外れる。点は足りないスキルだけになる。
+        Assert.DoesNotContain(planner.Candidates, c => planner.FarmDeck.Conflicts(c.Choice.Card));
+        Assert.All(planner.Candidates, c => Assert.True(c.Points <= c.AllPoints + 1e-9));
+        Assert.Contains(planner.Candidates, c => c.Points < c.AllPoints);
+        planner.OnlyMissing = false;
+        await planner.Refreshing;
+        Assert.All(planner.Candidates, c => Assert.Equal(c.AllPoints, c.Points, 9));
+
+        var before = planner.CertainRate;
+        await planner.FillFarmDeckCommand.ExecuteAsync(null);
+        Assert.Equal(FactorPlan.DeckSize, planner.FarmDeck.Cards.Count);
+        Assert.True(planner.CertainRate > before);
+        // 空きが無ければ、入れずに知らせる。
+        planner.AddToFarmCommand.Execute(planner.Candidates[0].Choice);
+        Assert.Equal(FactorPlan.DeckSize, planner.FarmDeck.Cards.Count);
+        Assert.Contains("空き", planner.Message);
+    }
+
+    [Fact]
+    public async Task 候補を種類とレアリティで複数絞る()
+    {
+        var planner = CreatePlanner(CreateStore());
+        await planner.EvaluateAsync();
+
+        var all = planner.Candidates.Select(c => c.Choice.Card).ToArray();
+        foreach (var option in planner.CandidateFilter.Types.Where(t => t.Value is SupportType.Speed or SupportType.Wisdom))
+        {
+            option.IsOn = true;
+        }
+
+        planner.CandidateFilter.Rarities.Single(r => r.Value == SupportRarity.SSR).IsOn = true;
+        planner.CandidateFilter.Rarities.Single(r => r.Value == SupportRarity.R).IsOn = true;
+        await planner.Refreshing;
+
+        Assert.Equal(
+            all.Where(c => (c.Type is SupportType.Speed or SupportType.Wisdom) && c.Rarity != SupportRarity.SR).Select(c => c.Id),
+            planner.Candidates.Select(c => c.Choice.Card.Id));
+    }
+
+    [Fact]
+    public async Task スキルからサポートカードを逆引きして編成に入れる()
+    {
+        var planner = CreatePlanner(CreateStore());
+        await planner.EvaluateAsync();
+        Assert.Empty(planner.SkillSupports);
+
+        var row = planner.Rows.First(r => Cards.Supports.Any(c => c.HintSkillIds.Contains(r.Skill.Id)));
+        planner.SelectedRow = row;
+        Assert.Equal(row.Skill, planner.LookupSkill);
+        Assert.All(
+            Cards.Supports.Where(c => c.HintSkillIds.Contains(row.Skill.Id)),
+            c => Assert.Contains(planner.SkillSupports, s => s.Choice.Card == c && s.SourceText == "ヒント"));
+        Assert.Equal(planner.SkillSupports.OrderByDescending(s => s.Kind).Select(s => s.Kind), planner.SkillSupports.Select(s => s.Kind));
+
+        var support = planner.SkillSupports[0];
+        planner.AddToFarmCommand.Execute(support.Choice);
+        await planner.Refreshing;
+        Assert.Equal(support.Choice, Assert.Single(planner.FarmDeck.Cards));
+        Assert.Equal("因子周回", planner.SkillSupports.Single(s => s.Choice == support.Choice).DeckText);
+
+        // 同じカードは入らない。
+        planner.AddToFarmCommand.Execute(support.Choice);
+        Assert.Single(planner.FarmDeck.Cards);
+        Assert.NotEmpty(planner.Message);
+
+        var count = planner.SkillSupports.Count;
+        planner.LookupFilter.Rarities.Single(r => r.Value == SupportRarity.R).IsOn = true;
+        Assert.True(planner.SkillSupports.Count < count);
+        Assert.All(planner.SkillSupports, s => Assert.Equal(SupportRarity.R, s.Choice.Card.Rarity));
+
+        // カバーの一覧からも逆引きできる。
+        planner.SelectedCoverage = planner.Coverage.First(c => c.SkillId != row.Skill.Id);
+        Assert.Equal(planner.SelectedCoverage.SkillId, planner.LookupSkill?.Id);
+        Assert.Null(planner.SelectedRow);
+
+        planner.CloseLookupCommand.Execute(null);
+        Assert.Null(planner.LookupSkill);
+        Assert.Empty(planner.SkillSupports);
+    }
+
+    [Fact]
+    public async Task 育成シナリオで取れるスキルは狙わずカバーに数える()
+    {
+        var planner = CreatePlanner(CreateStore());
+        Assert.Equal("駿大祭", Assert.Single(planner.Scenarios).Name);
+        Assert.Equal((planner.Scenarios[0], planner.Scenarios[0]), (planner.MainScenario, planner.FarmScenario));
+        planner.TargetCount = 500;
+        planner.ShowObtainable = true;
+        await planner.EvaluateAsync();
+
+        // 午式駿大祭の「ハヤテ一文字」で、下位の「直線巧者」も取れる。
+        var row = planner.Rows.Single(r => r.Name == "直線巧者");
+        Assert.Equal((false, AvailabilityKind.Certain), (row.IsTarget, row.MainKind));
+        Assert.Contains("駿大祭 シナリオ", row.MainText);
+        Assert.Contains("駿大祭 シナリオ", row.FarmText);
+
+        // 本番前のひと時は択一なので残る。
+        var choice = planner.Rows.Single(r => r.Name == "ウマ好み");
+        Assert.Equal((true, AvailabilityKind.Choice), (choice.IsTarget, choice.MainKind));
+        Assert.Equal("駿大祭(択一)", planner.Coverage.Single(c => c.Name == "ウマ好み").Cards);
+    }
+
+    [Fact]
+    public async Task 作った時点では計算を始めない()
+    {
+        var planner = CreatePlanner(CreateStore());
+
+        Assert.Same(Task.CompletedTask, planner.Refreshing);
+        await planner.Refreshing;
+    }
+
+    [Fact]
+    public async Task スキルから取れるシナリオを確認する()
+    {
+        var planner = CreatePlanner(CreateStore());
+        planner.ShowObtainable = true;
+        await planner.EvaluateAsync();
+
+        planner.SelectedRow = planner.Rows.Single(r => r.Name == "直線巧者");
+        Assert.Equal(["駿大祭", "大豊食祭", "URAファイナルズ"], planner.SkillScenarios.Select(s => s.Name));
+        Assert.Contains("上位の「ハヤテ一文字」", planner.SkillScenarios[0].ToolTip);
+        Assert.Contains("全演目で大成功", planner.SkillScenarios[0].ToolTip);
+        Assert.Contains("駿大祭、大豊食祭、URAファイナルズ", planner.SelectedRow.ToolTip);
+
+        planner.CloseLookupCommand.Execute(null);
+        Assert.Empty(planner.SkillScenarios);
+    }
+
+    [Fact]
+    public async Task 計画を保存して開き直す()
+    {
+        var planner = CreatePlanner(CreateStore());
+        await planner.LoadCommand.ExecuteAsync(null);
+        planner.Name = "チャンミ";
+        planner.Condition.Course = Courses.Get("中山", Surface.Turf, 1800);
+        planner.Condition.Strategy = Strategy.EndCloser;
+        planner.Character.Select(100101);
+        planner.MainDeck.AddCommand.Execute(Support("[ぬくもりのノエル]"));
+        planner.Metric = GainMetric.Bashin;
+        planner.TargetCount = 10;
+        await planner.EvaluateAsync();
+        planner.Rows.First(r => r.IsTarget).IsTarget = false;
+        await planner.Refreshing;
+        await planner.FillFarmDeckCommand.ExecuteAsync(null);
+        await planner.SaveCommand.ExecuteAsync(null);
+        await planner.SaveCommand.ExecuteAsync(null);
+
+        var reopened = CreatePlanner(CreateStore());
+        await reopened.LoadCommand.ExecuteAsync(null);
+        for (var i = 0; i < 200 && reopened.CoverageText != planner.CoverageText; i++)
+        {
+            await Task.Delay(20);
+        }
+
+        Assert.Single(reopened.Plans);
+        Assert.Equal(("チャンミ", "チャンミ"), (reopened.Name, reopened.SelectedPlan?.Name));
+        Assert.Equal((Strategy.EndCloser, 100101, GainMetric.Bashin), (reopened.Condition.Strategy, reopened.Character.Selected?.Card.Id, reopened.Metric));
+        Assert.Equal(planner.FarmDeck.Ids, reopened.FarmDeck.Ids);
+        Assert.Equal(planner.CoverageText, reopened.CoverageText);
+
+        await reopened.DeleteCommand.ExecuteAsync(null);
+        Assert.Empty(reopened.Plans);
+        Assert.Empty(reopened.MainDeck.Cards);
+    }
+
+    [Fact]
+    public async Task おかしな条件では評価も保存もしない()
+    {
+        var planner = CreatePlanner(CreateStore());
+        await planner.LoadCommand.ExecuteAsync(null);
+        planner.Condition.Speed = 0;
+
+        await planner.SaveCommand.ExecuteAsync(null);
+
+        Assert.Contains("能力", planner.Message);
+        Assert.Empty(planner.Plans);
+    }
+
+    [Fact]
+    public void 編成の一覧を種類とレアリティで複数絞る()
+    {
+        var deck = new DeckViewModel("本育成", Supports) { IsOpen = true };
+        deck.Filter.Types.Single(t => t.Value == SupportType.Power).IsOn = true;
+        deck.Filter.Types.Single(t => t.Value == SupportType.Friend).IsOn = true;
+        deck.Filter.Rarities.Single(r => r.Value == SupportRarity.SR).IsOn = true;
+
+        Assert.Equal(
+            Supports.All.Where(c => (c.Card.Type is SupportType.Power or SupportType.Friend) && c.Card.Rarity == SupportRarity.SR),
+            deck.Items);
+
+        foreach (var option in deck.Filter.Types)
+        {
+            option.IsOn = false;
+        }
+
+        deck.Filter.Rarities.Single(r => r.Value == SupportRarity.SR).IsOn = false;
+        Assert.Equal(Supports.All.Count, deck.Items.Count);
+    }
+
+    [Fact]
+    public void コースはレース場から選ぶ()
+    {
+        var condition = new ConditionViewModel(Courses) { Course = Courses.Get("東京", Surface.Turf, 2400) };
+        Assert.All(condition.TrackCourses, c => Assert.Equal("東京", c.Track));
+        Assert.Equal(Courses.Courses.Count, condition.Tracks.Sum(t => Courses.Courses.Count(c => c.Track == t)));
+
+        // 別のレース場にすると、同じバ場で最も近い距離になる。
+        condition.Track = "新潟";
+        Assert.Equal(("新潟", Surface.Turf, 2400), (condition.Course.Track, condition.Course.Surface, condition.Course.Distance));
+
+        // 一覧が入れ替わる間の null や、別のレース場のコースは受け付けない。
+        condition.SelectedCourse = null;
+        condition.SelectedCourse = Courses.Get("東京", Surface.Turf, 1600);
+        Assert.Equal("新潟", condition.Course.Track);
+        condition.SelectedCourse = condition.TrackCourses[0];
+        Assert.Equal(condition.TrackCourses[0], condition.Course);
+        Assert.Equal(condition.Course.Name, condition.Track + condition.Course.ShortName);
+    }
+
+    [Fact]
+    public async Task 編成を変えてもスキルは評価し直さず行を使い回す()
+    {
+        var planner = CreatePlanner(CreateStore());
+        await planner.EvaluateAsync();
+        var rows = planner.Rows;
+        var first = rows[0];
+        var evaluation = rows[0].Gain.Evaluation;
+
+        rows[5].IsTarget = !rows[5].IsTarget;
+        await planner.Refreshing;
+
+        Assert.Same(rows, planner.Rows);
+        Assert.Same(evaluation, planner.Rows[0].Gain.Evaluation);
+
+        // 本育成のカードで減っても、一覧は作り直さない。
+        var count = rows.Count;
+        planner.MainDeck.AddCommand.Execute(Supports.All.First(c => c.Card.HintSkillIds.Contains(first.Skill.Id)));
+        await planner.Refreshing;
+        Assert.Same(rows, planner.Rows);
+        Assert.True(rows.Count < count);
+        Assert.DoesNotContain(first, rows);
+
+        planner.MainDeck.ClearCommand.Execute(null);
+        await planner.Refreshing;
+        Assert.Equal((count, first), (rows.Count, rows[0]));
+    }
+
+    [Fact]
+    public void 編成は六枚までで同じウマ娘は入らない()
+    {
+        var deck = new DeckViewModel("本育成", Supports) { IsOpen = true };
+        var first = Support("[ぬくもりのノエル]");
+        deck.AddCommand.Execute(first);
+        deck.AddCommand.Execute(first);
+        foreach (var other in Supports.All.Where(c => c.Card.Id != first.Card.Id && c.Card.CharacterIds.Intersect(first.Card.CharacterIds).Any()))
+        {
+            deck.AddCommand.Execute(other);
+        }
+
+        Assert.Single(deck.Cards);
+        Assert.DoesNotContain(deck.Items, c => deck.Conflicts(c.Card));
+        Assert.NotEmpty(deck.Items);
+
+        // 開いている間に入れると、同じ一覧から減る。
+        var items = deck.Items;
+        deck.AddCommand.Execute(deck.Items[0]);
+        Assert.Same(items, deck.Items);
+
+        while (deck.CanAdd)
+        {
+            deck.AddCommand.Execute(deck.Items[0]);
+        }
+
+        Assert.Equal(6, deck.Cards.Count);
+        deck.RemoveCommand.Execute(first);
+        Assert.True(deck.CanAdd);
+        deck.ClearCommand.Execute(null);
+        Assert.Empty(deck.Cards);
+    }
+
+    [Fact]
+    public void カードは名前とスキルで絞れる()
+    {
+        var deck = new DeckViewModel("本育成", Supports) { IsOpen = true, SearchText = "本領発揮" };
+        Assert.NotEmpty(deck.Items);
+        Assert.All(deck.Items, c => Assert.Contains("本領発揮", c.SkillNames));
+
+        deck.SearchText = "ぬくもりのノエル";
+        Assert.Single(deck.Items);
+    }
+
+    [Fact]
+    public void ウマ娘をアイコンから選ぶ()
+    {
+        var picker = new CharacterPickerViewModel(Characters);
+        Assert.Equal(Cards.Characters.Count, picker.Items.Count);
+
+        // 衣装違いは続けて並ぶ。
+        var ids = picker.Items.Select(c => c.Choice.Card.CharacterId).ToArray();
+        Assert.Equal(ids.Distinct().Count(), 1 + ids.Zip(ids.Skip(1)).Count(x => x.First != x.Second));
+
+        picker.SearchText = "マルゼンスキー";
+        Assert.Equal(3, picker.Items.Count);
+        picker.IsOpen = true;
+        Assert.Equal(Cards.Characters.Count, picker.Items.Count);
+
+        CharacterChoice? picked = null;
+        picker.Picked += (_, c) => picked = c;
+        picker.PickCommand.Execute(picker.Items[3]);
+        Assert.Equal((picker.Items[3].Choice, false), (picked, picker.IsOpen));
+        picker.ClearCommand.Execute(null);
+        Assert.Null(picker.Selected);
+    }
+
+    [Fact]
+    public async Task 設計図で相性順に選び適性を見る()
+    {
+        var blueprint = CreateBlueprint(CreateStore());
+        var slots = blueprint.Generations.SelectMany(g => g).ToDictionary(s => s.Path);
+        Assert.Equal(31, slots.Count);
+        void Put(string path, int cardId)
+        {
+            blueprint.PickCharacterCommand.Execute(slots[path]);
+            blueprint.Picker.PickCommand.Execute(blueprint.Picker.Items.First(i => i.Choice.Card.Id == cardId));
+        }
+
+        // 育成ウマ娘は五十音、親からは相性の高い順。
+        Put("", 100101);
+        Assert.False(blueprint.Picker.HasAffinity);
+        blueprint.PickCharacterCommand.Execute(slots["1"]);
+        Assert.True(blueprint.Picker.HasAffinity);
+        Assert.Equal(37, blueprint.Picker.Items[0].Score);
+        Assert.Equal(blueprint.Picker.Items.OrderByDescending(i => i.Score).Select(i => i.Score), blueprint.Picker.Items.Select(i => i.Score));
+        blueprint.Picker.IsOpen = false;
+
+        foreach (var (path, card) in new[] { ("1", 101601), ("2", 106001), ("11", 101501), ("12", 100801), ("21", 100701), ("22", 101301) })
+        {
+            Put(path, card);
+        }
+
+        Assert.Equal(212, slots[""].Affinity);
+        Assert.Contains("親同士 33", slots[""].AffinityText);
+
+        // 赤因子。種類を選ぶと星 3、星は後から変えられる。
+        slots["1"].SetRedKindCommand.Execute(AptitudeKind.Dirt);
+        slots["1"].SetRedStarsCommand.Execute("1");
+        Assert.Equal(new RedFactor(AptitudeKind.Dirt, 1), slots["1"].Red);
+        Assert.Equal("F", slots[""].Aptitudes.Single(a => a.Kind == AptitudeKind.Dirt).Value);
+        Assert.True(slots[""].Aptitudes.Single(a => a.Kind == AptitudeKind.Dirt).IsRaised);
+        slots["2"].SetRedStarsCommand.Execute("2");
+        Assert.Null(slots["2"].Red);
+
+        foreach (var path in new[] { "11", "12" })
+        {
+            slots[path].SetRedKindCommand.Execute(AptitudeKind.Dirt);
+        }
+
+        Assert.Equal("ダ○", slots[""].Genes);
+        Assert.Equal("ダ○", slots["1"].Genes);
+
+        // コピー、元に戻す、空にする。
+        blueprint.CopySlotCommand.Execute(new SlotCopy("1", "2"));
+        Assert.Equal((slots["1"].Character, slots["11"].Red), (slots["2"].Character, slots["21"].Red));
+        Assert.Contains("親同士", slots[""].Problem);
+        blueprint.UndoCommand.Execute(null);
+        Assert.Equal(106001, slots["2"].Character?.Card.Id);
+        blueprint.RedoCommand.Execute(null);
+        Assert.Equal(101601, slots["2"].Character?.Card.Id);
+        blueprint.UndoCommand.Execute(null);
+        blueprint.ClearSlotCommand.Execute(slots["1"]);
+        Assert.Null(slots["11"].Character);
+        await Task.CompletedTask;
+    }
+
+    [Fact]
+    public async Task 設計図を保存して開き直す()
+    {
+        var store = CreateStore();
+        var blueprint = CreateBlueprint(store);
+        await store.LoadAsync();
+        blueprint.PickCharacterCommand.Execute(blueprint.Generations[0][0]);
+        blueprint.Picker.PickCommand.Execute(blueprint.Picker.Items[5]);
+        blueprint.Generations[4][15].SetRedKindCommand.Execute(AptitudeKind.Long);
+        blueprint.Name = "本育成";
+        await blueprint.SaveCommand.ExecuteAsync(null);
+
+        var another = CreateStore();
+        var reopened = CreateBlueprint(another);
+        await another.LoadAsync();
+
+        Assert.Equal(("本育成", blueprint.Generations[0][0].Character), (reopened.Name, reopened.Generations[0][0].Character));
+        Assert.Equal(new RedFactor(AptitudeKind.Long, 3), reopened.Generations[4][15].Red);
+
+        await reopened.DeleteCommand.ExecuteAsync(null);
+        Assert.Empty(reopened.Blueprints);
+        Assert.Null(reopened.Generations[0][0].Character);
+    }
+
+    private sealed class YesDialogs : IDialogService
+    {
+        public bool Confirm(string message) => true;
+    }
+}

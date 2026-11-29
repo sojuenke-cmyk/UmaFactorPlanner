@@ -8,10 +8,11 @@
              mc:Ignorable="d" d:DataContext="{d:DesignInstance Type=vm:CharacterPickerViewModel}">
     <Grid>
         <!-- 今のウマ娘。押すと一覧を開く -->
-        <ToggleButton x:Name="Toggle" Padding="4" HorizontalContentAlignment="Stretch" IsChecked="{Binding IsOpen}" ToolTip="{Binding Selected.Name}">
+        <ToggleButton x:Name="Toggle" Padding="2" IsChecked="{Binding IsOpen}" ToolTip="{Binding Selected.Name, TargetNullValue=ウマ娘を選ぶ}">
             <!-- 一覧を開いている間に押しても、閉じてすぐ開き直さない -->
             <ToggleButton.Style>
                 <Style TargetType="ToggleButton" BasedOn="{StaticResource {x:Type ToggleButton}}">
+                    <Setter Property="Background" Value="#F4F4F4" />
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding IsOpen}" Value="True">
                             <Setter Property="IsHitTestVisible" Value="False" />
@@ -19,55 +20,24 @@
                     </Style.Triggers>
                 </Style>
             </ToggleButton.Style>
-            <DockPanel>
-                <Border DockPanel.Dock="Left" Width="72" Height="72" Margin="0,0,8,0" Background="#F4F4F4">
-                    <Image views:AsyncImage.Path="{Binding Selected.ImagePath}" RenderOptions.BitmapScalingMode="HighQuality" />
-                </Border>
-                <StackPanel VerticalAlignment="Center">
-                    <TextBlock FontWeight="Bold" TextTrimming="CharacterEllipsis"
-                               Text="{Binding Selected.Card.CharacterName, FallbackValue=ウマ娘を選ぶ, TargetNullValue=ウマ娘を選ぶ}" />
-                    <TextBlock Foreground="Gray" TextTrimming="CharacterEllipsis" Text="{Binding Selected.Card.Title}" />
-                </StackPanel>
-            </DockPanel>
+            <Grid Width="88" Height="88">
+                <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Gray" Text="ウマ娘">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Selected}" Value="{x:Null}">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <Image views:AsyncImage.Path="{Binding Selected.ImagePath}" RenderOptions.BitmapScalingMode="HighQuality" />
+            </Grid>
         </ToggleButton>
-
-        <Popup PlacementTarget="{Binding ElementName=Toggle}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True"
-               IsOpen="{Binding IsOpen}" PopupAnimation="None">
-            <Border Width="620" Height="480" Margin="0,0,8,8" Padding="8" Background="White" BorderBrush="#A0A0A0" BorderThickness="1">
-                <DockPanel>
-                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-                        <Button DockPanel.Dock="Right" Margin="8,0,0,0" Padding="12,2" Content="選択を外す" Command="{Binding ClearCommand}" />
-                        <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,0,8,0" Text="絞り込み" />
-                        <TextBox VerticalContentAlignment="Center" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=150}" />
-                    </DockPanel>
-                    <ListBox ItemsSource="{Binding Items}" SelectedItem="{Binding Selected, Mode=OneWay}"
-                             ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="False">
-                        <ListBox.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <WrapPanel />
-                            </ItemsPanelTemplate>
-                        </ListBox.ItemsPanel>
-                        <ListBox.ItemContainerStyle>
-                            <Style TargetType="ListBoxItem">
-                                <Setter Property="Padding" Value="0" />
-                                <Setter Property="Margin" Value="1" />
-                            </Style>
-                        </ListBox.ItemContainerStyle>
-                        <ListBox.ItemTemplate>
-                            <DataTemplate>
-                                <Button Width="92" Background="Transparent" BorderThickness="0" ToolTip="{Binding Name}"
-                                        Command="{Binding DataContext.PickCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
-                                        CommandParameter="{Binding}">
-                                    <StackPanel>
-                                        <Image Width="88" Height="88" views:AsyncImage.Path="{Binding ImagePath}" RenderOptions.BitmapScalingMode="HighQuality" />
-                                        <TextBlock FontSize="10" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Card.CharacterName}" />
-                                    </StackPanel>
-                                </Button>
-                            </DataTemplate>
-                        </ListBox.ItemTemplate>
-                    </ListBox>
-                </DockPanel>
-            </Border>
+        <Popup PlacementTarget="{Binding ElementName=Toggle}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True" IsOpen="{Binding IsOpen}">
+            <views:CharacterPickerPanel />
         </Popup>
     </Grid>
 </UserControl>

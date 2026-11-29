@@ -75,7 +75,7 @@ public static class AsyncImage
             // 無いものは覚えない。後で取得されたら出す。
             return Cache.GetOrAdd(path, image);
         }
-        catch (Exception e) when (e is IOException or NotSupportedException or UnauthorizedAccessException)
+        catch (Exception e) when (e is IOException or FileFormatException or NotSupportedException or UnauthorizedAccessException)
         {
             return null;
         }

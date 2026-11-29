@@ -1,0 +1,1446 @@
+[
+  {
+    "id": 15,
+    "name": "駿大祭",
+    "startedOn": "2026-10-26",
+    "selectable": true,
+    "events": [
+      {
+        "title": "本番前のひと時",
+        "condition": "シニア級 10 月前半",
+        "choices": [
+          {
+            "name": "ダイワスカーレット",
+            "results": [[200532]],
+            "linkCharacterIds": [1009],
+            "linkedResults": [[200531]]
+          },
+          {
+            "name": "マヤノトップガン",
+            "results": [[204072]],
+            "linkCharacterIds": [1024],
+            "linkedResults": [[204071]]
+          },
+          {
+            "name": "ユキノビジン",
+            "results": [[204052]],
+            "linkCharacterIds": [1029],
+            "linkedResults": [[204051]]
+          },
+          {
+            "name": "ノーリーズン",
+            "results": [[203742]],
+            "linkCharacterIds": [1096],
+            "linkedResults": [[203741]]
+          },
+          {
+            "name": "ブラストワンピース",
+            "results": [[201591]],
+            "linkCharacterIds": [1128],
+            "linkedResults": [[201592]]
+          },
+          {
+            "name": "吾妻",
+            "results": [[204811]]
+          }
+        ]
+      },
+      {
+        "title": "第2回進捗発表会",
+        "condition": "大成功",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200511]]
+          }
+        ]
+      },
+      {
+        "title": "午式駿大祭",
+        "condition": "全演目で大成功",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200361, 202801]]
+          }
+        ]
+      },
+      {
+        "title": "育成終了時",
+        "condition": "",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210401]]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "name": "トレセン軒",
+    "startedOn": "2026-06-29",
+    "events": [
+      {
+        "title": "貴方と私とラーメンと",
+        "condition": "",
+        "choices": [
+          {
+            "name": "ファインモーション",
+            "results": [[201312]],
+            "linkCharacterIds": [1022],
+            "linkedResults": [[201313]]
+          },
+          {
+            "name": "ナリタトップロード",
+            "results": [[201172]],
+            "linkCharacterIds": [1077],
+            "linkedResults": [[201173]]
+          },
+          {
+            "name": "カルストンライトオ",
+            "results": [[203872]],
+            "linkCharacterIds": [1120],
+            "linkedResults": [[203871]]
+          },
+          {
+            "name": "メイショウドトウ",
+            "results": [[202722]],
+            "linkCharacterIds": [1058],
+            "linkedResults": [[202721]]
+          },
+          {
+            "name": "ナイスネイチャ",
+            "results": [[201102]],
+            "linkCharacterIds": [1060],
+            "linkedResults": [[201103]]
+          },
+          {
+            "name": "駿川たづな＆ライトハロー",
+            "results": [[203501]]
+          }
+        ]
+      },
+      {
+        "title": "第2回ラーメン・ジャンボリー",
+        "condition": "大盛況",
+        "choices": [
+          {
+            "name": "",
+            "results": [[202791]]
+          }
+        ]
+      },
+      {
+        "title": "URAファイナルズ前のラーメン",
+        "condition": "",
+        "choices": [
+          {
+            "name": "スペシャル",
+            "results": [[200761]]
+          },
+          {
+            "name": "よくばり",
+            "results": [[201652]]
+          },
+          {
+            "name": "珠玉",
+            "results": [[203851]]
+          }
+        ]
+      },
+      {
+        "title": "育成終了時",
+        "condition": "",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210391]]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Beyond Dreams",
+    "startedOn": "2026-02-24",
+    "events": [
+      {
+        "title": "決意表明・BC遠征を前に",
+        "condition": "",
+        "choices": [
+          {
+            "name": "エスポワールシチー",
+            "results": [[202952]],
+            "linkCharacterIds": [1081],
+            "linkedResults": [[202951]]
+          },
+          {
+            "name": "ラヴズオンリーユー",
+            "results": [[204112]],
+            "linkCharacterIds": [1132],
+            "linkedResults": [[204111]]
+          },
+          {
+            "name": "レッドディザイア",
+            "results": [[202092]],
+            "linkCharacterIds": [1136],
+            "linkedResults": [[202091]]
+          },
+          {
+            "name": "フォーエバーヤング",
+            "results": [[203502]],
+            "linkCharacterIds": [1138],
+            "linkedResults": [[203501]]
+          },
+          {
+            "name": "マルシュロレーヌ",
+            "results": [[203103]],
+            "linkCharacterIds": [1140],
+            "linkedResults": [[203101]]
+          },
+          {
+            "name": "カジノドライヴ",
+            "results": [[201661]],
+            "linkCharacterIds": [1139],
+            "linkedResults": [[201662]]
+          }
+        ]
+      },
+      {
+        "title": "BC 制覇",
+        "condition": "最終目標のレースによる",
+        "choices": [
+          {
+            "name": "ターフスプリント",
+            "results": [[203011]]
+          },
+          {
+            "name": "マイル",
+            "results": [[201043]]
+          },
+          {
+            "name": "フィリー&メアターフ",
+            "results": [[201103]]
+          },
+          {
+            "name": "ターフ",
+            "results": [[202791]]
+          },
+          {
+            "name": "スプリント",
+            "results": [[200973]]
+          },
+          {
+            "name": "フィリー&メアスプリント",
+            "results": [[200963]]
+          },
+          {
+            "name": "ダートマイル",
+            "results": [[203021]]
+          },
+          {
+            "name": "ディスタフ",
+            "results": [[201033]]
+          },
+          {
+            "name": "クラシック",
+            "results": [[203311]]
+          }
+        ]
+      },
+      {
+        "title": "第4回振り返り",
+        "condition": "Excellent",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200511]]
+          }
+        ]
+      },
+      {
+        "title": "育成終了時",
+        "condition": "",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210381]]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "温泉郷",
+    "startedOn": "2025-10-29",
+    "events": [
+      {
+        "title": "ある日、ゆこま温泉で……♪",
+        "condition": "",
+        "choices": [
+          {
+            "name": "ワンダーアキュート",
+            "results": [[202472]],
+            "linkCharacterIds": [1100],
+            "linkedResults": [[202471]]
+          },
+          {
+            "name": "トランセンド",
+            "results": [[200432]],
+            "linkCharacterIds": [1080],
+            "linkedResults": [[200431]]
+          },
+          {
+            "name": "ホッコータルマエ",
+            "results": [[203602]],
+            "linkCharacterIds": [1099],
+            "linkedResults": [[203601]]
+          },
+          {
+            "name": "ミホノブルボン",
+            "results": [[202462]],
+            "linkCharacterIds": [1026],
+            "linkedResults": [[202461]]
+          },
+          {
+            "name": "トウカイテイオー",
+            "results": [[202372]],
+            "linkCharacterIds": [1003],
+            "linkedResults": [[202371]]
+          },
+          {
+            "name": "ユノハナブルーム",
+            "results": [[200512]],
+            "linkCharacterIds": [9050],
+            "linkedResults": [[200511]]
+          }
+        ]
+      },
+      {
+        "title": "第2回湯浴み会",
+        "condition": "いい湯以上",
+        "choices": [
+          {
+            "name": "",
+            "results": [[202801]]
+          }
+        ]
+      },
+      {
+        "title": "第3回湯浴み会",
+        "condition": "ごくらく",
+        "choices": [
+          {
+            "name": "",
+            "results": [[202791, 210372]]
+          }
+        ]
+      },
+      {
+        "title": "育成終了時",
+        "condition": "",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210371]]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "無人島",
+    "startedOn": "2025-06-27",
+    "events": [
+      {
+        "title": "トレセン島のススメ",
+        "condition": "",
+        "choices": [
+          {
+            "name": "アイネスフウジン",
+            "results": [[203112]],
+            "linkCharacterIds": [1031],
+            "linkedResults": [[203111]]
+          },
+          {
+            "name": "ゴールドシチー",
+            "results": [[202662]],
+            "linkCharacterIds": [1040],
+            "linkedResults": [[202661]]
+          },
+          {
+            "name": "メジロライアン",
+            "results": [[202452]],
+            "linkCharacterIds": [1027],
+            "linkedResults": [[202451]]
+          },
+          {
+            "name": "サクラチヨノオー",
+            "results": [[203222]],
+            "linkCharacterIds": [1069],
+            "linkedResults": [[203221]]
+          },
+          {
+            "name": "タマモクロス",
+            "results": [[201611]],
+            "linkCharacterIds": [1021],
+            "linkedResults": [[201612]]
+          },
+          {
+            "name": "タッカーブライン",
+            "results": [[200462]],
+            "linkCharacterIds": [9049],
+            "linkedResults": [[200461]]
+          }
+        ]
+      },
+      {
+        "title": "最終評価会",
+        "condition": "",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200511]]
+          }
+        ]
+      },
+      {
+        "title": "育成終了時",
+        "condition": "",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210361]]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "レジェンズ",
+    "startedOn": "2025-02-24",
+    "events": [
+      {
+        "title": "“私の”レースのこと",
+        "condition": "",
+        "choices": [
+          {
+            "name": "オルフェーヴル",
+            "results": [[202902]],
+            "linkCharacterIds": [1115],
+            "linkedResults": [[202901]]
+          },
+          {
+            "name": "メジロラモーヌ",
+            "results": [[202502]],
+            "linkCharacterIds": [1086],
+            "linkedResults": [[202501]]
+          },
+          {
+            "name": "ジェンティルドンナ",
+            "results": [[201102]],
+            "linkCharacterIds": [1116],
+            "linkedResults": [[201103]]
+          },
+          {
+            "name": "シリウスシンボリ",
+            "results": [[202472]],
+            "linkCharacterIds": [1070],
+            "linkedResults": [[202471]]
+          },
+          {
+            "name": "スマートファルコン",
+            "results": [[203103]],
+            "linkCharacterIds": [1046],
+            "linkedResults": [[203101]]
+          },
+          {
+            "name": "レジェンドたち",
+            "results": [[202802]],
+            "linkCharacterIds": [9046, 9047, 9048],
+            "linkedResults": [[202801]]
+          }
+        ]
+      },
+      {
+        "title": "Dream Fest Legend の後",
+        "condition": "",
+        "choices": [
+          {
+            "name": "",
+            "results": [[202791]]
+          }
+        ]
+      },
+      {
+        "title": "育成終了時",
+        "condition": "",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210351]]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "メカウマ娘",
+    "startedOn": "2024-10-29",
+    "events": [
+      {
+        "title": "4.1 研究レポートの配布",
+        "condition": "",
+        "choices": [
+          {
+            "name": "ビワハヤヒデ",
+            "results": [[203302]],
+            "linkCharacterIds": [1023],
+            "linkedResults": [[203301]]
+          },
+          {
+            "name": "ナリタタイシン",
+            "results": [[201452]],
+            "linkCharacterIds": [1050],
+            "linkedResults": [[201453]]
+          },
+          {
+            "name": "エアシャカール",
+            "results": [[200332]],
+            "linkCharacterIds": [1036],
+            "linkedResults": [[200331]]
+          },
+          {
+            "name": "シンボリクリスエス",
+            "results": [[200592]],
+            "linkCharacterIds": [1083],
+            "linkedResults": [[200591]]
+          },
+          {
+            "name": "タニノギムレット",
+            "results": [[203312]],
+            "linkCharacterIds": [1084],
+            "linkedResults": [[203311]]
+          },
+          {
+            "name": "ライツ博士",
+            "results": [[200721]]
+          }
+        ]
+      },
+      {
+        "title": "シニア級 12 月後半",
+        "condition": "UGE で S",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200511, 210342]]
+          }
+        ]
+      },
+      {
+        "title": "育成終了時",
+        "condition": "",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210341]]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "大豊食祭",
+    "startedOn": "2024-06-26",
+    "events": [
+      {
+        "title": "それぞれの“食”",
+        "condition": "",
+        "choices": [
+          {
+            "name": "カツラギエース",
+            "results": [[201262]],
+            "linkCharacterIds": [1104],
+            "linkedResults": [[201261]]
+          },
+          {
+            "name": "スペシャルウィーク",
+            "results": [[201352]],
+            "linkCharacterIds": [1001],
+            "linkedResults": [[201351]]
+          },
+          {
+            "name": "ニシノフラワー",
+            "results": [[200362]],
+            "linkCharacterIds": [1051],
+            "linkedResults": [[200361]]
+          },
+          {
+            "name": "ヒシアケボノ",
+            "results": [[203012]],
+            "linkCharacterIds": [1028],
+            "linkedResults": [[203011]]
+          },
+          {
+            "name": "ライスシャワー",
+            "results": [[201342]],
+            "linkCharacterIds": [1030],
+            "linkedResults": [[201341]]
+          },
+          {
+            "name": "秋川理事長",
+            "results": [[203022]],
+            "linkCharacterIds": [9002],
+            "linkedResults": [[203021]]
+          }
+        ]
+      },
+      {
+        "title": "シニア級 12 月後半の大豊食祭",
+        "condition": "",
+        "choices": [
+          {
+            "name": "",
+            "results": [[202791]]
+          }
+        ]
+      },
+      {
+        "title": "育成終了時",
+        "condition": "大満足以上",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210321]]
+          }
+        ]
+      },
+      {
+        "title": "シナリオスキル",
+        "condition": "",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210331]]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "U.A.F.",
+    "startedOn": "2024-02-24",
+    "events": [
+      {
+        "title": "シニア級 9 月後半",
+        "condition": "",
+        "choices": [
+          {
+            "name": "",
+            "results": [[201701], []]
+          }
+        ]
+      },
+      {
+        "title": "SHOW DOWN",
+        "condition": "勝利",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200511], []]
+          }
+        ]
+      },
+      {
+        "title": "SHOW DOWN の後",
+        "condition": "勝利。しなければバーニングソウル",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210301], [210302]]
+          }
+        ]
+      },
+      {
+        "title": "育成終了時",
+        "condition": "U.A.F. のシナリオ因子 3 種を継承",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210311], []]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "L'Arc",
+    "startedOn": "2023-08-24",
+    "events": [
+      {
+        "title": "With",
+        "condition": "シニア級 6 月後半のTrust",
+        "choices": [
+          {
+            "name": "エルコンドルパサー",
+            "results": [[200462]],
+            "linkCharacterIds": [1014],
+            "linkedResults": [[200461]]
+          },
+          {
+            "name": "ナカヤマフェスタ",
+            "results": [[202032]],
+            "linkCharacterIds": [1049],
+            "linkedResults": [[202031]]
+          },
+          {
+            "name": "ゴールドシップ",
+            "results": [[201702]],
+            "linkCharacterIds": [1007],
+            "linkedResults": [[201701]]
+          },
+          {
+            "name": "サトノダイヤモンド",
+            "results": [[200452]],
+            "linkCharacterIds": [1067],
+            "linkedResults": [[200451]]
+          },
+          {
+            "name": "マンハッタンカフェ",
+            "results": [[200752]],
+            "linkCharacterIds": [1025],
+            "linkedResults": [[200751]]
+          },
+          {
+            "name": "シリウスシンボリ",
+            "results": [[201102]],
+            "linkCharacterIds": [1070],
+            "linkedResults": [[201103]]
+          },
+          {
+            "name": "タップダンスシチー",
+            "results": [[201142]],
+            "linkCharacterIds": [1107],
+            "linkedResults": [[201141]]
+          },
+          {
+            "name": "佐岳メイ",
+            "results": [[202732]],
+            "linkCharacterIds": [9043],
+            "linkedResults": [[202734]]
+          },
+          {
+            "name": "オルフェーヴル",
+            "results": [[202542]],
+            "linkCharacterIds": [1115],
+            "linkedResults": [[201211]]
+          },
+          {
+            "name": "ブラストワンピース",
+            "results": [[201132]],
+            "linkCharacterIds": [1128],
+            "linkedResults": [[201131]]
+          },
+          {
+            "name": "クロノジェネシス",
+            "results": [[200572]],
+            "linkCharacterIds": [1133],
+            "linkedResults": [[200571]]
+          },
+          {
+            "name": "ヴィクトワールピサ",
+            "results": [[203332]],
+            "linkCharacterIds": [1143],
+            "linkedResults": [[203331]]
+          }
+        ]
+      },
+      {
+        "title": "代表交流戦第4戦の後に・発揮",
+        "condition": "第 4 戦に勝利",
+        "choices": [
+          {
+            "name": "",
+            "results": [[201662]]
+          }
+        ]
+      },
+      {
+        "title": "フォワ賞の後に・勝利",
+        "condition": "フォワ賞に勝利",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210292], []]
+          }
+        ]
+      },
+      {
+        "title": "凱旋門賞の後に・勝利",
+        "condition": "クラシック級の凱旋門賞に勝利",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200132, 202732, 200192], []]
+          }
+        ]
+      },
+      {
+        "title": "ロマンを求めて",
+        "condition": "シニア級の凱旋門賞に勝利",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210291]]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "グランドマスターズ",
+    "startedOn": "2023-02-24",
+    "events": [
+      {
+        "title": "今を駆ける者たちの祖",
+        "condition": "叡智 Lv で変わる",
+        "choices": [
+          {
+            "name": "ダーレーアラビアン",
+            "results": [[210261, 210262], [210261], [210262]]
+          },
+          {
+            "name": "ゴドルフィンバルブ",
+            "results": [[210271, 210272], [210271], [210272]]
+          },
+          {
+            "name": "バイアリーターク",
+            "results": [[210281, 210282], [210281], [210282]]
+          }
+        ]
+      },
+      {
+        "title": "SWBCの後に・勝利",
+        "condition": "3 女神の叡智 Lv3 以上",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200154], []]
+          }
+        ]
+      },
+      {
+        "title": "SWBCの後に・勝利",
+        "condition": "GUR・WBC・SWBC に勝利",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200511]]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "グランドライブ",
+    "startedOn": "2022-08-24",
+    "events": [
+      {
+        "title": "あなたと私をつなげるライブ",
+        "condition": "",
+        "choices": [
+          {
+            "name": "スマートファルコン",
+            "results": [[202282]],
+            "linkCharacterIds": [1046],
+            "linkedResults": [[202281]]
+          },
+          {
+            "name": "ミホノブルボン",
+            "results": [[200432]],
+            "linkCharacterIds": [1026],
+            "linkedResults": [[200431]]
+          },
+          {
+            "name": "サイレンススズカ",
+            "results": [[200712]],
+            "linkCharacterIds": [1002],
+            "linkedResults": [[200711]]
+          },
+          {
+            "name": "アグネスタキオン",
+            "results": [[201702]],
+            "linkCharacterIds": [1032],
+            "linkedResults": [[201701]]
+          },
+          {
+            "name": "歌でつながる",
+            "results": [[200501]]
+          }
+        ]
+      },
+      {
+        "title": "グランドフィナーレ",
+        "condition": "18 曲以上を習得。17 曲以下は夢の途中",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210071], [210072]]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "クライマックス",
+    "startedOn": "2022-02-24",
+    "events": [
+      {
+        "title": "『全力』＆『普通』ダイエット！",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[201402], []]
+          }
+        ]
+      },
+      {
+        "title": "『退学』を賭けた勝負",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[201571], []]
+          }
+        ]
+      },
+      {
+        "title": "ふたりと宿根草",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200622], []]
+          }
+        ]
+      },
+      {
+        "title": "ひとり暮らしの生活",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200462], []]
+          }
+        ]
+      },
+      {
+        "title": "じいちゃん子たちの集い",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200582], []]
+          }
+        ]
+      },
+      {
+        "title": "アグネスデジタル、爆発す",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[201591], []]
+          }
+        ]
+      },
+      {
+        "title": "アルダンからは逃げ切れない",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[201242], []]
+          }
+        ]
+      },
+      {
+        "title": "タマモのゲームセンター奮闘記",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[201072], []]
+          }
+        ]
+      },
+      {
+        "title": "パワフル最強シンデレラ！",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200452], []]
+          }
+        ]
+      },
+      {
+        "title": "ヴィクトリー倶楽部、参上！",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200962], []]
+          }
+        ]
+      },
+      {
+        "title": "ゴルシちゃん主催！人狼は誰だ！？",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[201432], []]
+          }
+        ]
+      },
+      {
+        "title": "ドキドキフルーツフェス",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[201242], []]
+          }
+        ]
+      },
+      {
+        "title": "タイキとパールと外国語",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[201631], []]
+          }
+        ]
+      },
+      {
+        "title": "ブライアンがヤキモチ？",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200732], []]
+          }
+        ]
+      },
+      {
+        "title": "ベガとスピカ",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200542], []]
+          }
+        ]
+      },
+      {
+        "title": "マーベラス売りの少女",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[201352], []]
+          }
+        ]
+      },
+      {
+        "title": "マルゼンさんへの気持ち",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[201052], []]
+          }
+        ]
+      },
+      {
+        "title": "ワールドワイド・ウインディ",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200632], []]
+          }
+        ]
+      },
+      {
+        "title": "カワイイを守りたい！",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200771], []]
+          }
+        ]
+      },
+      {
+        "title": "サプライズ大作戦！",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200771], []]
+          }
+        ]
+      },
+      {
+        "title": "ゴルシを治せ！？",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[201372], []]
+          }
+        ]
+      },
+      {
+        "title": "凸凹コンビ",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200652], []]
+          }
+        ]
+      },
+      {
+        "title": "委員たちの井戸端会議",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[201202], []]
+          }
+        ]
+      },
+      {
+        "title": "家族（？）でショッピング！",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200742], []]
+          }
+        ]
+      },
+      {
+        "title": "意外な美化委員",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200472], []]
+          }
+        ]
+      },
+      {
+        "title": "同じ傘の下で",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200232], []]
+          }
+        ]
+      },
+      {
+        "title": "甘えたがりのお年頃",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[201162], []]
+          }
+        ]
+      },
+      {
+        "title": "怖くないって怖いです",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[201492], []]
+          }
+        ]
+      },
+      {
+        "title": "名探偵のボクにお任せ！",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200492], []]
+          }
+        ]
+      },
+      {
+        "title": "目が離せないお嬢様たち",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200502], []]
+          }
+        ]
+      },
+      {
+        "title": "語り合いたい！",
+        "condition": "ランダムで起きる",
+        "choices": [
+          {
+            "name": "",
+            "results": [[201621], []]
+          }
+        ]
+      },
+      {
+        "title": "トゥインクルスタークライマックス",
+        "condition": "優勝",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210061]]
+          }
+        ]
+      },
+      {
+        "title": "クラシック級 12 月後半",
+        "condition": "最優秀ウマ娘",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210062]]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "アオハル杯",
+    "startedOn": "2021-08-30",
+    "events": [
+      {
+        "title": "秋川理事長のご褒美！",
+        "condition": "チーム名による",
+        "choices": [
+          {
+            "name": "HOP CHEERS",
+            "results": [[]],
+            "linkCharacterIds": [1010],
+            "linkedResults": [[200681]]
+          },
+          {
+            "name": "ハレノヒ・ランナーズ",
+            "results": [[]],
+            "linkCharacterIds": [1056],
+            "linkedResults": [[201121]]
+          },
+          {
+            "name": "にんじんぷりん",
+            "results": [[]],
+            "linkCharacterIds": [1052],
+            "linkedResults": [[200471]]
+          },
+          {
+            "name": "ブルームス",
+            "results": [[]],
+            "linkCharacterIds": [1030],
+            "linkedResults": [[200741]]
+          },
+          {
+            "name": "キャロッツ",
+            "results": [[200491]]
+          }
+        ]
+      },
+      {
+        "title": "チーム総合力アップ・最高の差し入れ",
+        "condition": "チームランク S",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200461]]
+          }
+        ]
+      },
+      {
+        "title": "アオハル魂爆発",
+        "condition": "能力や運による",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210011], []]
+          }
+        ]
+      },
+      {
+        "title": "アオハル魂爆発",
+        "condition": "能力や運による",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210021], []]
+          }
+        ]
+      },
+      {
+        "title": "アオハル魂爆発",
+        "condition": "能力や運による",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210031], []]
+          }
+        ]
+      },
+      {
+        "title": "アオハル魂爆発",
+        "condition": "能力や運による",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210041], []]
+          }
+        ]
+      },
+      {
+        "title": "アオハル魂爆発",
+        "condition": "能力や運による",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210051], []]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "name": "URAファイナルズ",
+    "startedOn": "2021-02-24",
+    "events": [
+      {
+        "title": "上々の面構えッ！",
+        "condition": "別の結果になることがある",
+        "choices": [
+          {
+            "name": "新しい練習用具",
+            "results": [[200361], []]
+          },
+          {
+            "name": "にんじん",
+            "results": [[200381], []]
+          }
+        ]
+      },
+      {
+        "title": "二人三脚",
+        "condition": "クラシック級 11 月前半、ファン 5 万人以上",
+        "choices": [
+          {
+            "name": "",
+            "results": [[200441]]
+          }
+        ]
+      },
+      {
+        "title": "ハッピーミーク",
+        "condition": "強化版に勝利",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210081], []]
+          }
+        ]
+      },
+      {
+        "title": "ハッピーミーク",
+        "condition": "勝利",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210091], []]
+          }
+        ]
+      },
+      {
+        "title": "ハッピーミーク",
+        "condition": "勝利",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210101], []]
+          }
+        ]
+      },
+      {
+        "title": "ハッピーミーク",
+        "condition": "勝利",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210111], []]
+          }
+        ]
+      },
+      {
+        "title": "ハッピーミーク",
+        "condition": "勝利",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210121], []]
+          }
+        ]
+      },
+      {
+        "title": "ハッピーミーク",
+        "condition": "勝利",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210131], []]
+          }
+        ]
+      },
+      {
+        "title": "ハッピーミーク",
+        "condition": "勝利",
+        "choices": [
+          {
+            "name": "",
+            "results": [[210141], []]
+          }
+        ]
+      }
+    ]
+  }
+]

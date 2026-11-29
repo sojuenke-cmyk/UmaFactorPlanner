@@ -1,0 +1,43 @@
+<UserControl x:Class="UmaFactorPlanner.Views.CharacterPickerPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:views="clr-namespace:UmaFactorPlanner.Views"
+             xmlns:vm="clr-namespace:UmaFactorPlanner.ViewModels"
+             mc:Ignorable="d" d:DataContext="{d:DesignInstance Type=vm:CharacterPickerViewModel}">
+    <Border Width="640" Height="520" Margin="0,0,8,8" Padding="8" Background="White" BorderBrush="#A0A0A0" BorderThickness="1">
+        <DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                <Button DockPanel.Dock="Right" Margin="8,0,0,0" Padding="12,2" Content="選択を外す" Command="{Binding ClearCommand}" />
+                <ComboBox DockPanel.Dock="Right" Width="110" Margin="8,0,0,0" ItemsSource="{x:Static vm:CharacterPickerViewModel.Sorts}"
+                          SelectedIndex="{Binding SortIndex}" Visibility="{Binding HasAffinity, Converter={StaticResource HideEmpty}}" />
+                <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,0,8,0" Text="絞り込み" />
+                <TextBox VerticalContentAlignment="Center" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=150}" />
+            </DockPanel>
+            <ItemsControl Style="{StaticResource VirtualGrid}" ItemsSource="{Binding Items}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <views:VirtualizingWrapPanel ItemWidth="98" ItemHeight="128" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Style="{StaticResource IconButton}" Width="98" ToolTip="{Binding Choice.Name}"
+                                Command="{Binding DataContext.PickCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                CommandParameter="{Binding}">
+                            <StackPanel>
+                                <Image Width="88" Height="88" views:AsyncImage.Path="{Binding Choice.ImagePath}" RenderOptions.BitmapScalingMode="HighQuality" />
+                                <TextBlock FontSize="10" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Choice.Card.CharacterName}" />
+                                <Border HorizontalAlignment="Center" Padding="8,0" CornerRadius="6" Background="#46664E"
+                                        Visibility="{Binding Score, Converter={StaticResource HideEmpty}}">
+                                    <TextBlock FontSize="11" Foreground="White" Text="{Binding Score}" />
+                                </Border>
+                            </StackPanel>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </DockPanel>
+    </Border>
+</UserControl>

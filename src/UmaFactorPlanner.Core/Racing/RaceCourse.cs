@@ -51,8 +51,11 @@ public sealed record RaceCourse
     /// <summary>データの裏付けが取れているか。</summary>
     public bool IsVerified { get; init; } = true;
 
-    public string Name =>
-        $"{Track}{(Surface == Surface.Turf ? "芝" : "ダート")}{Distance}m{(Layout is null ? "" : $"({Layout})")}";
+    public string Name => Track + ShortName;
+
+    /// <summary>レース場を除いた名前。</summary>
+    public string ShortName =>
+        $"{(Surface == Surface.Turf ? "芝" : "ダート")}{Distance}m{(Layout is null ? "" : $"({Layout})")}";
 
     public DistanceCategory Category => Distance switch
     {

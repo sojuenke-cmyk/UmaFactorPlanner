@@ -8,7 +8,7 @@
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
         Title="{Binding Title}" FontFamily="BIZ UDPGothic, Meiryo"
-        Width="1280" Height="800">
+        Width="1440" Height="920">
     <DockPanel Margin="8">
         <DockPanel DockPanel.Dock="Bottom" DataContext="{Binding ImageUpdate}">
             <Button DockPanel.Dock="Right" Margin="8,0,0,0" Padding="12,4"
@@ -23,11 +23,8 @@
             <TextBlock VerticalAlignment="Center" Text="{Binding Message}" TextTrimming="CharacterEllipsis" />
         </DockPanel>
         <TabControl Margin="0,0,0,8">
-            <TabItem Header="スキル評価" Padding="16,4">
-                <views:SkillEvaluationView DataContext="{Binding Skills}" />
-            </TabItem>
-            <TabItem Header="所持" Padding="16,4">
-                <views:OwnedView DataContext="{Binding Owned}" />
+            <TabItem Header="因子周回" Padding="16,4">
+                <views:PlannerView DataContext="{Binding Planner}" />
             </TabItem>
             <TabItem Header="因子設計図" Padding="16,4">
                 <views:BlueprintView DataContext="{Binding Blueprint}" />

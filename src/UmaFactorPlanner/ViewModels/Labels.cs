@@ -1,4 +1,5 @@
-using UmaFactorPlanner.Core.Evaluation;
+using UmaFactorPlanner.Core.Cards;
+using UmaFactorPlanner.Core.Decks;
 using UmaFactorPlanner.Core.Racing;
 using UmaFactorPlanner.Core.Skills;
 
@@ -36,7 +37,34 @@ public static class Labels
 
     public static IReadOnlyList<Aptitude> Aptitudes { get; } = Enum.GetValues<Aptitude>();
 
-    public static IReadOnlyList<int> UniqueLevels { get; } = [1, 2, 3, 4, 5, 6];
+    /// <summary>適性。ゲームの並び順。</summary>
+    public static IReadOnlyList<Choice<AptitudeKind>> AptitudeKinds { get; } =
+    [
+        new(AptitudeKind.Turf, "芝"), new(AptitudeKind.Dirt, "ダ"),
+        new(AptitudeKind.Short, "短"), new(AptitudeKind.Mile, "マ"), new(AptitudeKind.Middle, "中"), new(AptitudeKind.Long, "長"),
+        new(AptitudeKind.Runner, "逃"), new(AptitudeKind.Leader, "先"), new(AptitudeKind.Betweener, "差"), new(AptitudeKind.Chaser, "追"),
+    ];
+
+    public static string Get(SupportType type) => type switch
+    {
+        SupportType.Speed => "スピード",
+        SupportType.Stamina => "スタミナ",
+        SupportType.Power => "パワー",
+        SupportType.Guts => "根性",
+        SupportType.Wisdom => "賢さ",
+        SupportType.Friend => "友人",
+        _ => "グループ",
+    };
+
+    /// <summary>得意トレーニングの短い名前。</summary>
+    public static string GetShort(SupportType type) => type switch
+    {
+        SupportType.Speed => "スピ",
+        SupportType.Stamina => "スタ",
+        SupportType.Power => "パワ",
+        SupportType.Group => "グル",
+        _ => Get(type),
+    };
 
     public static string Get(SkillForm form) => form switch
     {
@@ -51,13 +79,11 @@ public static class Labels
 
     public static string Get(SkillSourceKind kind) => kind switch
     {
-        SkillSourceKind.Factor => "因子",
-        SkillSourceKind.Unique => "固有スキル",
-        SkillSourceKind.Initial => "初期スキル",
-        SkillSourceKind.Awakening => "覚醒",
-        SkillSourceKind.TrainingEvent => "育成イベント",
-        SkillSourceKind.Evolution => "進化",
-        SkillSourceKind.SupportHint => "サポートのヒント",
-        _ => "サポートのイベント",
+        SkillSourceKind.SupportHint => "ヒント",
+        SkillSourceKind.SupportEvent or SkillSourceKind.TrainingEvent => "イベント",
+        SkillSourceKind.Unique => "固有",
+        SkillSourceKind.Initial => "初期",
+        SkillSourceKind.Scenario => "シナリオ",
+        _ => "覚醒",
     };
 }

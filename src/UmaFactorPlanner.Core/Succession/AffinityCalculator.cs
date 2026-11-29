@@ -25,18 +25,6 @@ public sealed record AffinityResult(ParentAffinity Parent1, ParentAffinity Paren
     public const int Circle = 51;
 
     public int Total => Parent1.Total + Parent2.Total + BetweenParents;
-
-    /// <summary>継承元ごとの相性。発動率に使う。親は親同士と祖父母の分も含み、祖父母は自分の組だけ。</summary>
-    public int GetIndividual(LegacySlot slot) => slot switch
-    {
-        LegacySlot.Parent1 => Parent1.Total + BetweenParents,
-        LegacySlot.Grandparent11 => Parent1.Grandparent1,
-        LegacySlot.Grandparent12 => Parent1.Grandparent2,
-        LegacySlot.Parent2 => Parent2.Total + BetweenParents,
-        LegacySlot.Grandparent21 => Parent2.Grandparent1,
-        LegacySlot.Grandparent22 => Parent2.Grandparent2,
-        _ => throw new ArgumentOutOfRangeException(nameof(slot)),
-    };
 }
 
 /// <summary>関係性グループから相性を計算する。</summary>

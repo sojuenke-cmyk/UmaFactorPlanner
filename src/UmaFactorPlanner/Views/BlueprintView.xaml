@@ -7,336 +7,200 @@
              xmlns:vm="clr-namespace:UmaFactorPlanner.ViewModels"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance Type=vm:BlueprintViewModel}">
     <UserControl.Resources>
-        <Style x:Key="Number" TargetType="TextBlock">
-            <Setter Property="HorizontalAlignment" Value="Right" />
-            <Setter Property="Margin" Value="4,0" />
+        <Style x:Key="Star" TargetType="TextBlock">
+            <Setter Property="Text" Value="★" />
+            <Setter Property="Foreground" Value="#C4C4C4" />
         </Style>
 
-        <!-- 枠 1 つ。遠い世代ほど狭いので、情報は横に流す -->
-        <DataTemplate x:Key="Slot" DataType="{x:Type vm:PedigreeSlotViewModel}">
-            <Button Margin="2,1" Padding="4,1" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center"
-                    Command="{Binding DataContext.SelectCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                    CommandParameter="{Binding}" ToolTip="{Binding Role}">
-                <Button.Style>
-                    <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-                        <Setter Property="Background" Value="White" />
-                        <Setter Property="BorderBrush" Value="#C8C8C8" />
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding Node}" Value="{x:Null}">
-                                <Setter Property="Background" Value="#F4F4F4" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                                <Setter Property="Background" Value="#DCEEFB" />
-                                <Setter Property="BorderBrush" Value="#2FA4E0" />
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Button.Style>
-                <DockPanel>
-                    <Image DockPanel.Dock="Left" Margin="0,0,4,0" views:AsyncImage.Path="{Binding ImagePath}" RenderOptions.BitmapScalingMode="HighQuality">
-                        <Image.Style>
-                            <Style TargetType="Image">
-                                <Setter Property="Width" Value="32" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Generation}" Value="0">
-                                        <Setter Property="Width" Value="72" />
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding Generation}" Value="1">
-                                        <Setter Property="Width" Value="64" />
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding Generation}" Value="2">
-                                        <Setter Property="Width" Value="56" />
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding Generation}" Value="3">
-                                        <Setter Property="Width" Value="48" />
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding ImagePath}" Value="{x:Null}">
-                                        <Setter Property="Visibility" Value="Collapsed" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Image.Style>
-                    </Image>
-                    <TextBlock DockPanel.Dock="Right" VerticalAlignment="Top" Foreground="Gray" Text="{Binding Affinity}" ToolTip="個別の相性"
-                               Visibility="{Binding Affinity, Converter={StaticResource HideEmpty}}" />
-                    <StackPanel VerticalAlignment="Center">
-                        <TextBlock TextWrapping="Wrap" MaxHeight="28" TextTrimming="CharacterEllipsis" Text="{Binding Name}" Visibility="{Binding Name, Converter={StaticResource HideEmpty}}" />
-                        <TextBlock Foreground="Gray" Text="{Binding Role}">
+        <!-- 適性 1 つ -->
+        <DataTemplate x:Key="Aptitude" DataType="{x:Type vm:AptitudeCell}">
+            <Border x:Name="Frame" Margin="1" Background="White" CornerRadius="3" ToolTip="{Binding ToolTip}">
+                <StackPanel>
+                    <TextBlock HorizontalAlignment="Center" FontSize="11" Text="{Binding Label}" />
+                    <TextBlock x:Name="Value" HorizontalAlignment="Center" FontSize="13" Text="{Binding Value}" />
+                </StackPanel>
+            </Border>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding IsHigh}" Value="True">
+                    <Setter TargetName="Frame" Property="Background" Value="#E4F2E2" />
+                    <Setter TargetName="Value" Property="FontWeight" Value="Bold" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsRaised}" Value="True">
+                    <Setter TargetName="Value" Property="Foreground" Value="#D6336C" />
+                    <Setter TargetName="Value" Property="FontWeight" Value="Bold" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!-- 赤因子。押すと種類と星を選ぶ -->
+        <DataTemplate x:Key="Red" DataType="{x:Type vm:BlueprintSlotViewModel}">
+            <Grid>
+                <ToggleButton x:Name="Toggle" Padding="2,1" IsChecked="{Binding IsRedOpen}" ToolTip="赤因子">
+                    <ToggleButton.Style>
+                        <Style TargetType="ToggleButton" BasedOn="{StaticResource {x:Type ToggleButton}}">
+                            <Setter Property="Background" Value="#E4E4E4" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Star1}" Value="True">
+                                    <Setter Property="Background" Value="#FBD3E2" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsRedOpen}" Value="True">
+                                    <Setter Property="IsHitTestVisible" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ToggleButton.Style>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock FontSize="11" FontWeight="Bold" Margin="0,0,2,0" Text="{Binding RedName}" />
+                        <TextBlock FontSize="11">
                             <TextBlock.Style>
-                                <Style TargetType="TextBlock">
-                                    <Setter Property="Visibility" Value="Collapsed" />
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource Star}">
                                     <Style.Triggers>
-                                        <DataTrigger Binding="{Binding Node}" Value="{x:Null}">
-                                            <Setter Property="Visibility" Value="Visible" />
-                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Star1}" Value="True"><Setter Property="Foreground" Value="#E8A200" /></DataTrigger>
                                     </Style.Triggers>
                                 </Style>
                             </TextBlock.Style>
                         </TextBlock>
-                        <ItemsControl ItemsSource="{Binding MainFactors}">
-                            <ItemsControl.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <StackPanel Orientation="Horizontal" />
-                                </ItemsPanelTemplate>
-                            </ItemsControl.ItemsPanel>
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <Border Margin="0,0,2,0" Padding="3,0" CornerRadius="2" Background="{Binding Definition.Color, Converter={StaticResource FactorColor}}">
-                                        <TextBlock FontSize="10" Foreground="White">
-                                            <Run Text="{Binding Definition.Name, Mode=OneWay}" /><Run Text="{Binding Stars, Mode=OneWay}" />
-                                        </TextBlock>
-                                    </Border>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                        <TextBlock FontSize="10" Foreground="#7A5200" TextTrimming="CharacterEllipsis" Text="{Binding Genes, StringFormat='遺伝子 {0}'}"
-                                   Visibility="{Binding Genes, Converter={StaticResource HideEmpty}}" >
-                            <TextBlock.ToolTip>
-                                <StackPanel>
-                                    <TextBlock Text="{Binding Genes}" />
-                                    <TextBlock Text="育成したときに付く遺伝子(○ 付くことがある、◎ 必ず付く、数字は赤因子の星の合計)" />
-                                </StackPanel>
-                            </TextBlock.ToolTip>
+                        <TextBlock FontSize="11">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource Star}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Star2}" Value="True"><Setter Property="Foreground" Value="#E8A200" /></DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <TextBlock FontSize="11">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource Star}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Star3}" Value="True"><Setter Property="Foreground" Value="#E8A200" /></DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
                         </TextBlock>
                     </StackPanel>
-                </DockPanel>
-            </Button>
-        </DataTemplate>
-    </UserControl.Resources>
-    <Grid Margin="8">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="430" MinWidth="320" />
-        </Grid.ColumnDefinitions>
-
-        <DockPanel>
-            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-                <ComboBox Width="150" Margin="0,0,8,0" ItemsSource="{Binding Blueprints}" SelectedItem="{Binding SelectedBlueprint}"
-                          DisplayMemberPath="Name" ToolTip="保存した設計図" />
-                <TextBox Width="150" Margin="0,0,8,0" VerticalContentAlignment="Center" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" ToolTip="設計図の名前" />
-                <Button Style="{StaticResource CommandButton}" Content="保存" Command="{Binding SaveCommand}" />
-                <Button Style="{StaticResource CommandButton}" Content="新しい設計図" Command="{Binding NewCommand}" />
-                <Button Style="{StaticResource CommandButton}" Content="削除" Command="{Binding DeleteCommand}" />
-                <TextBlock VerticalAlignment="Center" Text="目標" Margin="0,0,8,0" />
-                <ComboBox Width="150" ItemsSource="{Binding Goals}" SelectedItem="{Binding Goal}" DisplayMemberPath="Name" ToolTip="スキル評価で保存した目標" />
-                <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" Text="{Binding Message}" TextTrimming="CharacterEllipsis" />
-            </DockPanel>
-            <ItemsControl ItemsSource="{Binding Generations}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <UniformGrid Rows="1" />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <ItemsControl ItemsSource="{Binding}" ItemTemplate="{StaticResource Slot}">
-                            <ItemsControl.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <UniformGrid Columns="1" />
-                                </ItemsPanelTemplate>
-                            </ItemsControl.ItemsPanel>
-                        </ItemsControl>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </DockPanel>
-        <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Center" Background="Transparent" />
-
-        <TabControl Grid.Column="2">
-            <TabItem Header="枠">
-                <DockPanel Margin="8">
-                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-                        <Button DockPanel.Dock="Right" Content="空にする" Padding="8,2" Command="{Binding ClearCommand}" ToolTip="この枠と、その継承元を空にします" />
-                        <TextBlock FontSize="16" FontWeight="Bold" Text="{Binding SelectedSlot.Role}" />
-                    </DockPanel>
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="*" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        <!-- 手で決める -->
-                        <DockPanel DataContext="{Binding SlotEdit}">
-                            <views:CharacterPickerView DockPanel.Dock="Top" Margin="0,2,0,4" DataContext="{Binding Character}" />
-                            <Button DockPanel.Dock="Bottom" Margin="0,4,0,0" Content="因子を足す" Command="{Binding AddFactorCommand}" />
-                            <ScrollViewer VerticalScrollBarVisibility="Auto">
-                                <ItemsControl ItemsSource="{Binding Factors}">
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <Border Margin="0,0,0,2" Padding="4,0,0,0" BorderThickness="4,0,0,0" BorderBrush="{Binding Color, Converter={StaticResource FactorColor}}">
-                                                <DockPanel>
-                                                    <Button DockPanel.Dock="Right" Content="×" Width="22" Margin="4,0,0,0"
-                                                            Command="{Binding DataContext.RemoveFactorCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                            CommandParameter="{Binding}" />
-                                                    <ComboBox DockPanel.Dock="Right" Width="74" Margin="4,0,0,0"
-                                                              ItemsSource="{x:Static vm:FactorEditViewModel.StarChoices}" SelectedItem="{Binding Stars}">
-                                                        <ComboBox.ItemTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Text="{Binding Converter={StaticResource Stars}}" />
-                                                            </DataTemplate>
-                                                        </ComboBox.ItemTemplate>
-                                                    </ComboBox>
-                                                    <ComboBox ItemsSource="{Binding Choices}" SelectedItem="{Binding SelectedFactor}" DisplayMemberPath="Name"
-                                                              IsEditable="True" MaxDropDownHeight="360">
-                                                        <ComboBox.ItemsPanel>
-                                                            <ItemsPanelTemplate>
-                                                                <VirtualizingStackPanel />
-                                                            </ItemsPanelTemplate>
-                                                        </ComboBox.ItemsPanel>
-                                                    </ComboBox>
-                                                </DockPanel>
-                                            </Border>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </ScrollViewer>
-                        </DockPanel>
-                        <!-- 所持から置く -->
-                        <DockPanel Grid.Row="1" Height="300" Margin="0,8,0,0" Visibility="{Binding CanPlace, Converter={StaticResource HideEmpty}}">
-                            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,4">
-                                <Button DockPanel.Dock="Right" Margin="8,0,0,0" Padding="12,2" Content="置く" Command="{Binding PlaceCommand}"
-                                        ToolTip="継承元 2 人も一緒に入ります" />
-                                <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" FontWeight="Bold" Text="所持から" Margin="0,0,8,0" />
-                                <TextBox VerticalContentAlignment="Center" Text="{Binding OwnedSearchText, UpdateSourceTrigger=PropertyChanged, Delay=200}" />
-                            </DockPanel>
-                            <ListBox ItemsSource="{Binding Candidates}" SelectedItem="{Binding SelectedCandidate}" HorizontalContentAlignment="Stretch"
-                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-                                <ListBox.ItemTemplate>
+                </ToggleButton>
+                <Popup PlacementTarget="{Binding ElementName=Toggle}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True" IsOpen="{Binding IsRedOpen}">
+                    <Border Width="200" Padding="8" Margin="0,0,8,8" Background="White" BorderBrush="#A0A0A0" BorderThickness="1" CornerRadius="4">
+                        <StackPanel>
+                            <ItemsControl x:Name="Kinds" ItemsSource="{x:Static vm:BlueprintSlotViewModel.RedChoices}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Columns="5" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <DockPanel Margin="2">
-                                            <Image DockPanel.Dock="Left" Width="36" Height="36" Margin="0,0,8,0" views:AsyncImage.Path="{Binding Item.ImagePath}" />
-                                            <TextBlock DockPanel.Dock="Right" Foreground="Gray" Text="{Binding Affinity, StringFormat='相性 {0}'}" ToolTip="置いたときの相性の合計"
-                                                       Visibility="{Binding Affinity, Converter={StaticResource HideEmpty}}" />
-                                            <StackPanel>
-                                                <TextBlock Text="{Binding Item.Name}" TextTrimming="CharacterEllipsis" />
-                                                <ItemsControl ItemsSource="{Binding Item.MainFactors}">
-                                                    <ItemsControl.ItemsPanel>
-                                                        <ItemsPanelTemplate>
-                                                            <WrapPanel />
-                                                        </ItemsPanelTemplate>
-                                                    </ItemsControl.ItemsPanel>
-                                                </ItemsControl>
-                                                <TextBlock Foreground="#B00020" Text="{Binding Problem}" Visibility="{Binding Problem, Converter={StaticResource HideEmpty}}" />
-                                            </StackPanel>
-                                        </DockPanel>
+                                        <Button Margin="1" Padding="0,4" Content="{Binding Label}"
+                                                Command="{Binding DataContext.SetRedKindCommand, ElementName=Kinds}" CommandParameter="{Binding Kind}" />
                                     </DataTemplate>
-                                </ListBox.ItemTemplate>
-                            </ListBox>
-                        </DockPanel>
-                    </Grid>
-                </DockPanel>
-            </TabItem>
-            <TabItem Header="継承の計算">
-                <DockPanel Margin="8">
-                    <TextBlock DockPanel.Dock="Top" Foreground="Gray" TextWrapping="Wrap" Text="育成ウマ娘を決めると計算します">
-                        <TextBlock.Style>
-                            <Style TargetType="TextBlock">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Result}" Value="{x:Null}">
-                                        <Setter Property="Visibility" Value="Visible" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock>
-                    <StackPanel DockPanel.Dock="Top" Visibility="{Binding Result, Converter={StaticResource HideEmpty}}">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock FontSize="16" FontWeight="Bold" Text="{Binding AffinityMark}" />
-                            <TextBlock FontSize="16" FontWeight="Bold" Margin="4,0,12,0" Text="{Binding Result.Affinity.Total, StringFormat='相性 {0}'}" />
-                            <TextBlock VerticalAlignment="Center" Foreground="Gray">
-                                <Run Text="親 1 側" /><Run Text="{Binding Result.Affinity.Parent1.Total, Mode=OneWay}" />
-                                <Run Text="親 2 側" /><Run Text="{Binding Result.Affinity.Parent2.Total, Mode=OneWay}" />
-                                <Run Text="親同士" /><Run Text="{Binding Result.Affinity.BetweenParents, Mode=OneWay}" />
-                                <Run Text="(G1 ボーナスなし)" />
-                            </TextBlock>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <UniformGrid Columns="4" Margin="0,6,0,0">
+                                <Button Margin="1" Padding="0,4" Content="★" Command="{Binding SetRedStarsCommand}" CommandParameter="1" />
+                                <Button Margin="1" Padding="0,4" Content="★★" Command="{Binding SetRedStarsCommand}" CommandParameter="2" />
+                                <Button Margin="1" Padding="0,4" Content="★★★" Command="{Binding SetRedStarsCommand}" CommandParameter="3" />
+                                <Button Margin="1" Padding="0,4" Content="外す" Command="{Binding ClearRedCommand}" />
+                            </UniformGrid>
                         </StackPanel>
-                        <TextBlock Foreground="#B00020" TextWrapping="Wrap" Text="{Binding Problems}" Visibility="{Binding Problems, Converter={StaticResource HideEmpty}}" />
-                        <TextBlock FontWeight="Bold" Margin="0,8,0,2" Text="開始時の能力(上限)" />
-                        <ItemsControl ItemsSource="{Binding Stats}">
-                            <ItemsControl.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <UniformGrid Rows="1" />
-                                </ItemsPanelTemplate>
-                            </ItemsControl.ItemsPanel>
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <StackPanel>
-                                        <TextBlock Foreground="Gray" Text="{Binding Name}" />
-                                        <TextBlock>
-                                            <Run Text="{Binding Bonus, Mode=OneWay, StringFormat=+0}" /><Run Text="{Binding Limit, Mode=OneWay, StringFormat=(+0)}" Foreground="Gray" />
-                                        </TextBlock>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                        <TextBlock FontWeight="Bold" Margin="0,8,0,2" Text="開始時の適性" />
-                        <ItemsControl ItemsSource="{Binding Aptitudes}">
-                            <ItemsControl.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <UniformGrid Columns="2" />
-                                </ItemsPanelTemplate>
-                            </ItemsControl.ItemsPanel>
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Width="52" Text="{Binding Name}">
-                                            <TextBlock.Style>
-                                                <Style TargetType="TextBlock">
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding IsNeeded}" Value="True">
-                                                            <Setter Property="FontWeight" Value="Bold" />
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </TextBlock.Style>
-                                        </TextBlock>
-                                        <TextBlock>
-                                            <Run Text="{Binding Base, Mode=OneWay}" /><Run Text="→" /><Run Text="{Binding Result, Mode=OneWay}" FontWeight="Bold" />
-                                        </TextBlock>
-                                        <TextBlock Margin="6,0" Foreground="Gray" Text="{Binding Stars, StringFormat=★{0}}" />
-                                        <TextBlock Foreground="#B06000" Text="{Binding Note}" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                        <TextBlock FontWeight="Bold" Margin="0,8,0,2" Text="育成中の継承(2 回)での発動" />
-                    </StackPanel>
-                    <TextBlock DockPanel.Dock="Top" Foreground="Gray" Text="{Binding WantedSummary}" Visibility="{Binding WantedSummary, Converter={StaticResource HideEmpty}}" />
-                    <DataGrid ItemsSource="{Binding Activations}" AutoGenerateColumns="False" HeadersVisibility="Column" IsReadOnly="True"
-                              GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E0E0E0">
-                        <DataGrid.RowStyle>
-                            <Style TargetType="DataGridRow">
+                    </Border>
+                </Popup>
+            </Grid>
+        </DataTemplate>
+
+        <!-- 育成ウマ娘、親、祖父母 -->
+        <DataTemplate x:Key="LargeSlot" DataType="{x:Type vm:BlueprintSlotViewModel}">
+            <Border Width="190" Margin="4" Padding="6" Background="#EDEDED" CornerRadius="8" HorizontalAlignment="Center"
+                    views:SlotDrag.Path="{Binding Path}"
+                    views:SlotDrag.Command="{Binding DataContext.CopySlotCommand, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                <StackPanel>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Left" Style="{StaticResource IconButton}" Padding="0" Background="White"
+                                ToolTip="{Binding Character.Name, TargetNullValue=ウマ娘を選ぶ}"
+                                Command="{Binding DataContext.PickCharacterCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}">
+                            <Image Width="66" Height="66" views:AsyncImage.Path="{Binding Character.ImagePath}" RenderOptions.BitmapScalingMode="HighQuality" />
+                        </Button>
+                        <Button DockPanel.Dock="Right" VerticalAlignment="Top" Width="18" Content="×" FontSize="10" ToolTip="この枠と継承元を空にする"
+                                Command="{Binding DataContext.ClearSlotCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                        <StackPanel Margin="4,0,0,0" VerticalAlignment="Center">
+                            <TextBlock FontWeight="Bold" FontSize="11" TextWrapping="Wrap" Text="{Binding Character.Card.CharacterName, TargetNullValue=未定, FallbackValue=未定}" />
+                            <Border HorizontalAlignment="Left" Margin="0,2,0,0" Padding="8,1" CornerRadius="8" Background="#46664E" ToolTip="{Binding AffinityText}"
+                                    Visibility="{Binding AffinityText, Converter={StaticResource HideEmpty}}">
+                                <TextBlock Foreground="White" FontWeight="Bold" Text="{Binding Affinity, StringFormat='♡ {0}'}" />
+                            </Border>
+                        </StackPanel>
+                    </DockPanel>
+                    <ItemsControl ItemsSource="{Binding Aptitudes}" ItemTemplate="{StaticResource Aptitude}" Margin="0,4">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="10" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                    <TextBlock FontSize="11" Foreground="#7A5200" TextWrapping="Wrap" Text="{Binding Genes, StringFormat='遺伝子 {0}'}" ToolTip="育成したときに付く遺伝子(○ 付くことがある、◎ 必ず付く)"
+                               Visibility="{Binding Genes, Converter={StaticResource HideEmpty}}" />
+                    <TextBlock FontSize="11" Foreground="#B00020" TextWrapping="Wrap" Text="{Binding Problem}" Visibility="{Binding Problem, Converter={StaticResource HideEmpty}}" />
+                    <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Red}" Focusable="False">
+                        <ContentControl.Style>
+                            <Style TargetType="ContentControl">
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsWanted}" Value="True">
-                                        <Setter Property="Background" Value="#FFF8DC" />
+                                    <DataTrigger Binding="{Binding IsRoot}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed" />
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
-                        </DataGrid.RowStyle>
-                        <DataGrid.Columns>
-                            <DataGridTemplateColumn Header="因子" Width="*" SortMemberPath="Factor.Name">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <Border BorderThickness="4,0,0,0" Padding="4,0,0,0" BorderBrush="{Binding Factor.Color, Converter={StaticResource FactorColor}}">
-                                            <TextBlock Text="{Binding Factor.Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Factor.Name}" />
-                                        </Border>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </DataGridTemplateColumn>
-                            <DataGridTemplateColumn Header="持っている継承元" Width="130" SortMemberPath="Holders">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Margin="2,0" Text="{Binding Holders}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Holders}" />
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </DataGridTemplateColumn>
-                            <DataGridTextColumn Header="1 回%" Binding="{Binding EventRate, StringFormat=F1}" ElementStyle="{StaticResource Number}" />
-                            <DataGridTextColumn Header="育成%" Binding="{Binding CareerRate, StringFormat=F1}" ElementStyle="{StaticResource Number}" />
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </DockPanel>
-            </TabItem>
-        </TabControl>
-    </Grid>
+                        </ContentControl.Style>
+                    </ContentControl>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+
+        <!-- 曾祖父母、高祖父母 -->
+        <DataTemplate x:Key="SmallSlot" DataType="{x:Type vm:BlueprintSlotViewModel}">
+            <Border Margin="1" Padding="2" Background="#EDEDED" CornerRadius="6" ToolTip="{Binding Character.Name}"
+                    views:SlotDrag.Path="{Binding Path}"
+                    views:SlotDrag.Command="{Binding DataContext.CopySlotCommand, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                <StackPanel>
+                    <Button Style="{StaticResource IconButton}" Padding="0" Background="White" HorizontalAlignment="Center"
+                            Command="{Binding DataContext.PickCharacterCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}">
+                        <Image Width="44" Height="44" views:AsyncImage.Path="{Binding Character.ImagePath}" RenderOptions.BitmapScalingMode="HighQuality" />
+                    </Button>
+                    <TextBlock FontSize="10" Foreground="#7A5200" HorizontalAlignment="Center" Text="{Binding Genes}" Visibility="{Binding Genes, Converter={StaticResource HideEmpty}}" />
+                    <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Red}" Focusable="False" />
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+
+        <ItemsPanelTemplate x:Key="Row">
+            <UniformGrid Rows="1" />
+        </ItemsPanelTemplate>
+    </UserControl.Resources>
+    <DockPanel Margin="8">
+        <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+            <ComboBox Width="150" Margin="0,0,8,0" ItemsSource="{Binding Blueprints}" SelectedItem="{Binding SelectedBlueprint}" DisplayMemberPath="Name" ToolTip="保存した設計図" />
+            <TextBox Width="150" Margin="0,0,8,0" VerticalContentAlignment="Center" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" ToolTip="設計図の名前" />
+            <Button Style="{StaticResource CommandButton}" Content="保存" Command="{Binding SaveCommand}" />
+            <Button Style="{StaticResource CommandButton}" Content="複製" Command="{Binding CopyCommand}" />
+            <Button Style="{StaticResource CommandButton}" Content="新しい設計図" Command="{Binding NewCommand}" />
+            <Button Style="{StaticResource CommandButton}" Content="削除" Command="{Binding DeleteCommand}" />
+            <Button Style="{StaticResource CommandButton}" Content="元に戻す" Command="{Binding UndoCommand}" />
+            <Button Style="{StaticResource CommandButton}" Content="やり直す" Command="{Binding RedoCommand}" />
+            <TextBlock VerticalAlignment="Center" Foreground="Gray" Text="アイコンを押して選ぶ。枠をドラッグすると、継承元ごと別の枠へコピー" Margin="0,0,8,0" />
+            <TextBlock VerticalAlignment="Center" Text="{Binding Message}" />
+        </WrapPanel>
+        <Grid>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                <StackPanel x:Name="Tree" Width="1180" HorizontalAlignment="Center">
+                    <ItemsControl ItemsSource="{Binding Generations[0]}" ItemTemplate="{StaticResource LargeSlot}" ItemsPanel="{StaticResource Row}" />
+                    <ItemsControl ItemsSource="{Binding Generations[1]}" ItemTemplate="{StaticResource LargeSlot}" ItemsPanel="{StaticResource Row}" />
+                    <ItemsControl ItemsSource="{Binding Generations[2]}" ItemTemplate="{StaticResource LargeSlot}" ItemsPanel="{StaticResource Row}" />
+                    <ItemsControl ItemsSource="{Binding Generations[3]}" ItemTemplate="{StaticResource SmallSlot}" ItemsPanel="{StaticResource Row}" Margin="0,8,0,4" />
+                    <ItemsControl ItemsSource="{Binding Generations[4]}" ItemTemplate="{StaticResource SmallSlot}" ItemsPanel="{StaticResource Row}" />
+                </StackPanel>
+            </ScrollViewer>
+            <Popup PlacementTarget="{Binding ElementName=Tree}" Placement="Center" StaysOpen="False" AllowsTransparency="True" IsOpen="{Binding Picker.IsOpen}">
+                <views:CharacterPickerPanel DataContext="{Binding Picker}" />
+            </Popup>
+        </Grid>
+    </DockPanel>
 </UserControl>

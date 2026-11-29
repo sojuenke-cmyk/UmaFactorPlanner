@@ -4,14 +4,13 @@ using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using UmaFactorPlanner.Core.Cards;
-using UmaFactorPlanner.Core.Evaluation;
+using UmaFactorPlanner.Core.Decks;
 using UmaFactorPlanner.Core.Factors;
-using UmaFactorPlanner.Core.Farming;
 using UmaFactorPlanner.Core.Images;
-using UmaFactorPlanner.Core.Importing;
+using UmaFactorPlanner.Core.Planning;
 using UmaFactorPlanner.Core.Racing;
+using UmaFactorPlanner.Core.Scenarios;
 using UmaFactorPlanner.Core.Skills;
-using UmaFactorPlanner.Core.Storage;
 using UmaFactorPlanner.Core.Succession;
 using UmaFactorPlanner.Services;
 using UmaFactorPlanner.ViewModels;
@@ -30,24 +29,18 @@ public partial class App : Application
         builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddSingleton(_ => CardCatalog.LoadDefault());
         builder.Services.AddSingleton(_ => TrainingEventCatalog.LoadDefault());
+        builder.Services.AddSingleton(_ => ScenarioCatalog.LoadDefault());
         builder.Services.AddSingleton(_ => CourseCatalog.LoadDefault());
         builder.Services.AddSingleton(_ => SkillCatalog.LoadDefault());
-        builder.Services.AddSingleton<SkillSourceCatalog>();
         builder.Services.AddSingleton(_ => FactorCatalog.LoadDefault());
         builder.Services.AddSingleton(_ => AffinityCalculator.LoadDefault());
-        builder.Services.AddSingleton(_ => InheritanceParameters.LoadDefault());
-        builder.Services.AddSingleton<InheritanceCalculator>();
-        builder.Services.AddSingleton(_ => FarmingParameters.LoadDefault());
-        builder.Services.AddSingleton<FarmingCalculator>();
-        builder.Services.AddSingleton(p => new UserDataStore(
-            GetDataPath("user-data.json"), p.GetRequiredService<FactorCatalog>()));
-        builder.Services.AddSingleton<UserDataSession>();
+        builder.Services.AddSingleton(_ => SuccessionParameters.LoadDefault());
+        builder.Services.AddSingleton<PedigreeCalculator>();
+        builder.Services.AddSingleton<DeckAnalyzer>();
+        builder.Services.AddSingleton<SupportScorer>();
+        builder.Services.AddSingleton<TargetSelector>();
+        builder.Services.AddSingleton(_ => new PlanStore(GetDataPath("plans.json")));
         builder.Services.AddSingleton<IDialogService, WpfDialogService>();
-        builder.Services.AddSingleton<IImageLoader, WpfImageLoader>();
-        builder.Services.AddSingleton<ITextRenderer, WpfTextRenderer>();
-        builder.Services.AddSingleton(_ => new GlyphStore(GetDataPath("glyphs")));
-        builder.Services.AddSingleton<FactorNameMatcher>();
-        builder.Services.AddSingleton<ReceiptReader>();
         builder.Services.AddSingleton(_ => ImageSources.LoadDefault());
         builder.Services.AddSingleton(_ => CreateHttpClient());
         builder.Services.AddSingleton(p => new CardImageStore(
@@ -55,9 +48,9 @@ public partial class App : Application
         builder.Services.AddSingleton<CardImageDownloader>();
         builder.Services.AddSingleton<ImageUpdateViewModel>();
         builder.Services.AddSingleton<CharacterChoices>();
-        builder.Services.AddSingleton<SkillEvaluationViewModel>();
+        builder.Services.AddSingleton<SupportChoices>();
+        builder.Services.AddSingleton<PlannerViewModel>();
         builder.Services.AddSingleton<BlueprintViewModel>();
-        builder.Services.AddSingleton<OwnedViewModel>();
         builder.Services.AddSingleton<MainViewModel>();
         builder.Services.AddSingleton<MainWindow>();
         _host = builder.Build();
@@ -68,7 +61,7 @@ public partial class App : Application
         base.OnStartup(e);
         _host.Start();
         _host.Services.GetRequiredService<MainWindow>().Show();
-        _host.Services.GetRequiredService<OwnedViewModel>().LoadCommand.Execute(null);
+        _host.Services.GetRequiredService<PlannerViewModel>().LoadCommand.Execute(null);
 
         // 不足している画像を裏で取得する。すべて揃っていれば通信しない。
         _host.Services.GetRequiredService<ImageUpdateViewModel>().UpdateCommand.Execute(null);

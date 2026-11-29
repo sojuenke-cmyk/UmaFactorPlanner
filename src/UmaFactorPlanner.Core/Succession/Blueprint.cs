@@ -1,6 +1,35 @@
-using UmaFactorPlanner.Core.Farming;
+using System.Text.Json.Serialization;
+using UmaFactorPlanner.Core.Cards;
 
 namespace UmaFactorPlanner.Core.Succession;
+
+/// <summary>赤因子。</summary>
+/// <param name="Stars">星(1〜3)。</param>
+public sealed record RedFactor(AptitudeKind Kind, int Stars);
+
+/// <summary>設計図の 1 枠。</summary>
+public sealed record PedigreeNode
+{
+    /// <summary>育成ウマ娘(カード)。決めていなければ null。</summary>
+    public int? CharacterCardId { get; init; }
+
+    public RedFactor? Red { get; init; }
+
+    public PedigreeNode? Parent1 { get; init; }
+
+    public PedigreeNode? Parent2 { get; init; }
+
+    /// <summary>何も決まっておらず、継承元も無いか。</summary>
+    [JsonIgnore]
+    public bool IsEmpty => CharacterCardId is null && Red is null && Parent1 is null && Parent2 is null;
+
+    /// <summary>この個体を育成したときの継承元(最大 6 人)。</summary>
+    public IEnumerable<PedigreeNode> GetLegacies()
+    {
+        PedigreeNode?[] nodes = [Parent1, Parent1?.Parent1, Parent1?.Parent2, Parent2, Parent2?.Parent1, Parent2?.Parent2];
+        return nodes.OfType<PedigreeNode>();
+    }
+}
 
 /// <summary>因子設計図。</summary>
 public sealed record Blueprint
@@ -8,9 +37,6 @@ public sealed record Blueprint
     public required Guid Id { get; init; }
 
     public required string Name { get; init; }
-
-    /// <summary>目標。決めなければ null。</summary>
-    public Guid? GoalId { get; init; }
 
     /// <summary>育成ウマ娘を根とする家系。</summary>
     public required PedigreeNode Root { get; init; }
@@ -25,11 +51,7 @@ public static class PedigreePath
     /// <summary>育成ウマ娘から数えた最も遠い世代。</summary>
     public const int MaxGeneration = 4;
 
-    /// <summary>すべての位置(31 枠)。世代の近い順。</summary>
-    public static IReadOnlyList<string> All { get; } =
-        [.. Enumerable.Range(0, MaxGeneration + 1).SelectMany(GetGeneration)];
-
-    /// <summary>その世代の位置。上から順。</summary>
+    /// <summary>その世代の位置。左から順。</summary>
     public static IReadOnlyList<string> GetGeneration(int generation) => generation == 0
         ? [""]
         : [.. GetGeneration(generation - 1).SelectMany(p => new[] { p + "1", p + "2" })];
@@ -37,37 +59,22 @@ public static class PedigreePath
     public static PedigreeNode? Get(PedigreeNode? root, string path) =>
         path.Aggregate(root, (node, side) => side == '1' ? node?.Parent1 : node?.Parent2);
 
-    /// <summary>枠の中身を置き換える。その枠の継承元も、渡したものになる。</summary>
-    /// <param name="node">null なら、枠とその継承元を空にする。</param>
+    /// <summary>枠とその継承元を置き換える。null なら空にする。最も遠い世代より先は切り落とす。</summary>
     public static PedigreeNode Replace(PedigreeNode root, string path, PedigreeNode? node)
     {
         ArgumentOutOfRangeException.ThrowIfGreaterThan(path.Length, MaxGeneration);
-        return ReplaceCore(root, path, node) ?? new();
+        return ReplaceCore(root, path, Trim(node, MaxGeneration - path.Length)) ?? new();
     }
 
     /// <summary>枠の中身だけを変え、継承元はそのままにする。</summary>
     public static PedigreeNode Update(PedigreeNode root, string path, Func<PedigreeNode, PedigreeNode> update) =>
         Replace(root, path, update(Get(root, path) ?? new()));
 
-    /// <summary>所持のウマ娘を置くときの枠。継承元 2 人も入る。</summary>
-    public static PedigreeNode FromOwned(OwnedUma owned) => new()
-    {
-        OwnedId = owned.Id,
-        CharacterCardId = owned.CharacterCardId,
-        Factors = owned.Factors,
-        Parent1 = FromParent(owned.Parent1),
-        Parent2 = FromParent(owned.Parent2),
-    };
-
-    /// <summary>最も遠い世代より先を切り落とす。</summary>
-    public static PedigreeNode? Trim(PedigreeNode? node, int generations) => node is null || generations < 0 ? null : node with
+    private static PedigreeNode? Trim(PedigreeNode? node, int generations) => node is null || generations < 0 ? null : node with
     {
         Parent1 = Trim(node.Parent1, generations - 1),
         Parent2 = Trim(node.Parent2, generations - 1),
     };
-
-    private static PedigreeNode? FromParent(OwnedParent? parent) =>
-        parent is null ? null : new() { CharacterCardId = parent.CharacterCardId, Factors = parent.Factors };
 
     private static PedigreeNode? ReplaceCore(PedigreeNode? current, string path, PedigreeNode? node)
     {

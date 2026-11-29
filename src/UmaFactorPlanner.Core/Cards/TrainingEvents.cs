@@ -51,10 +51,11 @@ public enum TrainingEventStatus
 /// <param name="Event">イベント名。</param>
 /// <param name="Choice">選択肢や条件。無ければ空。</param>
 /// <param name="SkillId">スキル。</param>
-/// <param name="HintLevel">ヒントの Lv。</param>
-/// <param name="Detail">イベントの効果の全文。</param>
+/// <param name="HintLevel">ヒントの Lv。スキルを直接得るなら 0。</param>
+/// <param name="Detail">イベントの効果。</param>
+/// <param name="IsChance">同じ選択肢でも、得られないことがあるか。</param>
 public sealed record TrainingEventSkill(
-    TrainingEventSection Section, string Event, string Choice, int SkillId, int HintLevel, string Detail);
+    TrainingEventSection Section, string Event, string Choice, int SkillId, int HintLevel, string Detail, bool IsChance = false);
 
 /// <summary>「切れ者」を得られるイベント。</summary>
 /// <param name="Section">イベントの種類。</param>

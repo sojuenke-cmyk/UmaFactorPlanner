@@ -23,7 +23,7 @@ public class TrainingEventCatalogTests
         Assert.All(Catalog.Cards.SelectMany(c => c.Skills), s =>
         {
             Assert.True(skills.Get(s.SkillId).Form is SkillForm.Common or SkillForm.Rare);
-            Assert.InRange(s.HintLevel, 1, 5);
+            Assert.InRange(s.HintLevel, 0, 5);
             Assert.NotEmpty(s.Event);
         });
     }

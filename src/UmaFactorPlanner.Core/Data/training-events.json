@@ -817,8 +817,65 @@
   },
   {
     "cardId": 100503,
-    "status": "Empty",
-    "skills": [],
+    "status": "Filled",
+    "skills": [
+      {
+        "section": "Outfit",
+        "event": "全力エールで！(シニア級4月前半)",
+        "choice": "連続イベント1回目で1つ目の選択肢を選択",
+        "skillId": 202602,
+        "hintLevel": 1,
+        "detail": "イグニッションLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "全力エールで！(シニア級4月前半)",
+        "choice": "連続イベント1回目で2つ目の選択肢を選択",
+        "skillId": 202602,
+        "hintLevel": 1,
+        "detail": "イグニッションLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "たまには、回想劇を",
+        "choice": "下",
+        "skillId": 202472,
+        "hintLevel": 1,
+        "detail": "食らいつきLv1"
+      },
+      {
+        "section": "Special",
+        "event": "言葉は取るに足らないもの(クラシック級10月後半)",
+        "choice": "三冠ルートを選択する、目標の皐月賞で勝利する、目標の東京優駿（日本ダービー）で勝利する、目標の菊花賞で勝利する",
+        "skillId": 200582,
+        "hintLevel": 2,
+        "detail": "抜け出し準備Lv2"
+      },
+      {
+        "section": "Special",
+        "event": "だってビートは止められない(シニア級12月後半)",
+        "choice": "シニア級にて、3つ以上の短距離/マイルG1レースを勝利する、目標の高松宮記念で勝利する",
+        "skillId": 201072,
+        "hintLevel": 1,
+        "detail": "負けん気Lv1"
+      },
+      {
+        "section": "Special",
+        "event": "私の幸運の星(シニア級12月後半)",
+        "choice": "宝塚記念 (シニア級)を勝利する、目標の天皇賞（秋） (シニア級)で勝利する、ジャパンカップ (シニア級)を勝利する、目標の有馬記念 (シニア級)で勝利する",
+        "skillId": 200572,
+        "hintLevel": 2,
+        "detail": "好位追走Lv2"
+      },
+      {
+        "section": "Random",
+        "event": "2大スター競演",
+        "choice": "下",
+        "skillId": 201372,
+        "hintLevel": 1,
+        "detail": "かく乱Lv1"
+      }
+    ],
     "fastLearner": []
   },
   {
@@ -1399,8 +1456,82 @@
   },
   {
     "cardId": 100903,
-    "status": "Empty",
-    "skills": [],
+    "status": "Filled",
+    "skills": [
+      {
+        "section": "GoalRace",
+        "event": "天皇賞（秋）の後(シニア級10月後半)",
+        "choice": "1着",
+        "skillId": 200732,
+        "hintLevel": 1,
+        "detail": "食い下がりLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "ママからのメッセージ",
+        "choice": "上",
+        "skillId": 203462,
+        "hintLevel": 1,
+        "detail": "抜きん出る一歩Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "ママからのメッセージ",
+        "choice": "下",
+        "skillId": 203462,
+        "hintLevel": 1,
+        "detail": "抜きん出る一歩Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "認め合うふたり",
+        "choice": "上",
+        "skillId": 204472,
+        "hintLevel": 2,
+        "detail": "奮い立つ心Lv2"
+      },
+      {
+        "section": "Special",
+        "event": "1番と、カッコいい(シニア級12月後半)",
+        "choice": "阪神ジュベナイルフィリーズを勝利する、目標の桜花賞で勝利する、目標の東京優駿（日本ダービー）で勝利する、宝塚記念 (クラシック級)を勝利する、目標の秋華賞で勝利する、ジャパンカップ (クラシック級)を勝利する、目標の天皇賞（秋） (シニア級)で勝利する、ジャパンカップ (シニア級)を勝利する",
+        "skillId": 201072,
+        "hintLevel": 2,
+        "detail": "負けん気Lv2"
+      },
+      {
+        "section": "Special",
+        "event": "1番と、カッコいい(シニア級12月後半)",
+        "choice": "阪神ジュベナイルフィリーズを勝利する、目標の桜花賞で勝利する、目標の東京優駿（日本ダービー）で勝利する、宝塚記念 (クラシック級)を勝利する、目標の秋華賞で勝利する、ジャパンカップ (クラシック級)を勝利する、目標の天皇賞（秋） (シニア級)で勝利する、ジャパンカップ (シニア級)を勝利する",
+        "skillId": 201902,
+        "hintLevel": 2,
+        "detail": "真っ向勝負Lv2"
+      },
+      {
+        "section": "Special",
+        "event": "1番と、カッコいい(シニア級12月後半)",
+        "choice": "阪神ジュベナイルフィリーズを勝利する、目標の桜花賞で勝利する、目標の東京優駿（日本ダービー）で勝利する、宝塚記念 (クラシック級)を勝利する、目標の秋華賞で勝利する、ジャパンカップ (クラシック級)を勝利する、目標の天皇賞（秋） (シニア級)で勝利する、ジャパンカップ (シニア級)を勝利する",
+        "skillId": 200492,
+        "hintLevel": 2,
+        "detail": "垂れウマ回避Lv2"
+      },
+      {
+        "section": "Random",
+        "event": "楽しめ！　1番！",
+        "choice": "下",
+        "skillId": 201072,
+        "hintLevel": 1,
+        "detail": "負けん気Lv1"
+      },
+      {
+        "section": "Random",
+        "event": "走れ、走れ、フットサル！",
+        "choice": "",
+        "skillId": 201052,
+        "hintLevel": 1,
+        "detail": "ギアシフトLv1",
+        "isChance": true
+      }
+    ],
     "fastLearner": [
       {
         "section": "Outfit",
@@ -1789,6 +1920,14 @@
         "skillId": 200722,
         "hintLevel": 2,
         "detail": "スピード+15 パワー+15 賢さ+15 スキルpt+25\nテンポアップLv2（レスボ対象）"
+      },
+      {
+        "section": "Outfit",
+        "event": "迷い断つ白刃(クラシック級12月前半)",
+        "choice": "下",
+        "skillId": 202592,
+        "hintLevel": 1,
+        "detail": "大急ぎLv1"
       }
     ],
     "fastLearner": []
@@ -2388,8 +2527,65 @@
   },
   {
     "cardId": 101703,
-    "status": "Empty",
-    "skills": [],
+    "status": "Filled",
+    "skills": [
+      {
+        "section": "GoalRace",
+        "event": "天皇賞（春）の後(シニア級4月後半)",
+        "choice": "1着",
+        "skillId": 200502,
+        "hintLevel": 1,
+        "detail": "臨機応変Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "“皇帝”式仕事術(クラシック級10月前半)",
+        "choice": "上",
+        "skillId": 200012,
+        "hintLevel": 1,
+        "detail": "右回り○Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "“皇帝”式仕事術(クラシック級10月前半)",
+        "choice": "下",
+        "skillId": 200022,
+        "hintLevel": 1,
+        "detail": "左回り○Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "黒を纏いて何思う(シニア級10月前半)",
+        "choice": "上",
+        "skillId": 204202,
+        "hintLevel": 1,
+        "detail": "戦略家Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "黒を纏いて何思う(シニア級10月前半)",
+        "choice": "下",
+        "skillId": 204142,
+        "hintLevel": 1,
+        "detail": "あふれる活力Lv1"
+      },
+      {
+        "section": "Special",
+        "event": "菊花賞の後に・三冠達成(クラシック級10月後半)",
+        "choice": "クラシック三冠を獲得する (皐月賞, 東京優駿（日本ダービー）, 菊花賞)",
+        "skillId": 201692,
+        "hintLevel": 2,
+        "detail": "静かな呼吸Lv2"
+      },
+      {
+        "section": "Random",
+        "event": "皇帝の余暇",
+        "choice": "下",
+        "skillId": 200232,
+        "hintLevel": 1,
+        "detail": "雨の日○Lv1"
+      }
+    ],
     "fastLearner": [
       {
         "section": "Outfit",
@@ -2465,8 +2661,41 @@
   },
   {
     "cardId": 101803,
-    "status": "Empty",
-    "skills": [],
+    "status": "Filled",
+    "skills": [
+      {
+        "section": "GoalRace",
+        "event": "札幌記念の後(シニア級8月後半)",
+        "choice": "1着",
+        "skillId": 200082,
+        "hintLevel": 1,
+        "detail": "札幌レース場○Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "悪戯の夜を統べる者(クラシック級10月前半)",
+        "choice": "上",
+        "skillId": 204362,
+        "hintLevel": 1,
+        "detail": "大立ち回りLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "力宿ると信じればこそ(シニア級10月後半)",
+        "choice": "上",
+        "skillId": 201102,
+        "hintLevel": 1,
+        "detail": "中距離直線○Lv1"
+      },
+      {
+        "section": "Random",
+        "event": "“女帝”と“皇帝”",
+        "choice": "上",
+        "skillId": 200512,
+        "hintLevel": 1,
+        "detail": "末脚Lv1"
+      }
+    ],
     "fastLearner": []
   },
   {
@@ -2868,8 +3097,111 @@
   },
   {
     "cardId": 102003,
-    "status": "Empty",
-    "skills": [],
+    "status": "Filled",
+    "skills": [
+      {
+        "section": "GoalRace",
+        "event": "菊花賞の後(クラシック級10月後半)",
+        "choice": "1着",
+        "skillId": 201272,
+        "hintLevel": 1,
+        "detail": "先頭プライドLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "『特別な夏』を探せ(クラシック級8月前半)",
+        "choice": "上",
+        "skillId": 200182,
+        "hintLevel": 1,
+        "detail": "夏ウマ娘○Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "『特別な夏』を探せ(クラシック級8月前半)",
+        "choice": "中",
+        "skillId": 200182,
+        "hintLevel": 1,
+        "detail": "夏ウマ娘○Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "息抜きにはイタズラを",
+        "choice": "上",
+        "skillId": 200452,
+        "hintLevel": 1,
+        "detail": "ポジションセンスLv1"
+      },
+      {
+        "section": "Special",
+        "event": "三冠、釣り上げ！(クラシック級10月後半)",
+        "choice": "クラシック三冠を獲得する (皐月賞, 東京優駿（日本ダービー）, 菊花賞)",
+        "skillId": 200542,
+        "hintLevel": 2,
+        "detail": "急ぎ足Lv2"
+      },
+      {
+        "section": "Random",
+        "event": "セイちゃん脱出作戦",
+        "choice": "下",
+        "skillId": 200891,
+        "hintLevel": 1,
+        "detail": "差しけん制Lv1"
+      },
+      {
+        "section": "Random",
+        "event": "晴天の攻防",
+        "choice": "中",
+        "skillId": 200742,
+        "hintLevel": 1,
+        "detail": "深呼吸Lv1",
+        "isChance": true
+      },
+      {
+        "section": "Fixed",
+        "event": "釣果アリ(シニア級10月後半)",
+        "choice": "どのトレーニングレベルが最も高いかによって結果が変わる（同点の場合は最も高いものからランダムに選ぶ）",
+        "skillId": 201242,
+        "hintLevel": 1,
+        "detail": "逃げ直線○Lv1",
+        "isChance": true
+      },
+      {
+        "section": "Fixed",
+        "event": "釣果アリ(シニア級10月後半)",
+        "choice": "どのトレーニングレベルが最も高いかによって結果が変わる（同点の場合は最も高いものからランダムに選ぶ）",
+        "skillId": 201621,
+        "hintLevel": 1,
+        "detail": "ふり絞りLv1",
+        "isChance": true
+      },
+      {
+        "section": "Fixed",
+        "event": "釣果アリ(シニア級10月後半)",
+        "choice": "どのトレーニングレベルが最も高いかによって結果が変わる（同点の場合は最も高いものからランダムに選ぶ）",
+        "skillId": 201581,
+        "hintLevel": 1,
+        "detail": "登山家Lv1",
+        "isChance": true
+      },
+      {
+        "section": "Fixed",
+        "event": "釣果アリ(シニア級10月後半)",
+        "choice": "どのトレーニングレベルが最も高いかによって結果が変わる（同点の場合は最も高いものからランダムに選ぶ）",
+        "skillId": 200732,
+        "hintLevel": 1,
+        "detail": "食い下がりLv1",
+        "isChance": true
+      },
+      {
+        "section": "Fixed",
+        "event": "釣果アリ(シニア級10月後半)",
+        "choice": "どのトレーニングレベルが最も高いかによって結果が変わる（同点の場合は最も高いものからランダムに選ぶ）",
+        "skillId": 200911,
+        "hintLevel": 1,
+        "detail": "差しためらいLv1",
+        "isChance": true
+      }
+    ],
     "fastLearner": [
       {
         "section": "Outfit",
@@ -3250,8 +3582,113 @@
   },
   {
     "cardId": 102203,
-    "status": "Empty",
-    "skills": [],
+    "status": "Filled",
+    "skills": [
+      {
+        "section": "GoalRace",
+        "event": "秋華賞の後(クラシック級10月後半)",
+        "choice": "1着",
+        "skillId": 200462,
+        "hintLevel": 1,
+        "detail": "ペースアップLv1"
+      },
+      {
+        "section": "GoalRace",
+        "event": "札幌記念の後(シニア級8月後半)",
+        "choice": "追込作戦を使って札幌記念 (シニア級)を勝利する",
+        "skillId": 200622,
+        "hintLevel": 1,
+        "detail": "後方待機Lv1"
+      },
+      {
+        "section": "OtherRace",
+        "event": "有馬記念の後(シニア級12月後半)",
+        "choice": "1着",
+        "skillId": 200572,
+        "hintLevel": 2,
+        "detail": "好位追走Lv2"
+      },
+      {
+        "section": "Outfit",
+        "event": "ノーブルな想いは丼の中に",
+        "choice": "上",
+        "skillId": 204372,
+        "hintLevel": 1,
+        "detail": "流れに任せてLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "ノーブルな想いは丼の中に",
+        "choice": "下",
+        "skillId": 204372,
+        "hintLevel": 1,
+        "detail": "流れに任せてLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "この特等席を、キミと",
+        "choice": "下",
+        "skillId": 202172,
+        "hintLevel": 1,
+        "detail": "下り坂巧者Lv1"
+      },
+      {
+        "section": "Random",
+        "event": "遠くの地より花は来りて",
+        "choice": "下",
+        "skillId": 201322,
+        "hintLevel": 1,
+        "detail": "先行コーナー○Lv1"
+      },
+      {
+        "section": "Random",
+        "event": "Love Ramen",
+        "choice": "下",
+        "skillId": 201702,
+        "hintLevel": 3,
+        "detail": "ありったけLv3"
+      },
+      {
+        "section": "GoalRace",
+        "event": "Who Will Escort Me?選択後",
+        "choice": "天皇賞(秋)の後に・Ever After",
+        "skillId": 200722,
+        "hintLevel": 2,
+        "detail": "目標達成ボーナス＋テンポアップLv2"
+      },
+      {
+        "section": "GoalRace",
+        "event": "Who Will Escort Me?選択後",
+        "choice": "エリザベス女王杯の後に・Respect",
+        "skillId": 201342,
+        "hintLevel": 2,
+        "detail": "目標達成ボーナス＋直滑降Lv2"
+      },
+      {
+        "section": "GoalRace",
+        "event": "Who Will Escort Me?選択後",
+        "choice": "マイルCSの後に・Rival",
+        "skillId": 200702,
+        "hintLevel": 2,
+        "detail": "目標達成ボーナス＋上昇気流Lv2"
+      },
+      {
+        "section": "GoalRace",
+        "event": "Who Will Escort Me?選択後",
+        "choice": "有馬記念の後に・Sweet Memories",
+        "skillId": 200572,
+        "hintLevel": 2,
+        "detail": "目標達成ボーナス＋好位追走Lv2 真っ向勝負Lv2"
+      },
+      {
+        "section": "GoalRace",
+        "event": "Who Will Escort Me?選択後",
+        "choice": "有馬記念の後に・Sweet Memories",
+        "skillId": 201902,
+        "hintLevel": 2,
+        "detail": "目標達成ボーナス＋好位追走Lv2 真っ向勝負Lv2"
+      }
+    ],
     "fastLearner": []
   },
   {
@@ -3424,6 +3861,30 @@
         "skillId": 200372,
         "hintLevel": 1,
         "detail": "条件不明1：スピード+10 根性+10 スキルPt+10 直線加速Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "君と至る最適解(シニア級1月前半)",
+        "choice": "良い結果",
+        "skillId": 202012,
+        "hintLevel": 2,
+        "detail": "影打Lv2"
+      },
+      {
+        "section": "Outfit",
+        "event": "君と至る最適解(シニア級1月前半)",
+        "choice": "通常の結果",
+        "skillId": 202012,
+        "hintLevel": 1,
+        "detail": "影打Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "君と至る最適解(シニア級1月前半)",
+        "choice": "悪い結果",
+        "skillId": 202012,
+        "hintLevel": 1,
+        "detail": "影打Lv1"
       }
     ],
     "fastLearner": [
@@ -3837,8 +4298,97 @@
   },
   {
     "cardId": 102503,
-    "status": "Empty",
-    "skills": [],
+    "status": "Filled",
+    "skills": [
+      {
+        "section": "GoalRace",
+        "event": "有馬記念の後(クラシック級12月後半)",
+        "choice": "1着",
+        "skillId": 200612,
+        "hintLevel": 1,
+        "detail": "外差し準備Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "恐怖に立ち向かえ！(シニア級6月前半)",
+        "choice": "上、連続イベント1回目で1つ目の選択肢を選択",
+        "skillId": 204372,
+        "hintLevel": 1,
+        "detail": "流れに任せてLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "恐怖に立ち向かえ！(シニア級6月前半)",
+        "choice": "上、連続イベント1回目で2つ目の選択肢を選択",
+        "skillId": 204372,
+        "hintLevel": 1,
+        "detail": "流れに任せてLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "恐怖に立ち向かえ！(シニア級6月前半)",
+        "choice": "下、連続イベント1回目で1つ目の選択肢を選択",
+        "skillId": 204372,
+        "hintLevel": 1,
+        "detail": "流れに任せてLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "恐怖に立ち向かえ！(シニア級6月前半)",
+        "choice": "下、連続イベント1回目で2つ目の選択肢を選択",
+        "skillId": 204372,
+        "hintLevel": 1,
+        "detail": "流れに任せてLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "繰り返す、アナタが選ぶまで",
+        "choice": "下",
+        "skillId": 203592,
+        "hintLevel": 1,
+        "detail": "押し通る！Lv1"
+      },
+      {
+        "section": "Special",
+        "event": "疲れ知らずの怪(シニア級12月後半)",
+        "choice": "長距離レースを2勝以上する、2～3勝",
+        "skillId": 201172,
+        "hintLevel": 1,
+        "detail": "長距離直線○Lv1"
+      },
+      {
+        "section": "Special",
+        "event": "疲れ知らずの怪(シニア級12月後半)",
+        "choice": "長距離レースを2勝以上する、4～5勝",
+        "skillId": 201172,
+        "hintLevel": 2,
+        "detail": "長距離直線○Lv2"
+      },
+      {
+        "section": "Special",
+        "event": "疲れ知らずの怪(シニア級12月後半)",
+        "choice": "長距離レースを2勝以上する、6+勝",
+        "skillId": 201172,
+        "hintLevel": 2,
+        "detail": "長距離直線○Lv2"
+      },
+      {
+        "section": "Special",
+        "event": "疲れ知らずの怪(シニア級12月後半)",
+        "choice": "長距離レースを2勝以上する、6+勝",
+        "skillId": 201182,
+        "hintLevel": 2,
+        "detail": "長距離コーナー○Lv2"
+      },
+      {
+        "section": "Random",
+        "event": "ライ　ホウ　シャ",
+        "choice": "下",
+        "skillId": 200602,
+        "hintLevel": 1,
+        "detail": "差し切り体勢Lv1"
+      }
+    ],
     "fastLearner": [
       {
         "section": "Outfit",
@@ -4261,8 +4811,97 @@
   },
   {
     "cardId": 102903,
-    "status": "Empty",
-    "skills": [],
+    "status": "Filled",
+    "skills": [
+      {
+        "section": "GoalRace",
+        "event": "オークスの後(クラシック級5月後半)",
+        "choice": "1着",
+        "skillId": 201112,
+        "hintLevel": 1,
+        "detail": "中距離コーナー○Lv1"
+      },
+      {
+        "section": "OtherRace",
+        "event": "マイルチャンピオンシップ南部杯の後(クラシック級10月前半)",
+        "choice": "1着",
+        "skillId": 202222,
+        "hintLevel": 5,
+        "detail": "盛岡レース場○Lv5"
+      },
+      {
+        "section": "OtherRace",
+        "event": "マイルチャンピオンシップ南部杯の後(クラシック級10月前半)",
+        "choice": "1着",
+        "skillId": 202282,
+        "hintLevel": 1,
+        "detail": "まっしぐらLv1"
+      },
+      {
+        "section": "OtherRace",
+        "event": "マイルチャンピオンシップ南部杯の後(シニア級10月前半)",
+        "choice": "1着、マイルチャンピオンシップ南部杯 (クラシック級)で勝利しない",
+        "skillId": 202222,
+        "hintLevel": 5,
+        "detail": "盛岡レース場○Lv5"
+      },
+      {
+        "section": "OtherRace",
+        "event": "マイルチャンピオンシップ南部杯の後(シニア級10月前半)",
+        "choice": "1着、マイルチャンピオンシップ南部杯 (クラシック級)で勝利しない",
+        "skillId": 202282,
+        "hintLevel": 1,
+        "detail": "まっしぐらLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "憧れは結ばれて",
+        "choice": "",
+        "skillId": 203222,
+        "hintLevel": 1,
+        "detail": "アグレッシブLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "じゃじゃ麺に愛を込めて",
+        "choice": "下",
+        "skillId": 204412,
+        "hintLevel": 1,
+        "detail": "憂いなしLv1"
+      },
+      {
+        "section": "Special",
+        "event": "ティアラの夢の、その先は(シニア級12月後半)",
+        "choice": "トリプルティアラを獲得する (桜花賞, オークス, 秋華賞)、目標のヴィクトリアマイルで勝利する",
+        "skillId": 200342,
+        "hintLevel": 1,
+        "detail": "コーナー加速○Lv1"
+      },
+      {
+        "section": "Special",
+        "event": "ティアラの夢の、その先は(シニア級12月後半)",
+        "choice": "トリプルティアラを獲得する (桜花賞, オークス, 秋華賞)、目標のヴィクトリアマイルで勝利する",
+        "skillId": 201902,
+        "hintLevel": 1,
+        "detail": "真っ向勝負Lv1"
+      },
+      {
+        "section": "Random",
+        "event": "わくわく畑仕事",
+        "choice": "下",
+        "skillId": 200202,
+        "hintLevel": 1,
+        "detail": "冬ウマ娘○Lv1"
+      },
+      {
+        "section": "Random",
+        "event": "“シチーガール”になるために",
+        "choice": "上",
+        "skillId": 202172,
+        "hintLevel": 2,
+        "detail": "下り坂巧者Lv2"
+      }
+    ],
     "fastLearner": []
   },
   {
@@ -4704,6 +5343,38 @@
         "skillId": 201242,
         "hintLevel": 1,
         "detail": "スピード+10 根性+10 逃げ直線◯Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "裏方シフトチェンジ(クラシック級6月前半)",
+        "choice": "上",
+        "skillId": 203392,
+        "hintLevel": 1,
+        "detail": "破天荒Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "裏方シフトチェンジ(クラシック級6月前半)",
+        "choice": "下",
+        "skillId": 203392,
+        "hintLevel": 1,
+        "detail": "破天荒Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "内緒の業務日誌(シニア級6月前半)",
+        "choice": "育成イベント「裏方シフトチェンジ」で1番目の選択肢を選ぶ",
+        "skillId": 203112,
+        "hintLevel": 1,
+        "detail": "正面突破Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "内緒の業務日誌(シニア級6月前半)",
+        "choice": "育成イベント「裏方シフトチェンジ」で2番目の選択肢を選ぶ",
+        "skillId": 203112,
+        "hintLevel": 1,
+        "detail": "正面突破Lv1"
       }
     ],
     "fastLearner": []
@@ -5480,6 +6151,24 @@
         "skillId": 200612,
         "hintLevel": 2,
         "detail": "スピード+15 パワー+15 スキルPt+15 外差し準備Lv2"
+      },
+      {
+        "section": "Outfit",
+        "event": "チケゾーチャンネル(クラシック級12月後半)",
+        "choice": "最も多く行ったトレーニングの種類によって結果が変わる",
+        "skillId": 200732,
+        "hintLevel": 2,
+        "detail": "食い下がりLv2",
+        "isChance": true
+      },
+      {
+        "section": "Outfit",
+        "event": "チケゾーチャンネル(クラシック級12月後半)",
+        "choice": "最も多く行ったトレーニングの種類によって結果が変わる",
+        "skillId": 202092,
+        "hintLevel": 2,
+        "detail": "闘争心Lv2",
+        "isChance": true
       }
     ],
     "fastLearner": []
@@ -7770,6 +8459,30 @@
         "skillId": 201402,
         "hintLevel": 2,
         "detail": "スピード+10 スタミナ+10 がんばり屋Lv2\n同イベントが再度発生しなくなる"
+      },
+      {
+        "section": "Outfit",
+        "event": "バランスの取れたご褒美(ジュニア級10月前半)",
+        "choice": "中",
+        "skillId": 203632,
+        "hintLevel": 2,
+        "detail": "夢への挑戦Lv2"
+      },
+      {
+        "section": "Outfit",
+        "event": "バランスの取れたご褒美(ジュニア級10月前半)",
+        "choice": "下",
+        "skillId": 203562,
+        "hintLevel": 2,
+        "detail": "奮闘Lv2"
+      },
+      {
+        "section": "Outfit",
+        "event": "心まで行き届くように(シニア級9月後半)",
+        "choice": "上",
+        "skillId": 202662,
+        "hintLevel": 1,
+        "detail": "込み上げる熱Lv1"
       }
     ],
     "fastLearner": []
@@ -7873,6 +8586,30 @@
         "skillId": 201692,
         "hintLevel": 2,
         "detail": "スピード+30 スタミナ+30 スキルPt+35(レスボ対象) 垂れウマ回避 Lv2 静かな呼吸 Lv2"
+      },
+      {
+        "section": "Outfit",
+        "event": "聖なる夜はささやかに(ジュニア級12月後半)",
+        "choice": "上",
+        "skillId": 202122,
+        "hintLevel": 1,
+        "detail": "恐れぬ心Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "鉄火場に輝く黄金(シニア級12月前半)",
+        "choice": "上",
+        "skillId": 201392,
+        "hintLevel": 1,
+        "detail": "差しコーナー○Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "鉄火場に輝く黄金(シニア級12月前半)",
+        "choice": "中",
+        "skillId": 200202,
+        "hintLevel": 1,
+        "detail": "冬ウマ娘○Lv1"
       }
     ],
     "fastLearner": []
@@ -7998,6 +8735,38 @@
         "skillId": 202022,
         "hintLevel": 2,
         "detail": "パワー+20 スキルpt+15 早仕掛けLv2 or パワー＋20 or パワー＋10（レスボ対象）"
+      },
+      {
+        "section": "Outfit",
+        "event": "それは前提条件(シニア級6月後半)",
+        "choice": "育成イベント「繊細な猫」で1番目の選択肢を選ぶ",
+        "skillId": 202382,
+        "hintLevel": 2,
+        "detail": "打開策Lv2"
+      },
+      {
+        "section": "Outfit",
+        "event": "それは前提条件(シニア級6月後半)",
+        "choice": "育成イベント「繊細な猫」で1番目の選択肢を選ぶ",
+        "skillId": 202522,
+        "hintLevel": 2,
+        "detail": "型破りLv2"
+      },
+      {
+        "section": "Outfit",
+        "event": "それは前提条件(シニア級6月後半)",
+        "choice": "育成イベント「繊細な猫」で2番目の選択肢を選ぶ",
+        "skillId": 202382,
+        "hintLevel": 1,
+        "detail": "打開策Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "それは前提条件(シニア級6月後半)",
+        "choice": "育成イベント「繊細な猫」で2番目の選択肢を選ぶ",
+        "skillId": 202522,
+        "hintLevel": 1,
+        "detail": "型破りLv1"
       }
     ],
     "fastLearner": []
@@ -8721,6 +9490,31 @@
         "skillId": 202382,
         "hintLevel": 2,
         "detail": "スピード+25 根性+25 スキルPt+20 打開策Lv2\n(レースボーナス対象)"
+      },
+      {
+        "section": "Outfit",
+        "event": "遊びの天才、再び(シニア級1月前半)",
+        "choice": "連続イベント1回目で1つ目の選択肢を選択",
+        "skillId": 202852,
+        "hintLevel": 2,
+        "detail": "ごぼう抜きLv2",
+        "isChance": true
+      },
+      {
+        "section": "Outfit",
+        "event": "遊びの天才、再び(シニア級1月前半)",
+        "choice": "連続イベント1回目で2つ目の選択肢を選択",
+        "skillId": 202852,
+        "hintLevel": 1,
+        "detail": "ごぼう抜きLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "自由人VS自由人？",
+        "choice": "上",
+        "skillId": 201202,
+        "hintLevel": 1,
+        "detail": "パス上手Lv1"
       }
     ],
     "fastLearner": []
@@ -9752,6 +10546,14 @@
         "skillId": 201072,
         "hintLevel": 1,
         "detail": "スピード+15～30? 積極策Lv1 負けん気Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "ミスったら即修正、これ大事！(シニア級3月前半)",
+        "choice": "育成イベント「っぱらびゅが1番な☆」で1番目の選択肢を選ぶ",
+        "skillId": 200542,
+        "hintLevel": 1,
+        "detail": "急ぎ足Lv1"
       }
     ],
     "fastLearner": []
@@ -10060,6 +10862,14 @@
         "skillId": 201142,
         "hintLevel": 2,
         "detail": "春ウマ娘◯Lv2 軽やかステップLv2"
+      },
+      {
+        "section": "GoalRace",
+        "event": "天皇賞（春）の後(シニア級4月後半)",
+        "choice": "1着",
+        "skillId": 201282,
+        "hintLevel": 1,
+        "detail": "勢い任せLv1"
       }
     ],
     "fastLearner": []
@@ -10147,6 +10957,14 @@
         "skillId": 201142,
         "hintLevel": 2,
         "detail": "春ウマ娘◯Lv2 軽やかステップLv2"
+      },
+      {
+        "section": "GoalRace",
+        "event": "天皇賞（春）の後(シニア級4月後半)",
+        "choice": "1着",
+        "skillId": 201282,
+        "hintLevel": 1,
+        "detail": "勢い任せLv1"
       }
     ],
     "fastLearner": [
@@ -11186,8 +12004,113 @@
   },
   {
     "cardId": 107403,
-    "status": "Empty",
-    "skills": [],
+    "status": "Filled",
+    "skills": [
+      {
+        "section": "GoalRace",
+        "event": "天皇賞（春）の後(シニア級4月後半)",
+        "choice": "1着",
+        "skillId": 200062,
+        "hintLevel": 1,
+        "detail": "京都レース場○Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "ほんわか接客はじめました(クラシック級8月前半)",
+        "choice": "上",
+        "skillId": 204132,
+        "hintLevel": 1,
+        "detail": "大志を抱いてLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "ほんわか接客はじめました(クラシック級8月前半)",
+        "choice": "中",
+        "skillId": 204132,
+        "hintLevel": 1,
+        "detail": "大志を抱いてLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "リラックス大決戦",
+        "choice": "上",
+        "skillId": 203672,
+        "hintLevel": 1,
+        "detail": "静かな熱Lv1"
+      },
+      {
+        "section": "Special",
+        "event": "メジロ家の歩み・連年の女王(シニア級11月前半)",
+        "choice": "エリザベス女王杯 (クラシック級)を勝利する、エリザベス女王杯 (シニア級)を勝利する",
+        "skillId": 200732,
+        "hintLevel": 2,
+        "detail": "食い下がりLv2"
+      },
+      {
+        "section": "Special",
+        "event": "メジロ家の歩み・春秋お祭りフィーバー(シニア級12月後半)",
+        "choice": "宝塚記念 (シニア級)を勝利する、目標の有馬記念 (シニア級)で勝利する",
+        "skillId": 200142,
+        "hintLevel": 2,
+        "detail": "非根幹距離○Lv2"
+      },
+      {
+        "section": "Special",
+        "event": "不世出のステイヤー(シニア級12月後半)",
+        "choice": "長距離レースを2勝以上する、2～3勝",
+        "skillId": 201182,
+        "hintLevel": 1,
+        "detail": "長距離コーナー○Lv1"
+      },
+      {
+        "section": "Special",
+        "event": "不世出のステイヤー(シニア級12月後半)",
+        "choice": "長距離レースを2勝以上する、4～5勝",
+        "skillId": 201182,
+        "hintLevel": 2,
+        "detail": "長距離コーナー○Lv2"
+      },
+      {
+        "section": "Special",
+        "event": "不世出のステイヤー(シニア級12月後半)",
+        "choice": "長距離レースを2勝以上する、6+勝",
+        "skillId": 201182,
+        "hintLevel": 3,
+        "detail": "長距離コーナー○Lv3"
+      },
+      {
+        "section": "Special",
+        "event": "不世出のステイヤー(シニア級12月後半)",
+        "choice": "長距離レースを2勝以上する、6+勝",
+        "skillId": 201202,
+        "hintLevel": 1,
+        "detail": "パス上手Lv1"
+      },
+      {
+        "section": "Special",
+        "event": "不世出のステイヤー(シニア級12月後半)",
+        "choice": "長距離レースを2勝以上する、6+勝",
+        "skillId": 201232,
+        "hintLevel": 1,
+        "detail": "目くらましLv1"
+      },
+      {
+        "section": "Random",
+        "event": "お世話できますもの～！",
+        "choice": "下",
+        "skillId": 200162,
+        "hintLevel": 1,
+        "detail": "道悪○Lv1"
+      },
+      {
+        "section": "Special",
+        "event": "メジロ家の歩み・二帖の盾（シニア10月後半）",
+        "choice": "天皇賞春秋連覇",
+        "skillId": 200752,
+        "hintLevel": 2,
+        "detail": "スピード+20 スタミナ+20 内弁慶Lv2 \n※レースボーナス対象"
+      }
+    ],
     "fastLearner": []
   },
   {
@@ -11209,6 +12132,14 @@
         "skillId": 203742,
         "hintLevel": 1,
         "detail": "全能力+10 スキルPt+10（レスボ対象） ハイピッチLv1 間隙を突いてLv1"
+      },
+      {
+        "section": "Random",
+        "event": "北の大地のまにまに",
+        "choice": "下",
+        "skillId": 202712,
+        "hintLevel": 1,
+        "detail": "会心の一歩Lv1"
       }
     ],
     "fastLearner": [
@@ -11580,8 +12511,65 @@
   },
   {
     "cardId": 107703,
-    "status": "Empty",
-    "skills": [],
+    "status": "Filled",
+    "skills": [
+      {
+        "section": "GoalRace",
+        "event": "菊花賞の後(クラシック級10月後半)",
+        "choice": "1着",
+        "skillId": 201202,
+        "hintLevel": 1,
+        "detail": "パス上手Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "燃えろ！ラーメンワールド！？(クラシック級6月前半)",
+        "choice": "上",
+        "skillId": 202482,
+        "hintLevel": 1,
+        "detail": "本領発揮Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "燃えろ！ラーメンワールド！？(クラシック級6月前半)",
+        "choice": "中",
+        "skillId": 202482,
+        "hintLevel": 1,
+        "detail": "本領発揮Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "ウマさにまっすぐ！(シニア級6月前半)",
+        "choice": "上",
+        "skillId": 202192,
+        "hintLevel": 1,
+        "detail": "抜かりなしLv1"
+      },
+      {
+        "section": "Special",
+        "event": "3人のフォトアルバム(シニア級12月後半)",
+        "choice": "以下のレースのうち、0レース以上で勝利する：、皐月賞、東京優駿（日本ダービー）、菊花賞、有馬記念 (クラシック級)、天皇賞（春）、宝塚記念 (シニア級)、天皇賞（秋） (シニア級)、ジャパンカップ (シニア級)、8勝",
+        "skillId": 201611,
+        "hintLevel": 1,
+        "detail": "尻尾上がりLv1"
+      },
+      {
+        "section": "Random",
+        "event": "デコ＋ボコな日常",
+        "choice": "下",
+        "skillId": 202662,
+        "hintLevel": 1,
+        "detail": "込み上げる熱Lv1"
+      },
+      {
+        "section": "Random",
+        "event": "勃発！委員長バトル！",
+        "choice": "上",
+        "skillId": 201312,
+        "hintLevel": 1,
+        "detail": "先行直線○Lv1"
+      }
+    ],
     "fastLearner": [
       {
         "section": "Outfit",
@@ -11723,6 +12711,14 @@
         "skillId": 200202,
         "hintLevel": 2,
         "detail": "冬ウマ娘Lv2 パワー+10"
+      },
+      {
+        "section": "Outfit",
+        "event": "March, Pair Winds(シニア級3月前半)",
+        "choice": "育成イベント「February, Pure Winds」で1番目の選択肢を選ぶ",
+        "skillId": 200682,
+        "hintLevel": 1,
+        "detail": "積極策Lv1"
       }
     ],
     "fastLearner": []
@@ -12913,6 +13909,46 @@
         "skillId": 202092,
         "hintLevel": 2,
         "detail": "スピード+10 パワー+10 賢さ+10（レスボ対象）中距離直線◯Lv2 中距離コーナー◯Lv2 闘争心Lv2"
+      },
+      {
+        "section": "Outfit",
+        "event": "Strawberry Moon(シニア級6月前半)",
+        "choice": "上、育成イベント「Desire」で1番目の選択肢を選ぶ",
+        "skillId": 203232,
+        "hintLevel": 1,
+        "detail": "逸る足取りLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "Strawberry Moon(シニア級6月前半)",
+        "choice": "上、育成イベント「Desire」で2番目の選択肢を選ぶ",
+        "skillId": 203232,
+        "hintLevel": 1,
+        "detail": "逸る足取りLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "Strawberry Moon(シニア級6月前半)",
+        "choice": "下、育成イベント「Desire」で1番目の選択肢を選ぶ",
+        "skillId": 203232,
+        "hintLevel": 1,
+        "detail": "逸る足取りLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "Strawberry Moon(シニア級6月前半)",
+        "choice": "下、育成イベント「Desire」で2番目の選択肢を選ぶ",
+        "skillId": 203232,
+        "hintLevel": 1,
+        "detail": "逸る足取りLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "Roommate",
+        "choice": "下",
+        "skillId": 201322,
+        "hintLevel": 1,
+        "detail": "先行コーナー○Lv1"
       }
     ],
     "fastLearner": [
@@ -13215,6 +14251,30 @@
         "skillId": 202802,
         "hintLevel": 2,
         "detail": "スピ+15 スタ+15 賢さ+15 攻めの姿勢Lv2 進出開始Lv2 序盤巧者Lv2"
+      },
+      {
+        "section": "Outfit",
+        "event": "王冠の埃を払いて(シニア級8月後半)",
+        "choice": "育成イベント「呪いのビデオ」で1番目の選択肢を選ぶ",
+        "skillId": 200182,
+        "hintLevel": 1,
+        "detail": "夏ウマ娘○Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "王冠の埃を払いて(シニア級8月後半)",
+        "choice": "育成イベント「呪いのビデオ」で2番目の選択肢を選ぶ",
+        "skillId": 203572,
+        "hintLevel": 1,
+        "detail": "足がかりLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "重ねて、紡いで",
+        "choice": "上",
+        "skillId": 200602,
+        "hintLevel": 1,
+        "detail": "差し切り体勢Lv1"
       }
     ],
     "fastLearner": []
@@ -13262,6 +14322,14 @@
         "skillId": 202472,
         "hintLevel": 2,
         "detail": "スピード+15 食らいつきLv2 (レスボ対象)"
+      },
+      {
+        "section": "GoalRace",
+        "event": "ジャパンカップの後(シニア級11月後半)",
+        "choice": "1着",
+        "skillId": 202702,
+        "hintLevel": 1,
+        "detail": "探求心Lv1"
       }
     ],
     "fastLearner": []
@@ -13349,6 +14417,14 @@
         "skillId": 202472,
         "hintLevel": 2,
         "detail": "スピード+15 食らいつきLv2 (レスボ対象)"
+      },
+      {
+        "section": "GoalRace",
+        "event": "ジャパンカップの後(シニア級11月後半)",
+        "choice": "1着",
+        "skillId": 202702,
+        "hintLevel": 1,
+        "detail": "探求心Lv1"
       }
     ],
     "fastLearner": [
@@ -13437,6 +14513,14 @@
         "skillId": 203472,
         "hintLevel": 2,
         "detail": "スピード+20? みなぎる闘志Lv2"
+      },
+      {
+        "section": "GoalRace",
+        "event": "ヴィクトリアマイルの後(シニア級5月前半)",
+        "choice": "1着",
+        "skillId": 201042,
+        "hintLevel": 1,
+        "detail": "マイルコーナー○Lv1"
       }
     ],
     "fastLearner": []
@@ -13579,13 +14663,29 @@
         "skillId": 200602,
         "hintLevel": 1,
         "detail": "スピード+10 (レスボ対象)\n差し切り体勢Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "夏の誘いに乗って(クラシック級8月前半)",
+        "choice": "下",
+        "skillId": 202472,
+        "hintLevel": 1,
+        "detail": "食らいつきLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "たまには『お姉ちゃん』みたいに(シニア級8月前半)",
+        "choice": "",
+        "skillId": 202122,
+        "hintLevel": 1,
+        "detail": "恐れぬ心Lv1"
       }
     ],
     "fastLearner": []
   },
   {
     "cardId": 109201,
-    "status": "Partial",
+    "status": "Filled",
     "skills": [
       {
         "section": "Random",
@@ -13634,6 +14734,14 @@
         "skillId": 203122,
         "hintLevel": 1,
         "detail": "パワー+20 スキルPt15（レスボ対象？）\n正面突破Lv1 さらなる高みへLv1"
+      },
+      {
+        "section": "GoalRace",
+        "event": "宝塚記念の後(シニア級6月後半)",
+        "choice": "1着",
+        "skillId": 202982,
+        "hintLevel": 1,
+        "detail": "飛躍の予感Lv1"
       }
     ],
     "fastLearner": []
@@ -13846,8 +14954,91 @@
   },
   {
     "cardId": 109402,
-    "status": "Empty",
-    "skills": [],
+    "status": "Filled",
+    "skills": [
+      {
+        "section": "GoalRace",
+        "event": "東京優駿（日本ダービー）の後(クラシック級5月後半)",
+        "choice": "1着",
+        "skillId": 202522,
+        "hintLevel": 1,
+        "detail": "型破りLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "エンジン再始動(シニア級4月後半)",
+        "choice": "育成イベント「“総長”＆“船長”」で1番目の選択肢を選ぶ",
+        "skillId": 203592,
+        "hintLevel": 1,
+        "detail": "押し通る！Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "エンジン再始動(シニア級4月後半)",
+        "choice": "育成イベント「“総長”＆“船長”」で2番目の選択肢を選ぶ、体力が81以上",
+        "skillId": 203592,
+        "hintLevel": 1,
+        "detail": "押し通る！Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "エンジン再始動(シニア級4月後半)",
+        "choice": "育成イベント「“総長”＆“船長”」で2番目の選択肢を選ぶ、体力が80以下",
+        "skillId": 203592,
+        "hintLevel": 1,
+        "detail": "押し通る！Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "優しい姉貴",
+        "choice": "下",
+        "skillId": 200592,
+        "hintLevel": 1,
+        "detail": "位置取り押し上げLv1"
+      },
+      {
+        "section": "Special",
+        "event": "新チーム結成！(シニア級12月後半)",
+        "choice": "目標のホープフルステークスで勝利する、目標の皐月賞で勝利する、目標の菊花賞で勝利する、有馬記念 (クラシック級)を勝利する、目標の天皇賞（春）で勝利する、目標の有馬記念 (シニア級)で勝利する",
+        "skillId": 202612,
+        "hintLevel": 1,
+        "detail": "溢れる情熱Lv1"
+      },
+      {
+        "section": "Random",
+        "event": "招かれざる客",
+        "choice": "下",
+        "skillId": 202122,
+        "hintLevel": 1,
+        "detail": "恐れぬ心Lv1"
+      },
+      {
+        "section": "Random",
+        "event": "憧れに託されて",
+        "choice": "上",
+        "skillId": 202082,
+        "hintLevel": 1,
+        "detail": "ワンチャンスLv1",
+        "isChance": true
+      },
+      {
+        "section": "Random",
+        "event": "憧れに託されて",
+        "choice": "上",
+        "skillId": 202452,
+        "hintLevel": 1,
+        "detail": "キレる脚Lv1",
+        "isChance": true
+      },
+      {
+        "section": "Random",
+        "event": "憧れに託されて",
+        "choice": "下",
+        "skillId": 202452,
+        "hintLevel": 1,
+        "detail": "キレる脚Lv1"
+      }
+    ],
     "fastLearner": []
   },
   {
@@ -13885,6 +15076,14 @@
         "skillId": 203492,
         "hintLevel": 1,
         "detail": "全ステータス+15 スキルPt+30（レスボ対象） 軽い足取りLv1 火花散らしてLv1"
+      },
+      {
+        "section": "GoalRace",
+        "event": "スプリンターズステークスの後(クラシック級9月後半)",
+        "choice": "1着",
+        "skillId": 203222,
+        "hintLevel": 1,
+        "detail": "アグレッシブLv1"
       }
     ],
     "fastLearner": []
@@ -13940,6 +15139,38 @@
         "skillId": 201172,
         "hintLevel": 1,
         "detail": "スピード+25 パワー+25 スキルPt+10(レスボ対象)\n中距離コーナー◯Lv1 長距離コーナー◯Lv1\n中距離直線◯Lv1 長距離直線◯Lv1"
+      },
+      {
+        "section": "GoalRace",
+        "event": "皐月賞の後(クラシック級4月前半)",
+        "choice": "1着",
+        "skillId": 202612,
+        "hintLevel": 1,
+        "detail": "溢れる情熱Lv1"
+      },
+      {
+        "section": "GoalRace",
+        "event": "東京優駿（日本ダービー）の後(クラシック級5月後半)",
+        "choice": "1着",
+        "skillId": 202102,
+        "hintLevel": 3,
+        "detail": "前のめりLv3"
+      },
+      {
+        "section": "GoalRace",
+        "event": "菊花賞の後(クラシック級10月後半)",
+        "choice": "1着",
+        "skillId": 201422,
+        "hintLevel": 3,
+        "detail": "小休憩Lv3"
+      },
+      {
+        "section": "GoalRace",
+        "event": "有馬記念の後(クラシック級12月後半)",
+        "choice": "1着",
+        "skillId": 202422,
+        "hintLevel": 3,
+        "detail": "がむしゃらLv3"
       }
     ],
     "fastLearner": []
@@ -14114,6 +15345,39 @@
         "skillId": 201672,
         "hintLevel": 2,
         "detail": "スピード+25 パワー+25 賢さ+25 スキルPt+30 前列狙いLv2 レコメンドLv2（レスボ対象）"
+      },
+      {
+        "section": "Outfit",
+        "event": "萌芽に桜は降る(シニア級3月前半)",
+        "choice": "連続イベント1回目で1つ目の選択肢を選択",
+        "skillId": 202302,
+        "hintLevel": 2,
+        "detail": "砂浴び○Lv2"
+      },
+      {
+        "section": "Outfit",
+        "event": "萌芽に桜は降る(シニア級3月前半)",
+        "choice": "連続イベント1回目で2つ目の選択肢を選択",
+        "skillId": 201601,
+        "hintLevel": 2,
+        "detail": "地固めLv2"
+      },
+      {
+        "section": "Outfit",
+        "event": "西日に黄金",
+        "choice": "上",
+        "skillId": 203103,
+        "hintLevel": 1,
+        "detail": "ダートコーナー○Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "西日に黄金",
+        "choice": "下",
+        "skillId": 203103,
+        "hintLevel": 1,
+        "detail": "ダートコーナー○Lv1",
+        "isChance": true
       }
     ],
     "fastLearner": []
@@ -14398,6 +15662,14 @@
         "skillId": 202122,
         "hintLevel": 1,
         "detail": "スタミナ+15 恐れぬ心Lv1"
+      },
+      {
+        "section": "GoalRace",
+        "event": "ジャパンカップの後(シニア級11月後半)",
+        "choice": "1着",
+        "skillId": 202472,
+        "hintLevel": 1,
+        "detail": "食らいつきLv1"
       }
     ],
     "fastLearner": [
@@ -14462,6 +15734,30 @@
         "skillId": 202122,
         "hintLevel": 1,
         "detail": "スタミナ+15 恐れぬ心Lv1"
+      },
+      {
+        "section": "GoalRace",
+        "event": "ジャパンカップの後(シニア級11月後半)",
+        "choice": "1着",
+        "skillId": 202472,
+        "hintLevel": 1,
+        "detail": "食らいつきLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "砂糖の焦げは、カラメル(シニア級3月前半)",
+        "choice": "育成イベント「愛の日、愛の音」で1番目の選択肢を選ぶ",
+        "skillId": 201661,
+        "hintLevel": 1,
+        "detail": "遊びはおしまいっ！Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "砂糖の焦げは、カラメル(シニア級3月前半)",
+        "choice": "育成イベント「愛の日、愛の音」で2番目の選択肢を選ぶ",
+        "skillId": 201661,
+        "hintLevel": 1,
+        "detail": "遊びはおしまいっ！Lv1"
       }
     ],
     "fastLearner": [
@@ -14930,6 +16226,14 @@
         "skillId": 202622,
         "hintLevel": 1,
         "detail": "スピード+25 スタミナ+25 パワー+25\n（レースボーナスも適用される） \n位置取り押し上げLv1 がむしゃらLv1 進出開始Lv1"
+      },
+      {
+        "section": "GoalRace",
+        "event": "天皇賞（春）の後(シニア級4月後半)",
+        "choice": "1着",
+        "skillId": 202562,
+        "hintLevel": 1,
+        "detail": "ロックオンLv1"
       }
     ],
     "fastLearner": [
@@ -15010,6 +16314,30 @@
         "skillId": 202622,
         "hintLevel": 1,
         "detail": "スピード+25 スタミナ+25 パワー+25\n（レースボーナスも適用される） \n位置取り押し上げLv1 がむしゃらLv1 進出開始Lv1"
+      },
+      {
+        "section": "GoalRace",
+        "event": "天皇賞（春）の後(シニア級4月後半)",
+        "choice": "1着",
+        "skillId": 202562,
+        "hintLevel": 1,
+        "detail": "ロックオンLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "軽やか秋色ミルフィーユ(シニア級10月前半)",
+        "choice": "",
+        "skillId": 202452,
+        "hintLevel": 1,
+        "detail": "キレる脚Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "癒しのミラクルオアシス",
+        "choice": "下",
+        "skillId": 201702,
+        "hintLevel": 1,
+        "detail": "ありったけLv1"
       }
     ],
     "fastLearner": [
@@ -15239,8 +16567,73 @@
   },
   {
     "cardId": 110802,
-    "status": "Empty",
-    "skills": [],
+    "status": "Filled",
+    "skills": [
+      {
+        "section": "GoalRace",
+        "event": "東京優駿（日本ダービー）の後(クラシック級5月後半)",
+        "choice": "1着",
+        "skillId": 202602,
+        "hintLevel": 1,
+        "detail": "イグニッションLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "トリック・トリック・トリック！(クラシック級10月後半)",
+        "choice": "上",
+        "skillId": 203362,
+        "hintLevel": 1,
+        "detail": "一歩ずつ前へLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "トリック・トリック・トリック！(クラシック級10月後半)",
+        "choice": "下",
+        "skillId": 203362,
+        "hintLevel": 1,
+        "detail": "一歩ずつ前へLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "WILD/ROSE",
+        "choice": "上",
+        "skillId": 203152,
+        "hintLevel": 1,
+        "detail": "むきだしの情熱Lv1"
+      },
+      {
+        "section": "Special",
+        "event": "“世代最強”(シニア級12月後半)",
+        "choice": "クラシック三冠を獲得する (皐月賞, 東京優駿（日本ダービー）, 菊花賞)、有馬記念 (クラシック級), 有馬記念 (シニア級)をすべて勝利する、春シニア三冠を獲得する (大阪杯, 天皇賞（春）, 宝塚記念 (シニア級))、秋シニア三冠を獲得する (天皇賞（秋） (シニア級), ジャパンカップ (シニア級), 有馬記念 (シニア級))",
+        "skillId": 202102,
+        "hintLevel": 2,
+        "detail": "前のめりLv2"
+      },
+      {
+        "section": "Special",
+        "event": "“世代最強”(シニア級12月後半)",
+        "choice": "クラシック三冠を獲得する (皐月賞, 東京優駿（日本ダービー）, 菊花賞)、有馬記念 (クラシック級), 有馬記念 (シニア級)をすべて勝利する、春シニア三冠を獲得する (大阪杯, 天皇賞（春）, 宝塚記念 (シニア級))、秋シニア三冠を獲得する (天皇賞（秋） (シニア級), ジャパンカップ (シニア級), 有馬記念 (シニア級))",
+        "skillId": 202522,
+        "hintLevel": 2,
+        "detail": "型破りLv2"
+      },
+      {
+        "section": "Special",
+        "event": "“世代最強”(シニア級12月後半)",
+        "choice": "クラシック三冠を獲得する (皐月賞, 東京優駿（日本ダービー）, 菊花賞)、有馬記念 (クラシック級), 有馬記念 (シニア級)をすべて勝利する、春シニア三冠を獲得する (大阪杯, 天皇賞（春）, 宝塚記念 (シニア級))、秋シニア三冠を獲得する (天皇賞（秋） (シニア級), ジャパンカップ (シニア級), 有馬記念 (シニア級))",
+        "skillId": 202662,
+        "hintLevel": 2,
+        "detail": "込み上げる熱Lv2"
+      },
+      {
+        "section": "Random",
+        "event": "ドゥラメンテの日常",
+        "choice": "下",
+        "skillId": 202932,
+        "hintLevel": 1,
+        "detail": "影踏みLv1"
+      }
+    ],
     "fastLearner": []
   },
   {
@@ -15508,7 +16901,7 @@
   },
   {
     "cardId": 111002,
-    "status": "Partial",
+    "status": "Filled",
     "skills": [
       {
         "section": "Random",
@@ -15549,6 +16942,30 @@
         "skillId": 200602,
         "hintLevel": 1,
         "detail": "スピード+15 スタミナ+15 パワー+15 根性+15 賢さ+15 差し切り体勢Lv1（レスボ対象）"
+      },
+      {
+        "section": "Outfit",
+        "event": "未来への路(シニア級6月前半)",
+        "choice": "上",
+        "skillId": 203222,
+        "hintLevel": 1,
+        "detail": "アグレッシブLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "未来への路(シニア級6月前半)",
+        "choice": "下",
+        "skillId": 203222,
+        "hintLevel": 1,
+        "detail": "アグレッシブLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "花束をあなたに",
+        "choice": "上",
+        "skillId": 201312,
+        "hintLevel": 1,
+        "detail": "先行直線○Lv1"
       }
     ],
     "fastLearner": []
@@ -15691,6 +17108,14 @@
         "skillId": 203132,
         "hintLevel": 2,
         "detail": "全基礎能力+20 スキルPt+45（レスボ対象） 直滑降Lv2 素直な一歩Lv2 決定打Lv2"
+      },
+      {
+        "section": "Random",
+        "event": "気兼ねのないカルテット",
+        "choice": "下",
+        "skillId": 201591,
+        "hintLevel": 1,
+        "detail": "ウマ好みLv1"
       }
     ],
     "fastLearner": []
@@ -15752,13 +17177,78 @@
   },
   {
     "cardId": 111302,
-    "status": "Empty",
-    "skills": [],
+    "status": "Filled",
+    "skills": [
+      {
+        "section": "GoalRace",
+        "event": "オークスの後(クラシック級5月後半)",
+        "choice": "1着",
+        "skillId": 203632,
+        "hintLevel": 3,
+        "detail": "夢への挑戦Lv3"
+      },
+      {
+        "section": "GoalRace",
+        "event": "秋華賞の後(クラシック級10月後半)",
+        "choice": "1着",
+        "skillId": 203222,
+        "hintLevel": 3,
+        "detail": "アグレッシブLv3"
+      },
+      {
+        "section": "GoalRace",
+        "event": "エリザベス女王杯の後(クラシック級11月前半)",
+        "choice": "1着",
+        "skillId": 203132,
+        "hintLevel": 1,
+        "detail": "決定打Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "燃えてんですぅーっ！(クラシック級8月前半)",
+        "choice": "下",
+        "skillId": 202742,
+        "hintLevel": 1,
+        "detail": "品行方正Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "やればできるしっ！(シニア級8月前半)",
+        "choice": "",
+        "skillId": 203862,
+        "hintLevel": 1,
+        "detail": "気ままな足取りLv1"
+      },
+      {
+        "section": "Special",
+        "event": "海が映すあなたの未来(シニア級12月後半)",
+        "choice": "いずれかのG1レースを9+回勝利する、トリプルティアラを獲得する (桜花賞, オークス, 秋華賞)",
+        "skillId": 202702,
+        "hintLevel": 2,
+        "detail": "探求心Lv2"
+      },
+      {
+        "section": "Special",
+        "event": "海が映すあなたの未来(シニア級12月後半)",
+        "choice": "いずれかのG1レースを9+回勝利する、トリプルティアラを獲得する (桜花賞, オークス, 秋華賞)",
+        "skillId": 203502,
+        "hintLevel": 2,
+        "detail": "比類なきLv2"
+      },
+      {
+        "section": "Random",
+        "event": "マシュマロときどきアイアンメンタル",
+        "choice": "下",
+        "skillId": 201631,
+        "hintLevel": 1,
+        "detail": "シンパシーLv1"
+      }
+    ],
     "fastLearner": []
   },
   {
     "cardId": 111401,
-    "status": "Partial",
+    "status": "Filled",
     "skills": [
       {
         "section": "Random",
@@ -15958,8 +17448,113 @@
   },
   {
     "cardId": 111602,
-    "status": "Empty",
-    "skills": [],
+    "status": "Filled",
+    "skills": [
+      {
+        "section": "GoalRace",
+        "event": "ジャパンカップの後(クラシック級11月後半)",
+        "choice": "1着",
+        "skillId": 202652,
+        "hintLevel": 1,
+        "detail": "自信家Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "ただひとりのプリンセス(シニア級6月前半)",
+        "choice": "上、育成イベント「強者の一着」で1番目の選択肢を選ぶ",
+        "skillId": 203512,
+        "hintLevel": 1,
+        "detail": "覇気十分Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "ただひとりのプリンセス(シニア級6月前半)",
+        "choice": "上、育成イベント「強者の一着」で2番目の選択肢を選ぶ",
+        "skillId": 203512,
+        "hintLevel": 1,
+        "detail": "覇気十分Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "ただひとりのプリンセス(シニア級6月前半)",
+        "choice": "下、育成イベント「強者の一着」で1番目の選択肢を選ぶ",
+        "skillId": 203512,
+        "hintLevel": 1,
+        "detail": "覇気十分Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "ただひとりのプリンセス(シニア級6月前半)",
+        "choice": "下、育成イベント「強者の一着」で2番目の選択肢を選ぶ",
+        "skillId": 203512,
+        "hintLevel": 1,
+        "detail": "覇気十分Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "ジェンティルドンナの部屋",
+        "choice": "下",
+        "skillId": 202102,
+        "hintLevel": 1,
+        "detail": "前のめりLv1"
+      },
+      {
+        "section": "Special",
+        "event": "珠玉の力を献上せよ(シニア級12月後半)",
+        "choice": "オルフェーヴルが出走するG1レースを最低4回勝利する、or ゴールドシップが出走するG1レースを最低6回勝利する、オルフェーヴルが出走するG1レースを最低4回勝利する",
+        "skillId": 201342,
+        "hintLevel": 1,
+        "detail": "直滑降Lv1"
+      },
+      {
+        "section": "Special",
+        "event": "珠玉の力を献上せよ(シニア級12月後半)",
+        "choice": "オルフェーヴルが出走するG1レースを最低4回勝利する、or ゴールドシップが出走するG1レースを最低6回勝利する、ゴールドシップが出走するG1レースを最低6回勝利する",
+        "skillId": 201312,
+        "hintLevel": 2,
+        "detail": "先行直線○Lv2"
+      },
+      {
+        "section": "Special",
+        "event": "珠玉の力を献上せよ(シニア級12月後半)",
+        "choice": "オルフェーヴルが出走するG1レースを最低4回勝利する、or ゴールドシップが出走するG1レースを最低6回勝利する、ゴールドシップが出走するG1レースを最低6回勝利する",
+        "skillId": 202372,
+        "hintLevel": 2,
+        "detail": "攻めの姿勢Lv2"
+      },
+      {
+        "section": "Special",
+        "event": "珠玉の力を献上せよ(シニア級12月後半)",
+        "choice": "オルフェーヴルが出走するG1レースを最低4回勝利する、or ゴールドシップが出走するG1レースを最低6回勝利する、オルフェーヴルが出走するG1レースを最低4回勝利する、ゴールドシップが出走するG1レースを最低6回勝利する",
+        "skillId": 201312,
+        "hintLevel": 2,
+        "detail": "先行直線○Lv2"
+      },
+      {
+        "section": "Special",
+        "event": "珠玉の力を献上せよ(シニア級12月後半)",
+        "choice": "オルフェーヴルが出走するG1レースを最低4回勝利する、or ゴールドシップが出走するG1レースを最低6回勝利する、オルフェーヴルが出走するG1レースを最低4回勝利する、ゴールドシップが出走するG1レースを最低6回勝利する",
+        "skillId": 201342,
+        "hintLevel": 2,
+        "detail": "直滑降Lv2"
+      },
+      {
+        "section": "Special",
+        "event": "珠玉の力を献上せよ(シニア級12月後半)",
+        "choice": "オルフェーヴルが出走するG1レースを最低4回勝利する、or ゴールドシップが出走するG1レースを最低6回勝利する、オルフェーヴルが出走するG1レースを最低4回勝利する、ゴールドシップが出走するG1レースを最低6回勝利する",
+        "skillId": 202372,
+        "hintLevel": 2,
+        "detail": "攻めの姿勢Lv2"
+      },
+      {
+        "section": "Random",
+        "event": "貴婦人とルームメイト",
+        "choice": "下",
+        "skillId": 201902,
+        "hintLevel": 1,
+        "detail": "真っ向勝負Lv1"
+      }
+    ],
     "fastLearner": [
       {
         "section": "AfterRace",
@@ -16052,7 +17647,7 @@
   },
   {
     "cardId": 111801,
-    "status": "Partial",
+    "status": "Filled",
     "skills": [
       {
         "section": "GoalRace",
@@ -16069,6 +17664,38 @@
         "skillId": 203152,
         "hintLevel": 1,
         "detail": "スタミナ+10 賢さ+10 むきだしの情熱Lv1（レスボ対象）"
+      },
+      {
+        "section": "Random",
+        "event": "氷の女王と赫き聖女",
+        "choice": "下",
+        "skillId": 202602,
+        "hintLevel": 1,
+        "detail": "イグニッションLv1"
+      },
+      {
+        "section": "Random",
+        "event": "ワンダフルな遭遇",
+        "choice": "下、1",
+        "skillId": 201382,
+        "hintLevel": 1,
+        "detail": "差し直線○Lv1"
+      },
+      {
+        "section": "Random",
+        "event": "ワンダフルな遭遇",
+        "choice": "下、2",
+        "skillId": 201382,
+        "hintLevel": 1,
+        "detail": "差し直線○Lv1"
+      },
+      {
+        "section": "Random",
+        "event": "ワンダフルな遭遇",
+        "choice": "育成イベント「ワンダフルな遭遇」を2回以上目撃する、育成イベント「ワンダフルな遭遇」で1番目の選択肢を選ぶ",
+        "skillId": 201382,
+        "hintLevel": 1,
+        "detail": "差し直線○Lv1"
       }
     ],
     "fastLearner": [
@@ -16125,6 +17752,14 @@
         "skillId": 202902,
         "hintLevel": 2,
         "detail": "スピード+30 スタミナ+30 仕掛け抜群Lv2 推力十分Lv2"
+      },
+      {
+        "section": "GoalRace",
+        "event": "東京優駿（日本ダービー）の後(クラシック級5月後半)",
+        "choice": "1着",
+        "skillId": 202382,
+        "hintLevel": 3,
+        "detail": "打開策Lv3"
       }
     ],
     "fastLearner": []
@@ -16172,6 +17807,30 @@
         "skillId": 202902,
         "hintLevel": 2,
         "detail": "スピード+30 スタミナ+30 仕掛け抜群Lv2 推力十分Lv2"
+      },
+      {
+        "section": "GoalRace",
+        "event": "東京優駿（日本ダービー）の後(クラシック級5月後半)",
+        "choice": "1着",
+        "skillId": 202382,
+        "hintLevel": 3,
+        "detail": "打開策Lv3"
+      },
+      {
+        "section": "Outfit",
+        "event": "マイ・ディア・リコレクション(ジュニア級12月後半)",
+        "choice": "下",
+        "skillId": 203582,
+        "hintLevel": 1,
+        "detail": "捕捉Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "ホーリーナイト・ワンダー(シニア級12月前半)",
+        "choice": "中",
+        "skillId": 200202,
+        "hintLevel": 1,
+        "detail": "冬ウマ娘○Lv1"
       }
     ],
     "fastLearner": []
@@ -16281,7 +17940,7 @@
   },
   {
     "cardId": 112401,
-    "status": "Partial",
+    "status": "Filled",
     "skills": [
       {
         "section": "Random",
@@ -16298,13 +17957,45 @@
         "skillId": 201352,
         "hintLevel": 1,
         "detail": "栄養補給Lv+1"
+      },
+      {
+        "section": "GoalRace",
+        "event": "天皇賞（秋）の後(クラシック級10月後半)",
+        "choice": "1着",
+        "skillId": 202982,
+        "hintLevel": 1,
+        "detail": "飛躍の予感Lv1"
+      },
+      {
+        "section": "GoalRace",
+        "event": "ジャパンカップの後(クラシック級11月後半)",
+        "choice": "1着",
+        "skillId": 201322,
+        "hintLevel": 3,
+        "detail": "先行コーナー○Lv3"
+      },
+      {
+        "section": "Special",
+        "event": "夢のような、奇跡のような(シニア級12月後半)",
+        "choice": "マイルG1レースを3つ勝利する、芝のみ",
+        "skillId": 201032,
+        "hintLevel": 2,
+        "detail": "マイル直線○Lv2"
+      },
+      {
+        "section": "Special",
+        "event": "奇跡のような、夢のような(シニア級12月後半)",
+        "choice": "育成イベント「デビュー戦の後に・先んじて」で2番目の選択肢を選ぶ、皐月賞, 大阪杯, 天皇賞（秋） (クラシック級), 天皇賞（秋） (シニア級)をすべて勝利する",
+        "skillId": 201102,
+        "hintLevel": 1,
+        "detail": "中距離直線○Lv1"
       }
     ],
     "fastLearner": []
   },
   {
     "cardId": 112402,
-    "status": "Partial",
+    "status": "Filled",
     "skills": [
       {
         "section": "Random",
@@ -16321,25 +18012,227 @@
         "skillId": 201352,
         "hintLevel": 1,
         "detail": "栄養補給Lv+1"
+      },
+      {
+        "section": "GoalRace",
+        "event": "天皇賞（秋）の後(クラシック級10月後半)",
+        "choice": "1着",
+        "skillId": 202982,
+        "hintLevel": 1,
+        "detail": "飛躍の予感Lv1"
+      },
+      {
+        "section": "GoalRace",
+        "event": "ジャパンカップの後(クラシック級11月後半)",
+        "choice": "1着",
+        "skillId": 201322,
+        "hintLevel": 3,
+        "detail": "先行コーナー○Lv3"
+      },
+      {
+        "section": "Outfit",
+        "event": "運否天賦も何のその(クラシック級1月前半)",
+        "choice": "上",
+        "skillId": 203422,
+        "hintLevel": 1,
+        "detail": "己を信じてLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "運否天賦も何のその(クラシック級1月前半)",
+        "choice": "下",
+        "skillId": 203422,
+        "hintLevel": 1,
+        "detail": "己を信じてLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "似た者同士のパトロール",
+        "choice": "下",
+        "skillId": 203712,
+        "hintLevel": 1,
+        "detail": "勇気の一歩Lv1"
+      },
+      {
+        "section": "Special",
+        "event": "夢のような、奇跡のような(シニア級12月後半)",
+        "choice": "マイルG1レースを3つ勝利する、芝のみ",
+        "skillId": 201032,
+        "hintLevel": 2,
+        "detail": "マイル直線○Lv2"
+      },
+      {
+        "section": "Special",
+        "event": "奇跡のような、夢のような(シニア級12月後半)",
+        "choice": "育成イベント「デビュー戦の後に・先んじて」で2番目の選択肢を選ぶ、皐月賞, 大阪杯, 天皇賞（秋） (クラシック級), 天皇賞（秋） (シニア級)をすべて勝利する",
+        "skillId": 201102,
+        "hintLevel": 1,
+        "detail": "中距離直線○Lv1"
       }
     ],
     "fastLearner": []
   },
   {
     "cardId": 112701,
-    "status": "Empty",
-    "skills": [],
+    "status": "Filled",
+    "skills": [
+      {
+        "section": "OtherRace",
+        "event": "皐月賞の後(クラシック級4月前半)",
+        "choice": "1着",
+        "skillId": 202472,
+        "hintLevel": 3,
+        "detail": "食らいつきLv3"
+      },
+      {
+        "section": "GoalRace",
+        "event": "ジャパンカップの後(クラシック級11月後半)",
+        "choice": "1着",
+        "skillId": 202982,
+        "hintLevel": 3,
+        "detail": "飛躍の予感Lv3"
+      },
+      {
+        "section": "GoalRace",
+        "event": "天皇賞（春）の後(シニア級4月後半)",
+        "choice": "1着",
+        "skillId": 200562,
+        "hintLevel": 1,
+        "detail": "スタミナキープLv1"
+      },
+      {
+        "section": "Special",
+        "event": "CASE.　マメちん(シニア級12月後半)",
+        "choice": "皐月賞を勝利する、目標の東京優駿（日本ダービー）で勝利する、有馬記念 (クラシック級)を勝利する、目標の天皇賞（春）で勝利する、目標の宝塚記念 (シニア級)で勝利する、ジャパンカップ (シニア級)を勝利する、目標の有馬記念 (シニア級)で勝利する",
+        "skillId": 201182,
+        "hintLevel": 2,
+        "detail": "長距離コーナー○Lv2"
+      },
+      {
+        "section": "Special",
+        "event": "CASE.　マメちん(シニア級12月後半)",
+        "choice": "皐月賞を勝利する、目標の東京優駿（日本ダービー）で勝利する、有馬記念 (クラシック級)を勝利する、目標の天皇賞（春）で勝利する、目標の宝塚記念 (シニア級)で勝利する、ジャパンカップ (シニア級)を勝利する、目標の有馬記念 (シニア級)で勝利する",
+        "skillId": 201591,
+        "hintLevel": 2,
+        "detail": "ウマ好みLv2"
+      },
+      {
+        "section": "Random",
+        "event": "鋭く、突入！",
+        "choice": "下",
+        "skillId": 202012,
+        "hintLevel": 1,
+        "detail": "影打Lv1"
+      },
+      {
+        "section": "Random",
+        "event": "無敵のツーマンセル",
+        "choice": "上",
+        "skillId": 203412,
+        "hintLevel": 1,
+        "detail": "地道に重ねてLv1"
+      },
+      {
+        "section": "Random",
+        "event": "無敵のツーマンセル",
+        "choice": "中",
+        "skillId": 203132,
+        "hintLevel": 1,
+        "detail": "決定打Lv1"
+      }
+    ],
     "fastLearner": []
   },
   {
     "cardId": 112702,
-    "status": "Empty",
-    "skills": [],
+    "status": "Filled",
+    "skills": [
+      {
+        "section": "OtherRace",
+        "event": "皐月賞の後(クラシック級4月前半)",
+        "choice": "1着",
+        "skillId": 202472,
+        "hintLevel": 3,
+        "detail": "食らいつきLv3"
+      },
+      {
+        "section": "GoalRace",
+        "event": "ジャパンカップの後(クラシック級11月後半)",
+        "choice": "1着",
+        "skillId": 202982,
+        "hintLevel": 3,
+        "detail": "飛躍の予感Lv3"
+      },
+      {
+        "section": "GoalRace",
+        "event": "天皇賞（春）の後(シニア級4月後半)",
+        "choice": "1着",
+        "skillId": 200562,
+        "hintLevel": 1,
+        "detail": "スタミナキープLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "誠実なる信念(シニア級10月前半)",
+        "choice": "",
+        "skillId": 203032,
+        "hintLevel": 1,
+        "detail": "素直な一歩Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "最重要任務（？）始動！！",
+        "choice": "下",
+        "skillId": 203422,
+        "hintLevel": 1,
+        "detail": "己を信じてLv1"
+      },
+      {
+        "section": "Special",
+        "event": "CASE.　マメちん(シニア級12月後半)",
+        "choice": "皐月賞を勝利する、目標の東京優駿（日本ダービー）で勝利する、有馬記念 (クラシック級)を勝利する、目標の天皇賞（春）で勝利する、目標の宝塚記念 (シニア級)で勝利する、ジャパンカップ (シニア級)を勝利する、目標の有馬記念 (シニア級)で勝利する",
+        "skillId": 201182,
+        "hintLevel": 2,
+        "detail": "長距離コーナー○Lv2"
+      },
+      {
+        "section": "Special",
+        "event": "CASE.　マメちん(シニア級12月後半)",
+        "choice": "皐月賞を勝利する、目標の東京優駿（日本ダービー）で勝利する、有馬記念 (クラシック級)を勝利する、目標の天皇賞（春）で勝利する、目標の宝塚記念 (シニア級)で勝利する、ジャパンカップ (シニア級)を勝利する、目標の有馬記念 (シニア級)で勝利する",
+        "skillId": 201591,
+        "hintLevel": 2,
+        "detail": "ウマ好みLv2"
+      },
+      {
+        "section": "Random",
+        "event": "鋭く、突入！",
+        "choice": "下",
+        "skillId": 202012,
+        "hintLevel": 1,
+        "detail": "影打Lv1"
+      },
+      {
+        "section": "Random",
+        "event": "無敵のツーマンセル",
+        "choice": "上",
+        "skillId": 203412,
+        "hintLevel": 1,
+        "detail": "地道に重ねてLv1"
+      },
+      {
+        "section": "Random",
+        "event": "無敵のツーマンセル",
+        "choice": "中",
+        "skillId": 203132,
+        "hintLevel": 1,
+        "detail": "決定打Lv1"
+      }
+    ],
     "fastLearner": []
   },
   {
     "cardId": 112901,
-    "status": "Partial",
+    "status": "Filled",
     "skills": [
       {
         "section": "Random",
@@ -16387,7 +18280,7 @@
   },
   {
     "cardId": 113001,
-    "status": "Partial",
+    "status": "Filled",
     "skills": [
       {
         "section": "GoalRace",
@@ -16452,6 +18345,14 @@
         "skillId": 202742,
         "hintLevel": 1,
         "detail": "パワー+10 根性+10 スキルPt+10 好戦的Lv1 品行方正Lv1（レスボ対象）"
+      },
+      {
+        "section": "Random",
+        "event": "背を追うふたりは",
+        "choice": "下",
+        "skillId": 202472,
+        "hintLevel": 1,
+        "detail": "食らいつきLv1"
       }
     ],
     "fastLearner": []
@@ -16538,7 +18439,7 @@
   },
   {
     "cardId": 113201,
-    "status": "Partial",
+    "status": "Filled",
     "skills": [
       {
         "section": "Random",
@@ -16642,7 +18543,7 @@
   },
   {
     "cardId": 113202,
-    "status": "Partial",
+    "status": "Filled",
     "skills": [
       {
         "section": "Random",
@@ -16865,7 +18766,7 @@
   },
   {
     "cardId": 113401,
-    "status": "Partial",
+    "status": "Filled",
     "skills": [
       {
         "section": "GoalRace",
@@ -16914,13 +18815,61 @@
         "skillId": 203652,
         "hintLevel": 1,
         "detail": "スピード+20 スタミナ+15 パワー+10 スキルPt+15 淀みなしLv1 活路を拓く！Lv1（レスボ対象）"
+      },
+      {
+        "section": "GoalRace",
+        "event": "オークスの後(クラシック級5月後半)",
+        "choice": "1着",
+        "skillId": 203132,
+        "hintLevel": 3,
+        "detail": "決定打Lv3"
+      },
+      {
+        "section": "Random",
+        "event": "込めた心は",
+        "choice": "下",
+        "skillId": 204412,
+        "hintLevel": 1,
+        "detail": "憂いなしLv1"
+      },
+      {
+        "section": "Random",
+        "event": "花咲く季節に",
+        "choice": "春",
+        "skillId": 200172,
+        "hintLevel": 2,
+        "detail": "春ウマ娘○Lv2"
+      },
+      {
+        "section": "Random",
+        "event": "花咲く季節に",
+        "choice": "夏",
+        "skillId": 200182,
+        "hintLevel": 2,
+        "detail": "夏ウマ娘○Lv2"
+      },
+      {
+        "section": "Random",
+        "event": "花咲く季節に",
+        "choice": "秋",
+        "skillId": 200192,
+        "hintLevel": 2,
+        "detail": "秋ウマ娘○Lv2"
+      },
+      {
+        "section": "Random",
+        "event": "花咲く季節に",
+        "choice": "冬",
+        "skillId": 200202,
+        "hintLevel": 2,
+        "detail": "冬ウマ娘○Lv2"
       }
     ],
     "fastLearner": []
   },
   {
     "cardId": 113501,
-    "status": "Partial",
+    "status": "Filled",
     "skills": [
       {
         "section": "Random",
@@ -16991,7 +18940,7 @@
   },
   {
     "cardId": 113601,
-    "status": "Partial",
+    "status": "Filled",
     "skills": [
       {
         "section": "GoalRace",
@@ -17040,13 +18989,38 @@
         "skillId": 203792,
         "hintLevel": 1,
         "detail": "パワー+10 根性+10 好戦的Lv1（レスボ対象）"
+      },
+      {
+        "section": "Random",
+        "event": "紡がれし、紅き聖女の異セカイ奇譚",
+        "choice": "下",
+        "skillId": 203632,
+        "hintLevel": 1,
+        "detail": "夢への挑戦Lv1"
+      },
+      {
+        "section": "Random",
+        "event": "聖女とコーヒー",
+        "choice": "上",
+        "skillId": 202172,
+        "hintLevel": 1,
+        "detail": "下り坂巧者Lv1"
+      },
+      {
+        "section": "Random",
+        "event": "聖女とコーヒー",
+        "choice": "中",
+        "skillId": 202172,
+        "hintLevel": 1,
+        "detail": "下り坂巧者Lv1",
+        "isChance": true
       }
     ],
     "fastLearner": []
   },
   {
     "cardId": 113701,
-    "status": "Partial",
+    "status": "Filled",
     "skills": [
       {
         "section": "Random",
@@ -17079,6 +19053,22 @@
         "skillId": 203652,
         "hintLevel": 1,
         "detail": "スピード+10 スタミナ+10 (レスボ対象) 活路を拓くLv1"
+      },
+      {
+        "section": "GoalRace",
+        "event": "ジャパンカップの後(シニア級11月後半)",
+        "choice": "1着",
+        "skillId": 201272,
+        "hintLevel": 3,
+        "detail": "先頭プライドLv3"
+      },
+      {
+        "section": "Fixed",
+        "event": "逆転の切り札(シニア級11月後半)",
+        "choice": "下",
+        "skillId": 202051,
+        "hintLevel": 0,
+        "detail": "スキルpt-180 スキル「大逃げ」を獲得"
       }
     ],
     "fastLearner": []
@@ -17158,6 +19148,22 @@
         "skillId": 204622,
         "hintLevel": 3,
         "detail": "連綿Lv3 上記デバフスキル3種消去"
+      },
+      {
+        "section": "Special",
+        "event": "運命をなぞる(シニア級12月後半)",
+        "choice": "春シニア三冠を獲得する (大阪杯, 天皇賞（春）, 宝塚記念 (シニア級))、秋シニア三冠を獲得する (天皇賞（秋） (シニア級), ジャパンカップ (シニア級), 有馬記念 (シニア級))",
+        "skillId": 202372,
+        "hintLevel": 1,
+        "detail": "攻めの姿勢Lv1"
+      },
+      {
+        "section": "Special",
+        "event": "運命をなぞる(シニア級12月後半)",
+        "choice": "春シニア三冠を獲得する (大阪杯, 天皇賞（春）, 宝塚記念 (シニア級))、秋シニア三冠を獲得する (天皇賞（秋） (シニア級), ジャパンカップ (シニア級), 有馬記念 (シニア級))",
+        "skillId": 203232,
+        "hintLevel": 1,
+        "detail": "逸る足取りLv1"
       }
     ],
     "fastLearner": [
@@ -17181,7 +19187,7 @@
   },
   {
     "cardId": 114301,
-    "status": "Partial",
+    "status": "Filled",
     "skills": [
       {
         "section": "GoalRace",
@@ -17246,6 +19252,22 @@
         "skillId": 203652,
         "hintLevel": 2,
         "detail": "スタミナ+15 パワー+15 賢さ+15 スキルPt+30（レスボ対象） 端緒Lv2 心惹かれてLv2 活路を拓くLv2"
+      },
+      {
+        "section": "Random",
+        "event": "特技：『非言語コミュニケーション』",
+        "choice": "下",
+        "skillId": 201631,
+        "hintLevel": 1,
+        "detail": "シンパシーLv1"
+      },
+      {
+        "section": "Random",
+        "event": "広がって、繋がって",
+        "choice": "中",
+        "skillId": 202272,
+        "hintLevel": 1,
+        "detail": "盛り返しLv1"
       }
     ],
     "fastLearner": [
@@ -17269,19 +19291,167 @@
   },
   {
     "cardId": 114401,
-    "status": "Empty",
-    "skills": [],
+    "status": "Filled",
+    "skills": [
+      {
+        "section": "GoalRace",
+        "event": "皐月賞の後(クラシック級4月前半)",
+        "choice": "1着",
+        "skillId": 204362,
+        "hintLevel": 3,
+        "detail": "大立ち回りLv3"
+      },
+      {
+        "section": "GoalRace",
+        "event": "東京優駿（日本ダービー）の後(クラシック級5月後半)",
+        "choice": "1着",
+        "skillId": 204052,
+        "hintLevel": 3,
+        "detail": "灯を胸にLv3"
+      },
+      {
+        "section": "GoalRace",
+        "event": "ジャパンカップの後(クラシック級11月後半)",
+        "choice": "1着",
+        "skillId": 202982,
+        "hintLevel": 1,
+        "detail": "飛躍の予感Lv1"
+      },
+      {
+        "section": "GoalRace",
+        "event": "天皇賞（秋）の後(シニア級10月後半)",
+        "choice": "1着",
+        "skillId": 203032,
+        "hintLevel": 3,
+        "detail": "素直な一歩Lv3"
+      },
+      {
+        "section": "GoalRace",
+        "event": "ジャパンカップの後(シニア級11月後半)",
+        "choice": "1着",
+        "skillId": 202702,
+        "hintLevel": 3,
+        "detail": "探求心Lv3"
+      },
+      {
+        "section": "Special",
+        "event": "薔薇の冠、その傍らに(クラシック級10月後半)",
+        "choice": "クラシック三冠を獲得する (皐月賞, 東京優駿（日本ダービー）, 菊花賞)",
+        "skillId": 204412,
+        "hintLevel": 1,
+        "detail": "憂いなしLv1"
+      },
+      {
+        "section": "Random",
+        "event": "スパイス薫る回顧録",
+        "choice": "下",
+        "skillId": 204372,
+        "hintLevel": 1,
+        "detail": "流れに任せてLv1"
+      },
+      {
+        "section": "Random",
+        "event": "王子の頼もしき戦友たち",
+        "choice": "上",
+        "skillId": 203052,
+        "hintLevel": 1,
+        "detail": "揺るがぬ信念Lv1"
+      },
+      {
+        "section": "Random",
+        "event": "王子の頼もしき戦友たち",
+        "choice": "中",
+        "skillId": 202502,
+        "hintLevel": 1,
+        "detail": "向こう見ずLv1"
+      },
+      {
+        "section": "Random",
+        "event": "王子の頼もしき戦友たち",
+        "choice": "下",
+        "skillId": 204072,
+        "hintLevel": 1,
+        "detail": "気持ちを乗せてLv1"
+      }
+    ],
     "fastLearner": []
   },
   {
     "cardId": 114501,
-    "status": "Empty",
-    "skills": [],
+    "status": "Filled",
+    "skills": [
+      {
+        "section": "OtherRace",
+        "event": "皐月賞の後(クラシック級4月前半)",
+        "choice": "1着",
+        "skillId": 203852,
+        "hintLevel": 3,
+        "detail": "心惹かれてLv3"
+      },
+      {
+        "section": "GoalRace",
+        "event": "東京優駿（日本ダービー）の後(クラシック級5月後半)",
+        "choice": "1着",
+        "skillId": 202172,
+        "hintLevel": 3,
+        "detail": "下り坂巧者Lv3"
+      },
+      {
+        "section": "GoalRace",
+        "event": "有馬記念の後(クラシック級12月後半)",
+        "choice": "1着",
+        "skillId": 200492,
+        "hintLevel": 3,
+        "detail": "垂れウマ回避Lv3"
+      },
+      {
+        "section": "GoalRace",
+        "event": "日経新春杯の後(シニア級1月前半)",
+        "choice": "1着",
+        "skillId": 201651,
+        "hintLevel": 1,
+        "detail": "スリップストリームLv1"
+      },
+      {
+        "section": "Special",
+        "event": "白一色のリバーシ(シニア級12月後半)",
+        "choice": "秋シニア三冠を獲得する (天皇賞（秋） (シニア級), ジャパンカップ (シニア級), 有馬記念 (シニア級))",
+        "skillId": 201591,
+        "hintLevel": 2,
+        "detail": "ウマ好みLv2"
+      },
+      {
+        "section": "Random",
+        "event": "『運命』の支配者……？",
+        "choice": "下",
+        "skillId": 201631,
+        "hintLevel": 1,
+        "detail": "シンパシーLv1"
+      },
+      {
+        "section": "Random",
+        "event": "盤上のコミュニケーション",
+        "choice": "上",
+        "skillId": 202552,
+        "hintLevel": 1,
+        "detail": "快速Lv1",
+        "isChance": true
+      },
+      {
+        "section": "Random",
+        "event": "盤上のコミュニケーション",
+        "choice": "中",
+        "skillId": 202552,
+        "hintLevel": 1,
+        "detail": "快速Lv1",
+        "isChance": true
+      }
+    ],
     "fastLearner": []
   },
   {
     "cardId": 114901,
-    "status": "Partial",
+    "status": "Filled",
     "skills": [
       {
         "section": "Random",
