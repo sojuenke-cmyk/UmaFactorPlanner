@@ -128,6 +128,19 @@
                 </WrapPanel>
                 <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
                     <TextBox Width="110" Margin="0,0,8,0" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" ToolTip="スキル名で絞り込み" />
+                    <ItemsControl ItemsSource="{Binding EffectGroups}" Margin="0,0,6,0" Focusable="False">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <ToggleButton MinWidth="30" Margin="0,0,2,0" Padding="4,1" Content="{Binding Name}" IsChecked="{Binding IsOn}"
+                                              ToolTip="効果で絞り込み。複数選べます。何も選ばなければすべて" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
                     <CheckBox Margin="0,0,8,0" VerticalAlignment="Center" Content="本育成で取れるものも" IsChecked="{Binding ShowObtainable}" />
                     <CheckBox Margin="0,0,8,0" VerticalAlignment="Center" Content="継承固有" IsChecked="{Binding ShowInherited}" />
                     <CheckBox Margin="0,0,8,0" VerticalAlignment="Center" Content="レア" IsChecked="{Binding ShowRare}" />

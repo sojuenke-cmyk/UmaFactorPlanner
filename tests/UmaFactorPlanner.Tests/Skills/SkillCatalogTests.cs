@@ -144,4 +144,27 @@ public class SkillCatalogTests
 
         Assert.All(used, id => Assert.Contains(id, trackIds));
     }
+
+    [Theory]
+    [InlineData("右回り◎", SkillEffectGroups.Green)]
+    [InlineData("東京レース場×", SkillEffectGroups.Green)]
+    [InlineData("末脚", SkillEffectGroups.Speed)]
+    [InlineData("先駆け", SkillEffectGroups.Acceleration)]
+    [InlineData("一陣の風", SkillEffectGroups.Speed | SkillEffectGroups.Acceleration)]
+    [InlineData("博打うち", SkillEffectGroups.Speed)]
+    [InlineData("円弧のマエストロ", SkillEffectGroups.Recovery)]
+    [InlineData("逃げためらい", SkillEffectGroups.Hindrance)]
+    [InlineData("コーナー加速×", SkillEffectGroups.Other)]
+    [InlineData("千里眼", SkillEffectGroups.Other)]
+    [InlineData("逃げ駆け引き", SkillEffectGroups.Hindrance)]
+    [InlineData("トリック（前）", SkillEffectGroups.Hindrance)]
+    [InlineData("コーナー回復×", SkillEffectGroups.Other)]
+    [InlineData("火事場のバ鹿力", SkillEffectGroups.Speed | SkillEffectGroups.Recovery)]
+    [InlineData("慧眼", SkillEffectGroups.Recovery | SkillEffectGroups.Hindrance)]
+    public void 効果を分類する(string name, SkillEffectGroups expected)
+    {
+        var skill = SkillCatalog.LoadDefault().Skills.Single(s => s.Name == name && s.Form is (SkillForm.Common or SkillForm.Rare));
+
+        Assert.Equal(expected, skill.EffectGroups);
+    }
 }

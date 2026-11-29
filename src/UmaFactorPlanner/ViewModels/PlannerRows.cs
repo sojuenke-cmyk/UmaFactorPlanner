@@ -15,6 +15,7 @@ public sealed partial class SkillRowViewModel : ObservableObject
     {
         _toggle = toggle;
         ScenarioText = scenarioText;
+        EffectGroups = gain.Skill.EffectGroups;
         Gain = gain;
         MainText = mainText;
         FarmText = farmText;
@@ -37,6 +38,9 @@ public sealed partial class SkillRowViewModel : ObservableObject
     public Skill Skill => Gain.Skill;
 
     public string Name => Skill.Name;
+
+    /// <summary>効果の分類。</summary>
+    public SkillEffectGroups EffectGroups { get; }
 
     public string Form => Labels.Get(Skill.Form);
 

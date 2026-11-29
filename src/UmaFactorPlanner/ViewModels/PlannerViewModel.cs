@@ -70,6 +70,12 @@ public sealed partial class PlannerViewModel : ObservableObject
         Character.PropertyChanged += OnCharacterChanged;
         MainDeck.Changed += (_, _) => RefreshTargets();
         FarmDeck.Changed += (_, _) => RefreshTargets();
+        EffectGroups =
+        [
+            new(SkillEffectGroups.Green, "緑", Filter), new(SkillEffectGroups.Speed, "速度", Filter),
+            new(SkillEffectGroups.Acceleration, "加速", Filter), new(SkillEffectGroups.Recovery, "回復", Filter),
+            new(SkillEffectGroups.Hindrance, "妨害", Filter), new(SkillEffectGroups.Other, "その他", Filter),
+        ];
         CandidateFilter.Changed += (_, _) => RefreshTargets();
         LookupFilter.Changed += (_, _) => RefreshLookup();
         store.Changed += (_, _) => RefreshPlans();
@@ -122,6 +128,9 @@ public sealed partial class PlannerViewModel : ObservableObject
 
     [ObservableProperty]
     public partial string SearchText { get; set; } = "";
+
+    /// <summary>効果の分類での絞り込み。複数選べる。何も選ばなければ絞り込まない。</summary>
+    public IReadOnlyList<FilterOption<SkillEffectGroups>> EffectGroups { get; }
 
     /// <summary>本育成で取得できるスキルも出すか。</summary>
     [ObservableProperty]
@@ -614,6 +623,7 @@ public sealed partial class PlannerViewModel : ObservableObject
     private void Filter()
     {
         var text = SearchText.Trim();
+        var groups = EffectGroups.Where(o => o.IsOn).Aggregate(SkillEffectGroups.None, (a, o) => a | o.Value);
         SkillRowViewModel[] rows = [.. _rows.Where(r =>
             r.Skill.Form switch
             {
@@ -622,6 +632,7 @@ public sealed partial class PlannerViewModel : ObservableObject
                 _ => r.CanTarget,
             }
             && (ShowObtainable || r.MainKind != AvailabilityKind.Certain || r.IsTarget || r.IsOverridden)
+            && (groups == SkillEffectGroups.None || (r.EffectGroups & groups) != 0)
             && (!HideUncertain || r.Gain.Evaluation.Assumptions.Count == 0)
             && (text.Length == 0 || r.Name.Contains(text, StringComparison.OrdinalIgnoreCase)))];
         if (!Rows.TrySync(rows, 80))

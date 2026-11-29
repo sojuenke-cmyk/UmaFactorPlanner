@@ -357,6 +357,54 @@ public sealed class ViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task スキルを効果の分類で複数絞る()
+    {
+        var planner = CreatePlanner(CreateStore(), 0);
+        await planner.EvaluateAsync();
+        var all = planner.Rows.ToArray();
+
+        foreach (var option in planner.EffectGroups)
+        {
+            option.IsOn = true;
+            Assert.NotEmpty(planner.Rows);
+            Assert.Equal(all.Where(r => r.EffectGroups.HasFlag(option.Value)), planner.Rows);
+            option.IsOn = false;
+        }
+
+        planner.EffectGroups.Single(o => o.Value == SkillEffectGroups.Green).IsOn = true;
+        planner.EffectGroups.Single(o => o.Value == SkillEffectGroups.Acceleration).IsOn = true;
+        Assert.Equal(all.Where(r => (r.EffectGroups & (SkillEffectGroups.Green | SkillEffectGroups.Acceleration)) != 0), planner.Rows);
+    }
+
+    [Fact]
+    public async Task 収益の無いスキルも選べば候補とカバーに入る()
+    {
+        var planner = CreatePlanner(CreateStore(), 0);
+        await planner.EvaluateAsync();
+        var recovery = planner.Rows.Single(r => r.Name == "コーナー回復○");
+        Assert.Equal(0, recovery.Average);
+
+        // ほかに狙うものが無ければ 1。
+        recovery.IsTarget = true;
+        await planner.Refreshing;
+        Assert.Equal(1, Assert.Single(planner.Coverage).Weight);
+        Assert.NotEmpty(planner.Candidates);
+        Assert.All(planner.Candidates, c => Assert.Equal("コーナー回復○", Assert.Single(c.Skills).Name));
+
+        // ほかに狙うものがあれば、その最小。
+        foreach (var row in planner.Rows.Where(r => r.Average > 0).Take(3).ToArray())
+        {
+            row.IsTarget = true;
+        }
+
+        await planner.Refreshing;
+        Assert.Equal(4, planner.Coverage.Count);
+        Assert.Equal(
+            planner.Coverage.Where(c => c.Name != "コーナー回復○").Min(c => c.Weight),
+            planner.Coverage.Single(c => c.Name == "コーナー回復○").Weight);
+    }
+
+    [Fact]
     public void コースはレース場から選ぶ()
     {
         var condition = new ConditionViewModel(Courses, RaceEventCatalog.LoadDefault()) { Course = Courses.Get("東京", Surface.Turf, 2400) };

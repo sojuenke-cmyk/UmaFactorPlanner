@@ -53,9 +53,18 @@ public sealed class TargetSelector(FactorCatalog factors)
         return [.. rows.Select(r => r with { IsTarget = r.HasFactor && (r.Override ?? automatic.Contains(r.Skill.Id)) })];
     }
 
-    /// <summary>狙うスキルの重み。収益の高いものほど大きい。</summary>
-    public static IReadOnlyDictionary<int, double> GetWeights(IEnumerable<SkillGain> gains, FactorPlan plan) =>
-        gains.Where(g => g is { IsTarget: true, Gain: > 0 }).ToDictionary(g => g.Skill.Id, g => Math.Pow(g.Gain, plan.Emphasis));
+    /// <summary>
+    /// 狙うスキルの重み。収益の高いものほど大きい。
+    /// 回復や妨害など収益の無いものは、収益のあるものの最小の重みにする。収益のあるものが無ければ 1 にする。
+    /// </summary>
+    public static IReadOnlyDictionary<int, double> GetWeights(IEnumerable<SkillGain> gains, FactorPlan plan)
+    {
+        var targets = gains.Where(g => g.IsTarget).ToArray();
+        var minimum = targets.Where(g => g.Gain > 0).Select(GetWeight).DefaultIfEmpty(1).Min();
+        return targets.ToDictionary(g => g.Skill.Id, g => g.Gain > 0 ? GetWeight(g) : minimum);
+
+        double GetWeight(SkillGain gain) => Math.Pow(gain.Gain, plan.Emphasis);
+    }
 
     private SkillGain Create(
         SkillEvaluation evaluation, IReadOnlyDictionary<int, SkillAvailability> main, FactorPlan plan)

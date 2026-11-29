@@ -28,6 +28,31 @@ public enum SkillForm
     InheritedEvolved,
 }
 
+/// <summary>効果の分類。1 つのスキルが複数に当たることがある。</summary>
+[Flags]
+public enum SkillEffectGroups
+{
+    None = 0,
+
+    /// <summary>緑。能力を常に上げ下げする。</summary>
+    Green = 1,
+
+    /// <summary>自分の速度を上げる。</summary>
+    Speed = 2,
+
+    /// <summary>自分の加速力を上げる。</summary>
+    Acceleration = 4,
+
+    /// <summary>自分の持久力を回復する。</summary>
+    Recovery = 8,
+
+    /// <summary>ほかのウマ娘の速度や持久力などを下げる。</summary>
+    Hindrance = 16,
+
+    /// <summary>どれでもない。視野、横移動など。</summary>
+    Other = 32,
+}
+
 /// <summary>発動条件の出どころ。</summary>
 public enum ConditionSource
 {
@@ -59,9 +84,14 @@ public sealed record SkillEffect(int Type, int Value, int Target, int TargetValu
         public const int Recovery = 9;
         public const int CurrentSpeed = 22;
         public const int TargetSpeed = 27;
+        public const int Temptation = 13;
         public const int Acceleration = 31;
         public const int FullThrottle = 48;
     }
+
+    /// <summary>自分への効果か。</summary>
+    [JsonIgnore]
+    public bool IsSelf => Target == 1;
 
     /// <summary>実際の効果量。</summary>
     [JsonIgnore]
@@ -170,6 +200,30 @@ public sealed record Skill
     public required ConditionSource ConditionSource { get; init; }
 
     public required IReadOnlyList<SkillPattern> Patterns { get; init; }
+
+    /// <summary>効果の分類。</summary>
+    [JsonIgnore]
+    public SkillEffectGroups EffectGroups
+    {
+        get
+        {
+            var groups = Patterns
+                .SelectMany(p => p.Effects.Select(e => e.Type switch
+                {
+                    // 掛かりの時間は、延ばすのが妨害。ほかは下げるのが妨害。
+                    _ when !e.IsSelf => e.Value < 0 || e.Type == SkillEffect.Types.Temptation
+                        ? SkillEffectGroups.Hindrance : SkillEffectGroups.None,
+                    >= SkillEffect.Types.Speed and <= SkillEffect.Types.Wisdom when p.DurationSeconds is null => SkillEffectGroups.Green,
+                    SkillEffect.Types.CurrentSpeed or SkillEffect.Types.TargetSpeed or SkillEffect.Types.FullThrottle
+                        when e.Value > 0 => SkillEffectGroups.Speed,
+                    SkillEffect.Types.Acceleration when e.Value > 0 => SkillEffectGroups.Acceleration,
+                    SkillEffect.Types.Recovery when e.Value > 0 => SkillEffectGroups.Recovery,
+                    _ => SkillEffectGroups.None,
+                }))
+                .Aggregate(SkillEffectGroups.None, (a, b) => a | b);
+            return groups == SkillEffectGroups.None ? SkillEffectGroups.Other : groups;
+        }
+    }
 
     /// <summary>レースの計算での種類。</summary>
     [JsonIgnore]
