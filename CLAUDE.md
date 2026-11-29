@@ -31,6 +31,7 @@ dotnet run --project src/UmaFactorPlanner
   - `Racing/` : コース、計算式、発動位置、シミュレーター
   - `Skills/` : スキル、条件式の解析、ID による紐付け
   - `Data/` : コース・係数表・スキルの JSON(埋め込みリソース)。数値の変更はここで行う
+    - JSON は 2 スペースで整形する。値だけの配列は 120 桁まで 1 行にする。1 要素 1 行に詰めた形にしない
 - `tests/UmaFactorPlanner.Tests` : Core と ViewModel のテスト
 
 ## MVVM の規約

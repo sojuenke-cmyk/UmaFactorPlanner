@@ -1,37 +1,208 @@
 {
-  "strategySpeed": { "Runaway": [1.063, 0.962, 0.95], "FrontRunner": [1, 0.98, 0.962], "PaceChaser": [0.978, 0.991, 0.975], "LateSurger": [0.938, 0.998, 0.994], "EndCloser": [0.931, 1, 1] },
-  "strategyAcceleration": { "Runaway": [1.17, 0.94, 0.956], "FrontRunner": [1, 1, 0.996], "PaceChaser": [0.985, 1, 0.996], "LateSurger": [0.975, 1, 1], "EndCloser": [0.945, 1, 0.997] },
-  "strategyHp": { "Runaway": 0.86, "FrontRunner": 0.95, "PaceChaser": 0.89, "LateSurger": 1, "EndCloser": 0.995 },
-  "distanceSpeed": { "S": 1.05, "A": 1, "B": 0.9, "C": 0.8, "D": 0.6, "E": 0.4, "F": 0.2, "G": 0.1 },
-  "distanceAcceleration": { "S": 1, "A": 1, "B": 1, "C": 1, "D": 1, "E": 0.6, "F": 0.5, "G": 0.4 },
-  "surfaceAcceleration": { "S": 1.05, "A": 1, "B": 0.9, "C": 0.8, "D": 0.7, "E": 0.5, "F": 0.3, "G": 0.1 },
-  "moodFactor": { "Great": 1.04, "Good": 1.02, "Normal": 1, "Bad": 0.98, "Awful": 0.96 },
-  "groundSpeed": { "Turf": { "Firm": 0, "Good": 0, "Soft": 0, "Heavy": -50 }, "Dirt": { "Firm": 0, "Good": 0, "Soft": 0, "Heavy": -50 } },
-  "groundPower": { "Turf": { "Firm": 0, "Good": -50, "Soft": -50, "Heavy": -50 }, "Dirt": { "Firm": -100, "Good": -50, "Soft": -100, "Heavy": -100 } },
-  "groundHp": { "Turf": { "Firm": 1, "Good": 1, "Soft": 1.02, "Heavy": 1.02 }, "Dirt": { "Firm": 1, "Good": 1, "Soft": 1.01, "Heavy": 1.02 } },
-  "leadCompetitionHp": { "Runaway": 3.5, "FrontRunner": 1.4, "PaceChaser": 1, "LateSurger": 1, "EndCloser": 1 },
-  "rushedLeadCompetitionHp": { "Runaway": 7.7, "FrontRunner": 3.6, "PaceChaser": 1.6, "LateSurger": 1.6, "EndCloser": 1.6 },
+  "strategySpeed": {
+    "Runaway": [1.063, 0.962, 0.95],
+    "FrontRunner": [1, 0.98, 0.962],
+    "PaceChaser": [0.978, 0.991, 0.975],
+    "LateSurger": [0.938, 0.998, 0.994],
+    "EndCloser": [0.931, 1, 1]
+  },
+  "strategyAcceleration": {
+    "Runaway": [1.17, 0.94, 0.956],
+    "FrontRunner": [1, 1, 0.996],
+    "PaceChaser": [0.985, 1, 0.996],
+    "LateSurger": [0.975, 1, 1],
+    "EndCloser": [0.945, 1, 0.997]
+  },
+  "strategyHp": {
+    "Runaway": 0.86,
+    "FrontRunner": 0.95,
+    "PaceChaser": 0.89,
+    "LateSurger": 1,
+    "EndCloser": 0.995
+  },
+  "distanceSpeed": {
+    "S": 1.05,
+    "A": 1,
+    "B": 0.9,
+    "C": 0.8,
+    "D": 0.6,
+    "E": 0.4,
+    "F": 0.2,
+    "G": 0.1
+  },
+  "distanceAcceleration": {
+    "S": 1,
+    "A": 1,
+    "B": 1,
+    "C": 1,
+    "D": 1,
+    "E": 0.6,
+    "F": 0.5,
+    "G": 0.4
+  },
+  "surfaceAcceleration": {
+    "S": 1.05,
+    "A": 1,
+    "B": 0.9,
+    "C": 0.8,
+    "D": 0.7,
+    "E": 0.5,
+    "F": 0.3,
+    "G": 0.1
+  },
+  "moodFactor": {
+    "Great": 1.04,
+    "Good": 1.02,
+    "Normal": 1,
+    "Bad": 0.98,
+    "Awful": 0.96
+  },
+  "groundSpeed": {
+    "Turf": {
+      "Firm": 0,
+      "Good": 0,
+      "Soft": 0,
+      "Heavy": -50
+    },
+    "Dirt": {
+      "Firm": 0,
+      "Good": 0,
+      "Soft": 0,
+      "Heavy": -50
+    }
+  },
+  "groundPower": {
+    "Turf": {
+      "Firm": 0,
+      "Good": -50,
+      "Soft": -50,
+      "Heavy": -50
+    },
+    "Dirt": {
+      "Firm": -100,
+      "Good": -50,
+      "Soft": -100,
+      "Heavy": -100
+    }
+  },
+  "groundHp": {
+    "Turf": {
+      "Firm": 1,
+      "Good": 1,
+      "Soft": 1.02,
+      "Heavy": 1.02
+    },
+    "Dirt": {
+      "Firm": 1,
+      "Good": 1,
+      "Soft": 1.01,
+      "Heavy": 1.02
+    }
+  },
+  "leadCompetitionHp": {
+    "Runaway": 3.5,
+    "FrontRunner": 1.4,
+    "PaceChaser": 1,
+    "LateSurger": 1,
+    "EndCloser": 1
+  },
+  "rushedLeadCompetitionHp": {
+    "Runaway": 7.7,
+    "FrontRunner": 3.6,
+    "PaceChaser": 1.6,
+    "LateSurger": 1.6,
+    "EndCloser": 1.6
+  },
   "rushedHp": 1.6,
   "paceDownHp": 0.6,
-  "secureLead": { "Runaway": 0.2, "FrontRunner": 1, "PaceChaser": 1, "LateSurger": 0.8, "EndCloser": 0 },
-  "secureLeadSolo": { "Runaway": 7, "FrontRunner": 4, "PaceChaser": 1, "LateSurger": 1, "EndCloser": 1 },
-  "positionAdjustment": { "Runaway": 0.2, "FrontRunner": 0.8, "PaceChaser": 1, "LateSurger": 1, "EndCloser": 1 },
-  "positionAdjustmentSolo": { "Runaway": 2, "FrontRunner": 1.1, "PaceChaser": 1, "LateSurger": 1, "EndCloser": 1 },
+  "secureLead": {
+    "Runaway": 0.2,
+    "FrontRunner": 1,
+    "PaceChaser": 1,
+    "LateSurger": 0.8,
+    "EndCloser": 0
+  },
+  "secureLeadSolo": {
+    "Runaway": 7,
+    "FrontRunner": 4,
+    "PaceChaser": 1,
+    "LateSurger": 1,
+    "EndCloser": 1
+  },
+  "positionAdjustment": {
+    "Runaway": 0.2,
+    "FrontRunner": 0.8,
+    "PaceChaser": 1,
+    "LateSurger": 1,
+    "EndCloser": 1
+  },
+  "positionAdjustmentSolo": {
+    "Runaway": 2,
+    "FrontRunner": 1.1,
+    "PaceChaser": 1,
+    "LateSurger": 1,
+    "EndCloser": 1
+  },
   "wisdomBands": [
-    { "from": 0, "rate": 0.02, "unit": 20 },
-    { "from": 200, "rate": 0.06, "unit": 20 },
-    { "from": 400, "rate": 0.01, "unit": 20 },
-    { "from": 800, "rate": 0.01, "unit": 100 },
-    { "from": 1900, "rate": 0, "unit": 100 }
+    {
+      "from": 0,
+      "rate": 0.02,
+      "unit": 20
+    },
+    {
+      "from": 200,
+      "rate": 0.06,
+      "unit": 20
+    },
+    {
+      "from": 400,
+      "rate": 0.01,
+      "unit": 20
+    },
+    {
+      "from": 800,
+      "rate": 0.01,
+      "unit": 100
+    },
+    {
+      "from": 1900,
+      "rate": 0,
+      "unit": 100
+    }
   ],
-  "wisdomPhaseRate": { "Runaway": [0.26, 0.23, 0.19, 0.16], "FrontRunner": [0.26, 0.23, 0.19, 0.16], "PaceChaser": [0.21, 0.21, 0.21, 0.21], "LateSurger": [0.19, 0.18, 0.23, 0.24], "EndCloser": [0.15, 0.17, 0.25, 0.27] },
-  "uniqueLevel": { "targetSpeed": [1, 1.01, 1.04, 1.07, 1.1, 1.13], "acceleration": [1, 1.02, 1.04, 1.06, 1.08, 1.1], "currentSpeed": [1, 1.02, 1.04, 1.06, 1.08, 1.1] },
+  "wisdomPhaseRate": {
+    "Runaway": [0.26, 0.23, 0.19, 0.16],
+    "FrontRunner": [0.26, 0.23, 0.19, 0.16],
+    "PaceChaser": [0.21, 0.21, 0.21, 0.21],
+    "LateSurger": [0.19, 0.18, 0.23, 0.24],
+    "EndCloser": [0.15, 0.17, 0.25, 0.27]
+  },
+  "uniqueLevel": {
+    "targetSpeed": [1, 1.01, 1.04, 1.07, 1.1, 1.13],
+    "acceleration": [1, 1.02, 1.04, 1.06, 1.08, 1.1],
+    "currentSpeed": [1, 1.02, 1.04, 1.06, 1.08, 1.1]
+  },
   "staminaBattle": [
-    { "from": 0, "value": 0 },
-    { "from": 2101, "value": 0.5 },
-    { "from": 2201, "value": 1 },
-    { "from": 2401, "value": 1.5 },
-    { "from": 2601, "value": 1.8 }
+    {
+      "from": 0,
+      "value": 0
+    },
+    {
+      "from": 2101,
+      "value": 0.5
+    },
+    {
+      "from": 2201,
+      "value": 1
+    },
+    {
+      "from": 2401,
+      "value": 1.5
+    },
+    {
+      "from": 2601,
+      "value": 1.8
+    }
   ],
   "minimumSkillActivationRate": 0.2
 }
