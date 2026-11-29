@@ -1,6 +1,7 @@
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using UmaFactorPlanner.Core.Evaluation;
 using UmaFactorPlanner.Core.Factors;
 using UmaFactorPlanner.Core.Farming;
 
@@ -15,6 +16,8 @@ public sealed record UserData
     public int Version { get; init; } = CurrentVersion;
 
     public IReadOnlyList<OwnedUma> Owned { get; init; } = [];
+
+    public IReadOnlyList<RaceGoal> Goals { get; init; } = [];
 
     public IReadOnlyList<FarmingPlan> Plans { get; init; } = [];
 
