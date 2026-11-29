@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="Data\*.json" LogicalName="UmaFactorPlanner.Core.Data.%(Filename)%(Extension)" />
+  </ItemGroup>
+
 </Project>

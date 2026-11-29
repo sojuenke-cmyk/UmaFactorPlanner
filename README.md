@@ -2,7 +2,7 @@
 
 『ウマ娘 プリティーダービー』の因子周回を計画する Windows デスクトップアプリです。
 
-> 開発初期です。現在はアプリの骨組みと仕様の調査資料だけで、計画機能はまだありません。
+> 開発初期です。レースの計算(コースデータ・スキルの発動位置・加速スキルの効果)を Core に実装した段階で、画面と因子周回の計画機能はまだありません。
 
 ## 必要な環境
 
@@ -29,10 +29,14 @@ dotnet test UmaFactorPlanner.slnx
 | パス | 内容 |
 | --- | --- |
 | `src/UmaFactorPlanner` | WPF アプリ(View・ViewModel) |
-| `src/UmaFactorPlanner.Core` | モデルとドメインロジック |
+| `src/UmaFactorPlanner.Core` | モデルとドメインロジック。`Racing` にレースの計算、`Data` にコースと係数のデータ(JSON) |
 | `tests/UmaFactorPlanner.Tests` | テスト |
 
 MVVM には [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet)、DI には Microsoft.Extensions.Hosting を使っています。
+
+## レースの計算について
+
+単走のレースを時間積分で計算します。他のウマ娘、枠、乱数、下り坂加速モードは扱いません。係数には有志の検証値を含み、ゲーム内の結果と一致しないことがあります。
 
 ## 免責
 

@@ -28,6 +28,8 @@ dotnet run --project src/UmaFactorPlanner
 
 - `src/UmaFactorPlanner` : WPF アプリ。`Views/`、`ViewModels/`、`App.xaml.cs`(DI の構成)
 - `src/UmaFactorPlanner.Core` : Model とドメインロジック。`net11.0` で、WPF に依存しない
+  - `Racing/` : コース、計算式、発動位置、シミュレーター
+  - `Data/` : コースと係数表の JSON(埋め込みリソース)。数値の変更はここで行う
 - `tests/UmaFactorPlanner.Tests` : Core と ViewModel のテスト
 
 ## MVVM の規約
