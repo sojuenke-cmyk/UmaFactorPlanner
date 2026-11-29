@@ -45,6 +45,10 @@ public static class Labels
         new(AptitudeKind.Runner, "逃"), new(AptitudeKind.Leader, "先"), new(AptitudeKind.Betweener, "差"), new(AptitudeKind.Chaser, "追"),
     ];
 
+    /// <summary>選択肢の名前。</summary>
+    public static string GetName<T>(IReadOnlyList<Choice<T>> choices, T value) =>
+        choices.First(c => EqualityComparer<T>.Default.Equals(c.Value, value)).Name;
+
     public static string Get(SupportType type) => type switch
     {
         SupportType.Speed => "スピード",

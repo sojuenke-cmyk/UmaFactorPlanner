@@ -1,0 +1,27 @@
+[
+  {
+    "name": "チャンピオンズミーティング LONG",
+    "shortName": "チャンミ LONG",
+    "period": "12/21〜",
+    "courseId": 10506,
+    "season": 4,
+    "weather": 1,
+    "ground": "Firm"
+  },
+  {
+    "name": "チャンピオンズミーティング CLASSIC",
+    "shortName": "チャンミ CLASSIC",
+    "period": "1月下旬",
+    "courseId": 10606,
+    "season": 4,
+    "weather": 1,
+    "ground": "Firm"
+  },
+  {
+    "name": "リーグ オブ ヒーローズ",
+    "shortName": "LOH",
+    "period": "2月中旬",
+    "courseId": 11404,
+    "season": 4
+  }
+]

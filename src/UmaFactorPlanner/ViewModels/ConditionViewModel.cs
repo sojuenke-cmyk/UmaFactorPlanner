@@ -1,15 +1,30 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using UmaFactorPlanner.Core.Planning;
 using UmaFactorPlanner.Core.Racing;
 
 namespace UmaFactorPlanner.ViewModels;
 
+/// <summary>対人イベントのボタン。</summary>
+public sealed record RaceEventChoice(RaceEvent Event, RaceCourse Course)
+{
+    public string Text => $"{Event.Period} {Event.ShortName}";
+
+    public string ToolTip =>
+        $"{Event.Name}\n{Course.Name} {Labels.GetName(Labels.Seasons, Event.Season)} "
+        + (Event.Weather is { } weather ? Labels.GetName(Labels.Weathers, weather) : "天候ランダム(指定なしにします)") + " "
+        + (Event.Ground is { } ground ? Labels.GetName(Labels.Grounds, ground) : "バ場状態ランダム(良にします)");
+}
+
 /// <summary>レースの条件と、走るウマ娘の想定の ViewModel。</summary>
-public sealed partial class ConditionViewModel(CourseCatalog courses) : ObservableObject
+public sealed partial class ConditionViewModel(CourseCatalog courses, RaceEventCatalog events) : ObservableObject
 {
     private bool _isSwitching;
 
     public IReadOnlyList<RaceCourse> Courses { get; } = courses.Courses;
+
+    /// <summary>条件を設定できる対人イベント。開催の早い順。</summary>
+    public IReadOnlyList<RaceEventChoice> Events { get; } = [.. events.Events.Select(e => new RaceEventChoice(e, courses.Get(e.CourseId)))];
 
     /// <summary>レース場。</summary>
     public IReadOnlyList<string> Tracks { get; } = [.. courses.Courses.Select(c => c.Track).Distinct()];
@@ -115,6 +130,16 @@ public sealed partial class ConditionViewModel(CourseCatalog courses) : Observab
     public string GetError() =>
         new[] { Speed, Stamina, Power, Guts, Wisdom }.Any(v => v is < 1 or > 9999) ? "能力は 1〜9999 で入力してください"
         : "";
+
+    /// <summary>対人イベントの開催条件にする。ランダムなものは、天候は指定なし、バ場状態は良にする。</summary>
+    [RelayCommand]
+    private void SetEvent(RaceEventChoice choice)
+    {
+        Course = choice.Course;
+        Season = choice.Event.Season;
+        Weather = choice.Event.Weather;
+        Ground = choice.Event.Ground ?? GroundCondition.Firm;
+    }
 
     public void Load(FactorPlan plan)
     {

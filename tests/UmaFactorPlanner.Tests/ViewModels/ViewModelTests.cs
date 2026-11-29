@@ -37,7 +37,7 @@ public sealed class ViewModelTests : IDisposable
 
     private static PlannerViewModel CreatePlanner(PlanStore store) => new(
         store, Courses, Skills, Analyzer, new(Cards, Analyzer), new(FactorCatalog.LoadDefault()), Supports, Characters,
-        ScenarioCatalog.LoadDefault(), new YesDialogs());
+        ScenarioCatalog.LoadDefault(), RaceEventCatalog.LoadDefault(), new YesDialogs());
 
     private static BlueprintViewModel CreateBlueprint(PlanStore store) => new(
         store, new(Cards, AffinityCalculator.LoadDefault(), SuccessionParameters.LoadDefault()), Characters, new YesDialogs());
@@ -312,9 +312,29 @@ public sealed class ViewModelTests : IDisposable
     }
 
     [Fact]
+    public void 対人イベントの条件を一度に設定する()
+    {
+        var condition = new ConditionViewModel(Courses, RaceEventCatalog.LoadDefault()) { Weather = 3, Ground = GroundCondition.Heavy, Strategy = Strategy.EndCloser };
+        Assert.Equal(["12/21〜 チャンミ LONG", "1月下旬 チャンミ CLASSIC", "2月中旬 LOH"], condition.Events.Select(e => e.Text));
+
+        condition.SetEventCommand.Execute(condition.Events[0]);
+        Assert.Equal((Courses.Get("中山", Surface.Turf, 2500), 4, 1, GroundCondition.Firm), (condition.Course, condition.Season, condition.Weather, condition.Ground));
+        Assert.Contains("中山芝2500m(内) 冬 晴 良", condition.Events[0].ToolTip);
+
+        condition.SetEventCommand.Execute(condition.Events[1]);
+        Assert.Equal((Courses.Get("東京", Surface.Turf, 2400), 4, 1, GroundCondition.Firm), (condition.Course, condition.Season, condition.Weather, condition.Ground));
+
+        // 天候とバ場状態がランダムなら、指定なしと良にする。ほかの条件は変えない。
+        condition.Ground = GroundCondition.Heavy;
+        condition.SetEventCommand.Execute(condition.Events[2]);
+        Assert.Equal((Courses.Get("船橋", Surface.Dirt, 2400), 4, null, GroundCondition.Firm), (condition.Course, condition.Season, condition.Weather, condition.Ground));
+        Assert.Equal(Strategy.EndCloser, condition.Strategy);
+    }
+
+    [Fact]
     public void コースはレース場から選ぶ()
     {
-        var condition = new ConditionViewModel(Courses) { Course = Courses.Get("東京", Surface.Turf, 2400) };
+        var condition = new ConditionViewModel(Courses, RaceEventCatalog.LoadDefault()) { Course = Courses.Get("東京", Surface.Turf, 2400) };
         Assert.All(condition.TrackCourses, c => Assert.Equal("東京", c.Track));
         Assert.Equal(Courses.Courses.Count, condition.Tracks.Sum(t => Courses.Courses.Count(c => c.Track == t)));
 

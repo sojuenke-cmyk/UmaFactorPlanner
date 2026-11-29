@@ -29,6 +29,7 @@ public partial class App : Application
         builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddSingleton(_ => CardCatalog.LoadDefault());
         builder.Services.AddSingleton(_ => TrainingEventCatalog.LoadDefault());
+        builder.Services.AddSingleton(_ => RaceEventCatalog.LoadDefault());
         builder.Services.AddSingleton(_ => ScenarioCatalog.LoadDefault());
         builder.Services.AddSingleton(_ => CourseCatalog.LoadDefault());
         builder.Services.AddSingleton(_ => SkillCatalog.LoadDefault());

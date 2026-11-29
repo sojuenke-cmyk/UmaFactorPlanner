@@ -46,7 +46,7 @@ public sealed partial class PlannerViewModel : ObservableObject
     public PlannerViewModel(
         PlanStore store, CourseCatalog courses, SkillCatalog skills, DeckAnalyzer analyzer, SupportScorer scorer,
         TargetSelector selector, SupportChoices supports, CharacterChoices characters,
-        ScenarioCatalog scenarios, IDialogService dialogs)
+        ScenarioCatalog scenarios, RaceEventCatalog events, IDialogService dialogs)
     {
         _store = store;
         _courses = courses;
@@ -58,7 +58,7 @@ public sealed partial class PlannerViewModel : ObservableObject
         _characters = characters;
         _scenarios = scenarios;
         _dialogs = dialogs;
-        Condition = new(courses);
+        Condition = new(courses, events);
         Character = new(characters);
         MainDeck = new("本育成", supports);
         FarmDeck = new("因子周回", supports);

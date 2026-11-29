@@ -28,6 +28,20 @@
                 <Button Style="{StaticResource CommandButton}" Content="複製" Command="{Binding CopyCommand}" />
                 <Button Style="{StaticResource CommandButton}" Content="新しい計画" Command="{Binding NewCommand}" />
                 <Button Style="{StaticResource CommandButton}" Content="削除" Command="{Binding DeleteCommand}" />
+                <TextBlock Style="{StaticResource Label}" Text="対人イベント" />
+                <ItemsControl ItemsSource="{Binding Condition.Events}" Focusable="False">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Style="{StaticResource CommandButton}" Content="{Binding Text}" ToolTip="{Binding ToolTip}" CommandParameter="{Binding}"
+                                    Command="{Binding DataContext.Condition.SetEventCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
                 <TextBlock VerticalAlignment="Center" Foreground="#B00020" Text="{Binding Message}" />
             </WrapPanel>
             <WrapPanel DataContext="{Binding Condition}" Margin="0,0,0,4">
