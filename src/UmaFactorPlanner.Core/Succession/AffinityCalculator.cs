@@ -18,6 +18,12 @@ public sealed record ParentAffinity(int Parent, int Grandparent1, int Grandparen
 /// <param name="BetweenParents">親同士。</param>
 public sealed record AffinityResult(ParentAffinity Parent1, ParentAffinity Parent2, int BetweenParents)
 {
+    /// <summary>◎になる合計。</summary>
+    public const int DoubleCircle = 151;
+
+    /// <summary>○になる合計。</summary>
+    public const int Circle = 51;
+
     public int Total => Parent1.Total + Parent2.Total + BetweenParents;
 
     /// <summary>継承元ごとの相性。発動率に使う。親は親同士と祖父母の分も含み、祖父母は自分の組だけ。</summary>

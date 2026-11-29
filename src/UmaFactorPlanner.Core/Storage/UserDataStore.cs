@@ -4,6 +4,7 @@ using System.Text.Json.Serialization;
 using UmaFactorPlanner.Core.Evaluation;
 using UmaFactorPlanner.Core.Factors;
 using UmaFactorPlanner.Core.Farming;
+using UmaFactorPlanner.Core.Succession;
 
 namespace UmaFactorPlanner.Core.Storage;
 
@@ -18,6 +19,8 @@ public sealed record UserData
     public IReadOnlyList<OwnedUma> Owned { get; init; } = [];
 
     public IReadOnlyList<RaceGoal> Goals { get; init; } = [];
+
+    public IReadOnlyList<Blueprint> Blueprints { get; init; } = [];
 
     public IReadOnlyList<FarmingPlan> Plans { get; init; } = [];
 

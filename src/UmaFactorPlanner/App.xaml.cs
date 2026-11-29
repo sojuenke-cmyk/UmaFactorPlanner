@@ -55,6 +55,7 @@ public partial class App : Application
         builder.Services.AddSingleton<CardImageDownloader>();
         builder.Services.AddSingleton<ImageUpdateViewModel>();
         builder.Services.AddSingleton<SkillEvaluationViewModel>();
+        builder.Services.AddSingleton<BlueprintViewModel>();
         builder.Services.AddSingleton<OwnedViewModel>();
         builder.Services.AddSingleton<MainViewModel>();
         builder.Services.AddSingleton<MainWindow>();

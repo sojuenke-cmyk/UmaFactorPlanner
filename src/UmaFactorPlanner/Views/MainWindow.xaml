@@ -29,6 +29,9 @@
             <TabItem Header="所持" Padding="16,4">
                 <views:OwnedView DataContext="{Binding Owned}" />
             </TabItem>
+            <TabItem Header="因子設計図" Padding="16,4">
+                <views:BlueprintView DataContext="{Binding Blueprint}" />
+            </TabItem>
         </TabControl>
     </DockPanel>
 </Window>

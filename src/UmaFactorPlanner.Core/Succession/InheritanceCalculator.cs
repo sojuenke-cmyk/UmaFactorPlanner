@@ -14,8 +14,7 @@ public sealed class InheritanceCalculator(
         var cardId = trainee.CharacterCardId
             ?? throw new ArgumentException("育成ウマ娘が決まっていません。", nameof(trainee));
         var card = cards.GetCharacter(cardId);
-        var affinities = affinity.Calculate(
-            card.CharacterId, ToAffinityParent(trainee.Parent1), ToAffinityParent(trainee.Parent2));
+        var affinities = GetAffinity(trainee);
         var factors = trainee.GetLegacies()
             .SelectMany(x => x.Node.Factors.Select(f => (x.Slot, Factor: f)))
             .ToArray();
@@ -38,6 +37,20 @@ public sealed class InheritanceCalculator(
             Activations = GetActivations(factors, affinities),
         };
     }
+
+    /// <summary>相性。育成ウマ娘は決まっている必要がある。</summary>
+    public AffinityResult GetAffinity(PedigreeNode trainee) => affinity.Calculate(
+        GetCharacterId(trainee) ?? throw new ArgumentException("育成ウマ娘が決まっていません。", nameof(trainee)),
+        ToAffinityParent(trainee.Parent1),
+        ToAffinityParent(trainee.Parent2));
+
+    /// <summary>開始時に A にするのに要る、赤因子の星の合計。できなければ null。</summary>
+    public int? GetStarsForA(Aptitude initial) => (initial - Aptitude.A) switch
+    {
+        <= 0 => 0,
+        var steps when steps <= parameters.StartAptitudeStars.Count => parameters.StartAptitudeStars[steps - 1],
+        _ => null,
+    };
 
     /// <summary>その個体を育成したときに、遺伝子が付く見込み。</summary>
     public IReadOnlyList<GeneForecast> GetGeneForecasts(PedigreeNode node) =>
