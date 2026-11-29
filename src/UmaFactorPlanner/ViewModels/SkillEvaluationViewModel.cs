@@ -29,7 +29,7 @@ public sealed partial class SkillEvaluationViewModel : ObservableObject
 
     public SkillEvaluationViewModel(
         UserDataSession session, CourseCatalog courses, SkillCatalog skills, FactorCatalog factors, CardCatalog cards,
-        SkillSourceCatalog sources, IDialogService dialogs)
+        CharacterChoices characters, SkillSourceCatalog sources, IDialogService dialogs)
     {
         _session = session;
         _courses = courses;
@@ -38,7 +38,7 @@ public sealed partial class SkillEvaluationViewModel : ObservableObject
         _cards = cards;
         _sources = sources;
         _dialogs = dialogs;
-        Edit = new(courses, cards);
+        Edit = new(courses, characters);
         session.Changed += (_, _) => RefreshGoals();
     }
 

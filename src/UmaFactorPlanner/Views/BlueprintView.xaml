@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:views="clr-namespace:UmaFactorPlanner.Views"
              xmlns:vm="clr-namespace:UmaFactorPlanner.ViewModels"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance Type=vm:BlueprintViewModel}">
     <UserControl.Resources>
@@ -32,12 +33,34 @@
                     </Style>
                 </Button.Style>
                 <DockPanel>
-                    <Image DockPanel.Dock="Left" Width="28" Height="28" Margin="0,0,4,0" Source="{Binding ImagePath, Converter={StaticResource PathToImage}}"
-                           Visibility="{Binding ImagePath, Converter={StaticResource HideEmpty}}" />
+                    <Image DockPanel.Dock="Left" Margin="0,0,4,0" views:AsyncImage.Path="{Binding ImagePath}" RenderOptions.BitmapScalingMode="HighQuality">
+                        <Image.Style>
+                            <Style TargetType="Image">
+                                <Setter Property="Width" Value="32" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Generation}" Value="0">
+                                        <Setter Property="Width" Value="72" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Generation}" Value="1">
+                                        <Setter Property="Width" Value="64" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Generation}" Value="2">
+                                        <Setter Property="Width" Value="56" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Generation}" Value="3">
+                                        <Setter Property="Width" Value="48" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding ImagePath}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Image.Style>
+                    </Image>
                     <TextBlock DockPanel.Dock="Right" VerticalAlignment="Top" Foreground="Gray" Text="{Binding Affinity}" ToolTip="個別の相性"
                                Visibility="{Binding Affinity, Converter={StaticResource HideEmpty}}" />
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock TextTrimming="CharacterEllipsis" Text="{Binding Name}" Visibility="{Binding Name, Converter={StaticResource HideEmpty}}" />
+                        <TextBlock TextWrapping="Wrap" MaxHeight="28" TextTrimming="CharacterEllipsis" Text="{Binding Name}" Visibility="{Binding Name, Converter={StaticResource HideEmpty}}" />
                         <TextBlock Foreground="Gray" Text="{Binding Role}">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
@@ -134,14 +157,7 @@
                         </Grid.RowDefinitions>
                         <!-- 手で決める -->
                         <DockPanel DataContext="{Binding SlotEdit}">
-                            <ComboBox DockPanel.Dock="Top" Margin="0,0,0,4" ItemsSource="{Binding Cards}" SelectedValuePath="Card"
-                                      SelectedValue="{Binding SelectedCard}" DisplayMemberPath="Name" IsEditable="True" MaxDropDownHeight="360">
-                                <ComboBox.ItemsPanel>
-                                    <ItemsPanelTemplate>
-                                        <VirtualizingStackPanel />
-                                    </ItemsPanelTemplate>
-                                </ComboBox.ItemsPanel>
-                            </ComboBox>
+                            <views:CharacterPickerView DockPanel.Dock="Top" Margin="0,2,0,4" DataContext="{Binding Character}" />
                             <Button DockPanel.Dock="Bottom" Margin="0,4,0,0" Content="因子を足す" Command="{Binding AddFactorCommand}" />
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
                                 <ItemsControl ItemsSource="{Binding Factors}">
@@ -188,7 +204,7 @@
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
                                         <DockPanel Margin="2">
-                                            <Image DockPanel.Dock="Left" Width="36" Height="36" Margin="0,0,8,0" Source="{Binding Item.ImagePath, Converter={StaticResource PathToImage}}" />
+                                            <Image DockPanel.Dock="Left" Width="36" Height="36" Margin="0,0,8,0" views:AsyncImage.Path="{Binding Item.ImagePath}" />
                                             <TextBlock DockPanel.Dock="Right" Foreground="Gray" Text="{Binding Affinity, StringFormat='相性 {0}'}" ToolTip="置いたときの相性の合計"
                                                        Visibility="{Binding Affinity, Converter={StaticResource HideEmpty}}" />
                                             <StackPanel>

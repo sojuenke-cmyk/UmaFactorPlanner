@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.IO;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Media;
@@ -8,39 +7,6 @@ using UmaFactorPlanner.Core.Factors;
 using UmaFactorPlanner.Core.Importing;
 
 namespace UmaFactorPlanner.Views;
-
-/// <summary>画像のパスを画像にする。ファイルが無い・読めないときは何も出さない。</summary>
-public sealed class PathToImageConverter : IValueConverter
-{
-    public int DecodeWidth { get; set; } = 128;
-
-    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
-    {
-        if (value is not string path || !File.Exists(path))
-        {
-            return null;
-        }
-
-        try
-        {
-            var image = new BitmapImage();
-            image.BeginInit();
-            image.CacheOption = BitmapCacheOption.OnLoad;
-            image.DecodePixelWidth = DecodeWidth;
-            image.UriSource = new(path);
-            image.EndInit();
-            image.Freeze();
-            return image;
-        }
-        catch (Exception e) when (e is IOException or NotSupportedException or UnauthorizedAccessException)
-        {
-            return null;
-        }
-    }
-
-    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
-        throw new NotSupportedException();
-}
 
 /// <summary>読み取った画像と枠の位置から、枠の画像を切り出す。</summary>
 public sealed class CellToImageConverter : IMultiValueConverter

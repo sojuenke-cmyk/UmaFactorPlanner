@@ -37,6 +37,7 @@ public sealed partial class BlueprintViewModel : ObservableObject
 
     private readonly UserDataSession _session;
     private readonly CardCatalog _cards;
+    private readonly CharacterChoices _characters;
     private readonly FactorCatalog _factors;
     private readonly CourseCatalog _courses;
     private readonly CardImageStore _images;
@@ -49,11 +50,12 @@ public sealed partial class BlueprintViewModel : ObservableObject
     private bool _isFirst = true;
 
     public BlueprintViewModel(
-        UserDataSession session, CardCatalog cards, FactorCatalog factors, CourseCatalog courses, CardImageStore images,
+        UserDataSession session, CardCatalog cards, CharacterChoices characters, FactorCatalog factors, CourseCatalog courses, CardImageStore images,
         InheritanceCalculator calculator, IDialogService dialogs)
     {
         _session = session;
         _cards = cards;
+        _characters = characters;
         _factors = factors;
         _courses = courses;
         _images = images;
@@ -257,7 +259,7 @@ public sealed partial class BlueprintViewModel : ObservableObject
         var path = SelectedSlot.Path;
         var node = PedigreePath.Get(_root, path);
         var edit = new UmaEditViewModel(
-            SelectedSlot.Role, _cards, _factors, node?.CharacterCardId,
+            SelectedSlot.Role, _characters, _factors, node?.CharacterCardId,
             (node?.Factors ?? []).Select(f => new FactorEditViewModel(_factors.Factors, f)));
 
         // 手で変えたら、所持とは別のものになる。

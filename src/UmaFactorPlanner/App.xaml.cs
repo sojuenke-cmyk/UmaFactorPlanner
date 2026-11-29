@@ -54,6 +54,7 @@ public partial class App : Application
             GetDataPath("images"), p.GetRequiredService<CardCatalog>(), p.GetRequiredService<ImageSources>()));
         builder.Services.AddSingleton<CardImageDownloader>();
         builder.Services.AddSingleton<ImageUpdateViewModel>();
+        builder.Services.AddSingleton<CharacterChoices>();
         builder.Services.AddSingleton<SkillEvaluationViewModel>();
         builder.Services.AddSingleton<BlueprintViewModel>();
         builder.Services.AddSingleton<OwnedViewModel>();

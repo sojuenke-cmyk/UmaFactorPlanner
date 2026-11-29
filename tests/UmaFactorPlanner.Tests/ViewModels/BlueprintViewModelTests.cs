@@ -42,7 +42,7 @@ public sealed class BlueprintViewModelTests : IDisposable
     private UserDataSession CreateSession() => new(new(Path.Combine(_folder, "user-data.json"), Factors));
 
     private BlueprintViewModel Create(UserDataSession session) => new(
-        session, Cards, Factors, Courses, new(_folder, Cards, ImageSources.LoadDefault()), Calculator, new YesDialogs());
+        session, Cards, new(Cards, new(_folder, Cards, ImageSources.LoadDefault())), Factors, Courses, new(_folder, Cards, ImageSources.LoadDefault()), Calculator, new YesDialogs());
 
     private static Factor Factor(string name, int stars) => new(Factors.FindByName(name)!, stars);
 

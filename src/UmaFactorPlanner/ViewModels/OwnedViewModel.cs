@@ -17,6 +17,7 @@ public sealed partial class OwnedViewModel : ObservableObject
 {
     private readonly UserDataSession _session;
     private readonly CardCatalog _cards;
+    private readonly CharacterChoices _characters;
     private readonly FactorCatalog _factors;
     private readonly CardImageStore _images;
     private readonly IImageLoader _loader;
@@ -27,11 +28,12 @@ public sealed partial class OwnedViewModel : ObservableObject
     private readonly OwnedSearch _search;
 
     public OwnedViewModel(
-        UserDataSession session, CardCatalog cards, FactorCatalog factors, CardImageStore images, IImageLoader loader,
+        UserDataSession session, CardCatalog cards, CharacterChoices characters, FactorCatalog factors, CardImageStore images, IImageLoader loader,
         ReceiptReader reader, FactorNameMatcher matcher, IDialogService dialogs, TimeProvider time)
     {
         _session = session;
         _cards = cards;
+        _characters = characters;
         _factors = factors;
         _images = images;
         _loader = loader;
@@ -105,7 +107,7 @@ public sealed partial class OwnedViewModel : ObservableObject
                     var loaded = _loader.Load(path);
                     return (loaded, _reader.Read(loaded));
                 });
-                AddPending(OwnedEditViewModel.FromReceipt(name, image, result, _cards, _factors));
+                AddPending(OwnedEditViewModel.FromReceipt(name, image, result, _characters, _factors));
             }
             catch (Exception e) when (e is InvalidDataException or IOException or UnauthorizedAccessException)
             {
@@ -117,12 +119,12 @@ public sealed partial class OwnedViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void AddManually() => AddPending(OwnedEditViewModel.CreateEmpty(_cards, _factors));
+    private void AddManually() => AddPending(OwnedEditViewModel.CreateEmpty(_characters, _factors));
 
     private bool HasSelection() => Selected is not null;
 
     [RelayCommand(CanExecute = nameof(HasSelection))]
-    private void Edit() => AddPending(OwnedEditViewModel.FromOwned(Selected!.Uma, _cards, _factors), first: true);
+    private void Edit() => AddPending(OwnedEditViewModel.FromOwned(Selected!.Uma, _characters, _factors), first: true);
 
     [RelayCommand(CanExecute = nameof(HasSelection))]
     private async Task DeleteAsync()

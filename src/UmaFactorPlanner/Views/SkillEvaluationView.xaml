@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:views="clr-namespace:UmaFactorPlanner.Views"
              xmlns:vm="clr-namespace:UmaFactorPlanner.ViewModels"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance Type=vm:SkillEvaluationViewModel}">
     <UserControl.Resources>
@@ -83,14 +84,7 @@
                     <ComboBox Grid.Row="13" Grid.Column="1" Style="{StaticResource Field}" ItemsSource="{x:Static vm:Labels.Moods}"
                               SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Mood}" />
                     <TextBlock Grid.Row="14" Style="{StaticResource Label}" Text="ウマ娘" />
-                    <ComboBox Grid.Row="14" Grid.Column="1" Style="{StaticResource Field}" ItemsSource="{Binding Cards}" SelectedItem="{Binding Card}"
-                              DisplayMemberPath="Name" IsEditable="True" MaxDropDownHeight="360" ToolTip="固有と進化の評価に使います(なくても評価できます)">
-                        <ComboBox.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <VirtualizingStackPanel />
-                            </ItemsPanelTemplate>
-                        </ComboBox.ItemsPanel>
-                    </ComboBox>
+                    <views:CharacterPickerView Grid.Row="14" Grid.Column="1" Margin="0,2" DataContext="{Binding Character}" />
                     <TextBlock Grid.Row="15" Style="{StaticResource Label}" Text="固有 Lv" />
                     <ComboBox Grid.Row="15" Grid.Column="1" Style="{StaticResource Field}" ItemsSource="{x:Static vm:Labels.UniqueLevels}" SelectedItem="{Binding UniqueLevel}" />
                 </Grid>

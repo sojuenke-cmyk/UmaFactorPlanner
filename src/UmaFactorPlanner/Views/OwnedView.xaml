@@ -46,7 +46,7 @@
                         <DataTemplate>
                             <DockPanel Margin="2">
                                 <Image DockPanel.Dock="Left" Width="44" Height="44" Margin="0,0,8,0"
-                                       Source="{Binding ImagePath, Converter={StaticResource PathToImage}}" />
+                                       views:AsyncImage.Path="{Binding ImagePath}" />
                                 <StackPanel>
                                     <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
                                     <ItemsControl ItemsSource="{Binding MainFactors}" Margin="0,2,0,0">

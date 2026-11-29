@@ -16,6 +16,8 @@ public sealed class OwnedViewModelTests : IDisposable
     private static readonly CardCatalog Cards = CardCatalog.LoadDefault();
     private static readonly FactorCatalog Factors = FactorCatalog.LoadDefault();
 
+    private static readonly CharacterChoices Characters = new(Cards, new("", Cards, ImageSources.LoadDefault()));
+
     private readonly string _folder = Path.Combine(Path.GetTempPath(), "UmaFactorPlannerTests", Guid.NewGuid().ToString("N"));
 
     private readonly Dialogs _dialogs = new();
@@ -28,7 +30,7 @@ public sealed class OwnedViewModelTests : IDisposable
         var matcher = new FactorNameMatcher(Factors, SharedRenderer.Instance, new(Path.Combine(_folder, "glyphs")));
         _session = new(new(DataPath, Factors));
         _viewModel = new(
-            _session, Cards, Factors, new(_folder, Cards, ImageSources.LoadDefault()), _loader,
+            _session, Cards, Characters, Factors, new(_folder, Cards, ImageSources.LoadDefault()), _loader,
             new(matcher, Cards), matcher, _dialogs, TimeProvider.System);
     }
 
@@ -249,7 +251,7 @@ public sealed class OwnedViewModelTests : IDisposable
     [Fact]
     public void おかしな因子を知らせる()
     {
-        var uma = new UmaEditViewModel("本人", Cards, Factors, 100101,
+        var uma = new UmaEditViewModel("本人", Characters, Factors, 100101,
         [
             new(Factors.Factors, Factor("根性", 1)), new(Factors.Factors, Factor("スピード", 1)),
             new(Factors.Factors, Factor("芝", 1)), new(Factors.Factors, Factor("有馬記念", 1)), new(Factors.Factors, Factor("有馬記念", 2)),

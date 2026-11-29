@@ -2,6 +2,7 @@ using System.IO;
 using UmaFactorPlanner.Core.Cards;
 using UmaFactorPlanner.Core.Evaluation;
 using UmaFactorPlanner.Core.Factors;
+using UmaFactorPlanner.Core.Images;
 using UmaFactorPlanner.Core.Racing;
 using UmaFactorPlanner.Core.Skills;
 using UmaFactorPlanner.Core.Storage;
@@ -38,14 +39,14 @@ public sealed class SkillEvaluationViewModelTests : IDisposable
     }
 
     private static SkillEvaluationViewModel Create(UserDataSession session) =>
-        new(session, Courses, Skills, Factors, Cards, Sources, new YesDialogs());
+        new(session, Courses, Skills, Factors, Cards, new(Cards, new("", Cards, ImageSources.LoadDefault())), Sources, new YesDialogs());
 
     [Fact]
     public async Task コースで効くスキルをバ身順に並べる()
     {
         var edit = _viewModel.Edit;
         edit.Course = Courses.Get("東京", Surface.Turf, 2400);
-        edit.Card = edit.Cards.First(c => c.Card.Id == 100101);
+        edit.Character.Select(100101);
 
         await _viewModel.EvaluateCommand.ExecuteAsync(null);
 

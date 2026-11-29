@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:views="clr-namespace:UmaFactorPlanner.Views"
              xmlns:vm="clr-namespace:UmaFactorPlanner.ViewModels"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance Type=vm:OwnedEditViewModel}">
     <UserControl.Resources>
@@ -86,15 +87,7 @@
                 <DataTemplate DataType="{x:Type vm:UmaEditViewModel}">
                     <DockPanel Margin="0,0,8,0">
                         <TextBlock DockPanel.Dock="Top" Text="{Binding Role}" Foreground="Gray" />
-                        <ComboBox DockPanel.Dock="Top" Margin="0,2,0,4" ItemsSource="{Binding Cards}"
-                                  SelectedValuePath="Card" SelectedValue="{Binding SelectedCard}" DisplayMemberPath="Name"
-                                  IsEditable="True" MaxDropDownHeight="360">
-                            <ComboBox.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <VirtualizingStackPanel />
-                                </ItemsPanelTemplate>
-                            </ComboBox.ItemsPanel>
-                        </ComboBox>
+                        <views:CharacterPickerView DockPanel.Dock="Top" Margin="0,2,0,4" DataContext="{Binding Character}" />
                         <TextBlock DockPanel.Dock="Top" Margin="0,0,0,4" Text="{Binding Warning}" Foreground="#B06000" TextWrapping="Wrap"
                                    Visibility="{Binding Warning, Converter={StaticResource HideEmpty}}" />
                         <Button DockPanel.Dock="Bottom" Margin="0,4,0,0" Content="因子を足す" Command="{Binding AddFactorCommand}" />

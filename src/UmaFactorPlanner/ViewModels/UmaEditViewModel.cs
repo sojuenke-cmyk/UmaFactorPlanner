@@ -7,26 +7,18 @@ using UmaFactorPlanner.Core.Factors;
 
 namespace UmaFactorPlanner.ViewModels;
 
-/// <summary>選べるウマ娘。</summary>
-public sealed record CardChoice(CharacterCard Card, string Name);
-
 /// <summary>確認・修正する 1 人分の ViewModel。</summary>
 public sealed partial class UmaEditViewModel : ObservableObject
 {
     private readonly FactorCatalog _factors;
-    private readonly IReadOnlyDictionary<int, CharacterCard> _cards;
 
     public UmaEditViewModel(
-        string role, CardCatalog cards, FactorCatalog factors, int? cardId, IEnumerable<FactorEditViewModel> items)
+        string role, CharacterChoices characters, FactorCatalog factors, int? cardId, IEnumerable<FactorEditViewModel> items)
     {
         Role = role;
         _factors = factors;
-        _cards = cards.Characters.ToDictionary(c => c.Id);
-        Cards = [.. cards.Characters
-            .OrderBy(c => c.CharacterName, StringComparer.CurrentCulture)
-            .ThenBy(c => c.Id)
-            .Select(c => new CardChoice(c, $"{c.CharacterName} {c.Title}"))];
-        SelectedCard = cardId is { } id ? _cards.GetValueOrDefault(id) : null;
+        Character = new(characters) { SelectedCard = characters.Find(cardId)?.Card };
+        Character.PropertyChanged += OnCharacterChanged;
         foreach (var item in items)
         {
             Add(item);
@@ -39,12 +31,16 @@ public sealed partial class UmaEditViewModel : ObservableObject
     /// <summary>本人か継承元か。</summary>
     public string Role { get; }
 
-    public IReadOnlyList<CardChoice> Cards { get; }
+    /// <summary>ウマ娘の選択。</summary>
+    public CharacterPickerViewModel Character { get; }
 
     public ObservableCollection<FactorEditViewModel> Factors { get; } = [];
 
-    [ObservableProperty]
-    public partial CharacterCard? SelectedCard { get; set; }
+    public CharacterCard? SelectedCard
+    {
+        get => Character.SelectedCard;
+        set => Character.SelectedCard = value;
+    }
 
     public int UncheckedCount => Factors.Count(f => f.NeedsCheck);
 
@@ -91,7 +87,14 @@ public sealed partial class UmaEditViewModel : ObservableObject
 
     public IReadOnlyList<Factor> ToFactors() => [.. Factors.Select(f => f.ToFactor()).OfType<Factor>()];
 
-    partial void OnSelectedCardChanged(CharacterCard? value) => Notify();
+    private void OnCharacterChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(CharacterPickerViewModel.Selected))
+        {
+            OnPropertyChanged(nameof(SelectedCard));
+            Notify();
+        }
+    }
 
     [RelayCommand]
     private void AddFactor()
@@ -118,10 +121,9 @@ public sealed partial class UmaEditViewModel : ObservableObject
     {
         // 緑因子を直したら、ウマ娘も合わせる。
         if (e.PropertyName == nameof(FactorEditViewModel.SelectedFactor)
-            && sender is FactorEditViewModel { SelectedFactor.CharacterCardId: { } id }
-            && _cards.TryGetValue(id, out var card))
+            && sender is FactorEditViewModel { SelectedFactor.CharacterCardId: { } id })
         {
-            SelectedCard = card;
+            Character.Select(id);
         }
 
         Notify();

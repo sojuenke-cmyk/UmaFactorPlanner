@@ -1,5 +1,4 @@
 using CommunityToolkit.Mvvm.ComponentModel;
-using UmaFactorPlanner.Core.Cards;
 using UmaFactorPlanner.Core.Evaluation;
 using UmaFactorPlanner.Core.Racing;
 
@@ -10,20 +9,18 @@ public sealed partial class RaceGoalEditViewModel : ObservableObject
 {
     private Guid _id = Guid.NewGuid();
 
-    public RaceGoalEditViewModel(CourseCatalog courses, CardCatalog cards)
+    public RaceGoalEditViewModel(CourseCatalog courses, CharacterChoices characters)
     {
         Courses = courses.Courses;
         Course = Courses[0];
-        Cards = [.. cards.Characters
-            .OrderBy(c => c.CharacterName, StringComparer.CurrentCulture)
-            .ThenBy(c => c.Id)
-            .Select(c => new CardChoice(c, $"{c.CharacterName} {c.Title}"))];
+        Character = new(characters);
         Load(new() { Id = Guid.NewGuid(), Name = "新しい目標", CourseId = Course.Id });
     }
 
     public IReadOnlyList<RaceCourse> Courses { get; }
 
-    public IReadOnlyList<CardChoice> Cards { get; }
+    /// <summary>走る育成ウマ娘の選択。決めなくてもよい。</summary>
+    public CharacterPickerViewModel Character { get; }
 
     [ObservableProperty]
     public partial string Name { get; set; } = "";
@@ -68,10 +65,6 @@ public sealed partial class RaceGoalEditViewModel : ObservableObject
     [ObservableProperty]
     public partial Mood Mood { get; set; }
 
-    /// <summary>走る育成ウマ娘。決めなければ null。</summary>
-    [ObservableProperty]
-    public partial CardChoice? Card { get; set; }
-
     [ObservableProperty]
     public partial int UniqueLevel { get; set; }
 
@@ -98,7 +91,7 @@ public sealed partial class RaceGoalEditViewModel : ObservableObject
         DistanceAptitude = goal.DistanceAptitude;
         SurfaceAptitude = goal.SurfaceAptitude;
         Mood = goal.Mood;
-        Card = Cards.FirstOrDefault(c => c.Card.Id == goal.CharacterCardId);
+        Character.Select(goal.CharacterCardId);
         UniqueLevel = goal.UniqueLevel;
     }
 
@@ -115,7 +108,7 @@ public sealed partial class RaceGoalEditViewModel : ObservableObject
         DistanceAptitude = DistanceAptitude,
         SurfaceAptitude = SurfaceAptitude,
         Mood = Mood,
-        CharacterCardId = Card?.Card.Id,
+        CharacterCardId = Character.SelectedCard?.Id,
         UniqueLevel = UniqueLevel,
         WantedFactorIds = [.. wantedFactorIds.Order()],
     };

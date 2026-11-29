@@ -1,6 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using UmaFactorPlanner.Core.Cards;
 using UmaFactorPlanner.Core.Factors;
 using UmaFactorPlanner.Core.Farming;
 using UmaFactorPlanner.Core.Importing;
@@ -56,21 +55,21 @@ public sealed partial class OwnedEditViewModel : ObservableObject
 
     /// <summary>読み取った結果から作る。</summary>
     public static OwnedEditViewModel FromReceipt(
-        string title, PixelImage image, ReceiptReadResult result, CardCatalog cards, FactorCatalog factors)
+        string title, PixelImage image, ReceiptReadResult result, CharacterChoices characters, FactorCatalog factors)
     {
         ReadUma[] umas = [result.Self, .. result.Parents];
         return new(title, null, [.. Roles.Select((role, i) => i < umas.Length
             ? new UmaEditViewModel(
-                role, cards, factors, umas[i].CharacterCardId, umas[i].Factors.Select(f => new FactorEditViewModel(factors, image, f)))
-            : new UmaEditViewModel(role, cards, factors, null, []))]);
+                role, characters, factors, umas[i].CharacterCardId, umas[i].Factors.Select(f => new FactorEditViewModel(factors, image, f)))
+            : new UmaEditViewModel(role, characters, factors, null, []))]);
     }
 
     /// <summary>手で登録する。</summary>
-    public static OwnedEditViewModel CreateEmpty(CardCatalog cards, FactorCatalog factors) =>
-        new("手で登録", null, [.. Roles.Select(role => new UmaEditViewModel(role, cards, factors, null, []))]);
+    public static OwnedEditViewModel CreateEmpty(CharacterChoices characters, FactorCatalog factors) =>
+        new("手で登録", null, [.. Roles.Select(role => new UmaEditViewModel(role, characters, factors, null, []))]);
 
     /// <summary>登録済みのものを直す。</summary>
-    public static OwnedEditViewModel FromOwned(OwnedUma owned, CardCatalog cards, FactorCatalog factors)
+    public static OwnedEditViewModel FromOwned(OwnedUma owned, CharacterChoices characters, FactorCatalog factors)
     {
         (int? CardId, IReadOnlyList<Factor> Factors)[] umas =
         [
@@ -79,7 +78,7 @@ public sealed partial class OwnedEditViewModel : ObservableObject
             (owned.Parent2?.CharacterCardId, owned.Parent2?.Factors ?? []),
         ];
         return new("修正", owned, [.. umas.Select((u, i) => new UmaEditViewModel(
-            Roles[i], cards, factors, u.CardId, u.Factors.Select(f => new FactorEditViewModel(factors.Factors, f))))]);
+            Roles[i], characters, factors, u.CardId, u.Factors.Select(f => new FactorEditViewModel(factors.Factors, f))))]);
     }
 
     /// <summary>所持のデータにする。登録できる状態で呼ぶ。</summary>
