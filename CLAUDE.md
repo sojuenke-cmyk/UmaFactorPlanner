@@ -33,9 +33,9 @@ dotnet run --project src/UmaFactorPlanner
   - `Evaluation/` : コースでの発動判定と、スキルのバ身評価
   - `Cards/` : 育成ウマ娘とサポートカード、育成イベント
   - `Factors/` : 因子の一覧、スキル・育成ウマ娘との紐付け
-  - `Succession/` : 関係性グループと相性の計算
+  - `Succession/` : 関係性グループと相性の計算、因子設計図からの継承計算
   - `Images/` : 不足画像の取得
-  - `Data/` : コース・係数表・スキル・カード・因子・相性・画像の取得元の JSON(埋め込みリソース)。数値の変更はここで行う
+  - `Data/` : コース・係数表・スキル・カード・因子・相性・継承・画像の取得元の JSON(埋め込みリソース)。数値の変更はここで行う
     - JSON は 2 スペースで整形する。値だけの配列は 120 桁まで 1 行にする。1 要素 1 行に詰めた形にしない
 - `tests/UmaFactorPlanner.Tests` : Core と ViewModel のテスト
 

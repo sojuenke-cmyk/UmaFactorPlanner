@@ -35,6 +35,21 @@ public sealed record CardAptitudes
     /// <summary>追込。</summary>
     public required Aptitude Chaser { get; init; }
 
+    public Aptitude Get(AptitudeKind kind) => kind switch
+    {
+        AptitudeKind.Turf => Turf,
+        AptitudeKind.Dirt => Dirt,
+        AptitudeKind.Runner => Runner,
+        AptitudeKind.Leader => Leader,
+        AptitudeKind.Betweener => Betweener,
+        AptitudeKind.Chaser => Chaser,
+        AptitudeKind.Short => Short,
+        AptitudeKind.Mile => Mile,
+        AptitudeKind.Middle => Middle,
+        AptitudeKind.Long => Long,
+        _ => throw new ArgumentOutOfRangeException(nameof(kind)),
+    };
+
     public Aptitude Get(Surface surface) => surface == Surface.Turf ? Turf : Dirt;
 
     public Aptitude Get(DistanceCategory distance) => distance switch

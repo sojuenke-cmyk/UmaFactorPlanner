@@ -2,7 +2,7 @@
 
 『ウマ娘 プリティーダービー』の因子周回を計画する Windows デスクトップアプリです。
 
-> 開発初期です。レースの計算(コースデータ・スキルの発動位置・コースごとのスキル評価)と、スキル・育成ウマ娘・サポートカード・因子・相性のデータの読み込み、相性の計算を Core に実装した段階で、画面と因子周回の計画機能はまだありません。
+> 開発初期です。レースの計算(コースデータ・スキルの発動位置・コースごとのスキル評価)と、スキル・育成ウマ娘・サポートカード・因子・相性のデータの読み込み、相性と継承の計算を Core に実装した段階で、画面と因子周回の計画機能はまだありません。
 
 ## 必要な環境
 
@@ -29,7 +29,7 @@ dotnet test UmaFactorPlanner.slnx
 | パス | 内容 |
 | --- | --- |
 | `src/UmaFactorPlanner` | WPF アプリ(View・ViewModel) |
-| `src/UmaFactorPlanner.Core` | モデルとドメインロジック。`Racing` にレースの計算、`Skills` にスキル、`Evaluation` にコースでのスキル評価、`Cards` に育成ウマ娘とサポートカード、`Factors` に因子、`Succession` に相性、`Images` に画像の取得、`Data` に各データ(JSON) |
+| `src/UmaFactorPlanner.Core` | モデルとドメインロジック。`Racing` にレースの計算、`Skills` にスキル、`Evaluation` にコースでのスキル評価、`Cards` に育成ウマ娘とサポートカード、`Factors` に因子、`Succession` に相性と継承の計算、`Images` に画像の取得、`Data` に各データ(JSON) |
 | `tests/UmaFactorPlanner.Tests` | テスト |
 
 MVVM には [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet)、DI には Microsoft.Extensions.Hosting を使っています。
@@ -37,6 +37,10 @@ MVVM には [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet)�
 ## レースの計算について
 
 単走のレースを時間積分で計算します。他のウマ娘、枠、乱数、下り坂加速モードは扱いません。係数には有志の検証値を含み、ゲーム内の結果と一致しないことがあります。
+
+## 継承の計算について
+
+開始時の能力と適性、育成中の継承での発動率を計算します。発動率などは有志の検証値です。共通の G1 勝利による相性のボーナスは含みません。
 
 ## 画像について
 
