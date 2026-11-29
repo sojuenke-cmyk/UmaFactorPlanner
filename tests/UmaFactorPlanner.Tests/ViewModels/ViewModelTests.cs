@@ -35,9 +35,12 @@ public sealed class ViewModelTests : IDisposable
 
     private PlanStore CreateStore() => new(Path.Combine(_folder, "plans.json"));
 
-    private static PlannerViewModel CreatePlanner(PlanStore store) => new(
+    private static PlannerViewModel CreatePlanner(PlanStore store, int targetCount = 40) => new(
         store, Courses, Skills, Analyzer, new(Cards, Analyzer), new(FactorCatalog.LoadDefault()), Supports, Characters,
-        ScenarioCatalog.LoadDefault(), RaceEventCatalog.LoadDefault(), new YesDialogs());
+        ScenarioCatalog.LoadDefault(), RaceEventCatalog.LoadDefault(), new YesDialogs())
+    {
+        TargetCount = targetCount,
+    };
 
     private static BlueprintViewModel CreateBlueprint(PlanStore store) => new(
         store, new(Cards, AffinityCalculator.LoadDefault(), SuccessionParameters.LoadDefault()), Characters, new YesDialogs());
@@ -217,10 +220,32 @@ public sealed class ViewModelTests : IDisposable
     [Fact]
     public async Task 作った時点では計算を始めない()
     {
-        var planner = CreatePlanner(CreateStore());
+        var planner = CreatePlanner(CreateStore(), 0);
 
         Assert.Same(Task.CompletedTask, planner.Refreshing);
         await planner.Refreshing;
+    }
+
+    [Fact]
+    public async Task 初めは何も狙わず手で選んだものだけを狙う()
+    {
+        var planner = CreatePlanner(CreateStore(), 0);
+        await planner.LoadCommand.ExecuteAsync(null);
+        Assert.NotEmpty(planner.Rows);
+        Assert.DoesNotContain(planner.Rows, r => r.IsTarget);
+        Assert.Empty(planner.Candidates);
+        Assert.Empty(planner.Coverage);
+
+        var row = planner.Rows.First(r => Cards.Supports.Any(c => c.HintSkillIds.Contains(r.Skill.Id)));
+        row.IsTarget = true;
+        await planner.Refreshing;
+        Assert.Equal(row.Skill.Id, Assert.Single(planner.Coverage).SkillId);
+        Assert.NotEmpty(planner.Candidates);
+
+        // 新しい計画でも、何も狙わない。
+        await planner.NewCommand.ExecuteAsync(null);
+        Assert.Equal(0, planner.TargetCount);
+        Assert.DoesNotContain(planner.Rows, r => r.IsTarget);
     }
 
     [Fact]

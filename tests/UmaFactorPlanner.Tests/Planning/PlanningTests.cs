@@ -14,7 +14,7 @@ public sealed class PlanningTests : IDisposable
 {
     private static readonly SkillCatalog Skills = SkillCatalog.LoadDefault();
     private static readonly TargetSelector Selector = new(FactorCatalog.LoadDefault());
-    private static readonly FactorPlan Plan = new() { Metric = GainMetric.PerSkillPoint, Id = Guid.NewGuid(), Name = "計画", CourseId = 10101 };
+    private static readonly FactorPlan Plan = new() { Metric = GainMetric.PerSkillPoint, TargetCount = 40, Id = Guid.NewGuid(), Name = "計画", CourseId = 10101 };
 
     private readonly string _folder = Path.Combine(Path.GetTempPath(), "UmaFactorPlannerTests", Guid.NewGuid().ToString("N"));
 

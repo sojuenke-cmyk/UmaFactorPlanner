@@ -63,8 +63,8 @@ public sealed record FactorPlan
     /// <summary>重みの強さ。収益をこの数だけ累乗する。</summary>
     public double Emphasis { get; init; } = 1;
 
-    /// <summary>狙うスキルの数。収益の高い順に、この数までを自動で狙う。</summary>
-    public int TargetCount { get; init; } = 40;
+    /// <summary>狙うスキルの数。収益の高い順に、この数までを自動で狙う。0 なら、手で選んだものだけを狙う。</summary>
+    public int TargetCount { get; init; }
 
     /// <summary>手で決めたスキル。true なら狙い、false なら除く。</summary>
     public IReadOnlyDictionary<int, bool> Overrides { get; init; } = new Dictionary<int, bool>();

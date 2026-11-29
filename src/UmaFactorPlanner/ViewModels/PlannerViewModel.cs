@@ -116,9 +116,9 @@ public sealed partial class PlannerViewModel : ObservableObject
     [ObservableProperty]
     public partial double Emphasis { get; set; } = 1;
 
-    /// <summary>自動で狙うスキルの数。</summary>
+    /// <summary>自動で狙うスキルの数。0 なら、手で選んだものだけを狙う。</summary>
     [ObservableProperty]
-    public partial int TargetCount { get; set; } = 40;
+    public partial int TargetCount { get; set; }
 
     [ObservableProperty]
     public partial string SearchText { get; set; } = "";
@@ -509,7 +509,7 @@ public sealed partial class PlannerViewModel : ObservableObject
 
         _weights = result.Weights;
         ApplyRows(result);
-        TargetText = $"狙うスキル {_weights.Count} 個" + (_overrides.Count == 0 ? "" : $"(手で決めたもの {_overrides.Count} 個)");
+        TargetText = $"狙うスキル {_weights.Count} 個" + (_overrides.Count == 0 ? "" : $"(手 {_overrides.Count})");
         Coverage = result.CoverageRows;
         CertainRate = result.Coverage.CertainRate * 100;
         PossibleRate = result.Coverage.PossibleRate * 100;

@@ -120,11 +120,11 @@
                     <TextBlock Style="{StaticResource Label}" Text="収益" />
                     <ComboBox Width="120" ItemsSource="{x:Static vm:PlannerViewModel.Metrics}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Metric}" />
                     <TextBlock Style="{StaticResource Label}" Text="上位" />
-                    <TextBox Width="36" Text="{Binding TargetCount, Delay=300, UpdateSourceTrigger=PropertyChanged}" ToolTip="収益の高い順に、この数までを自動で狙います" />
+                    <TextBox Width="36" Text="{Binding TargetCount, Delay=300, UpdateSourceTrigger=PropertyChanged}" ToolTip="収益の高い順に、この数までを自動で狙います。0 なら、チェックしたものだけを狙います" />
                     <TextBlock Style="{StaticResource Label}" Text="重み" />
                     <ComboBox Width="90" ItemsSource="{x:Static vm:PlannerViewModel.Emphases}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Emphasis}"
                               ToolTip="収益の高いスキルを、点数でどれだけ重く見るか" />
-                    <Button Margin="8,0,0,0" Padding="8,0" Content="手の指定を戻す" Command="{Binding ResetOverridesCommand}" />
+                    <Button Margin="8,0,0,0" Padding="8,0" Content="手の指定を戻す" ToolTip="手で付けたり外したりしたチェックを、すべて戻します" Command="{Binding ResetOverridesCommand}" />
                 </WrapPanel>
                 <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
                     <TextBox Width="110" Margin="0,0,8,0" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" ToolTip="スキル名で絞り込み" />
