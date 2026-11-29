@@ -1,0 +1,45 @@
+# UmaFactorPlanner
+
+『ウマ娘 プリティーダービー』の因子周回を計画する Windows デスクトップアプリ。
+
+## 環境
+
+| 項目 | 内容 |
+| --- | --- |
+| OS | Windows 11 |
+| SDK | .NET SDK 11.0.100(`global.json` で固定、`rollForward: latestFeature`) |
+| 言語 | C#(`LangVersion: latest`、.NET 11 SDK の既定)、Nullable 有効、警告はエラー扱い |
+| UI | WPF(`net11.0-windows`) |
+| MVVM | CommunityToolkit.Mvvm 8.4.2 |
+| DI・起動 | Microsoft.Extensions.Hosting 11.0.0 |
+| テスト | xUnit 2.9.3 |
+| ソリューション | `UmaFactorPlanner.slnx` |
+| Git | 既定ブランチ `main` |
+
+## コマンド
+
+```powershell
+dotnet build UmaFactorPlanner.slnx
+dotnet test UmaFactorPlanner.slnx
+dotnet run --project src/UmaFactorPlanner
+```
+
+## 構成
+
+- `src/UmaFactorPlanner` : WPF アプリ。`Views/`、`ViewModels/`、`App.xaml.cs`(DI の構成)
+- `src/UmaFactorPlanner.Core` : Model とドメインロジック。`net11.0` で、WPF に依存しない
+- `tests/UmaFactorPlanner.Tests` : Core と ViewModel のテスト
+
+## MVVM の規約
+
+- 依存の向きは View → ViewModel → Core(Model)だけ。逆向きに参照しない
+- View のコードビハインドは `InitializeComponent` と `DataContext` の設定だけ。処理を書かない
+- ViewModel は `ObservableObject` を継承し、`[ObservableProperty]`(partial プロパティ)と `[RelayCommand]` を使う
+- ViewModel から `Window`・`MessageBox` などの WPF の型を使わない。ダイアログやファイル操作はインターフェイスを介したサービスにする
+- View・ViewModel・サービスは `App.xaml.cs` で DI に登録し、コンストラクターで受け取る
+- 計算(継承率・因子の獲得率・相性など)は Core に置き、テストを付ける
+
+## ゲーム仕様の扱い
+
+- 非公式の検証値はコードに埋め込まず、更新できるデータとして分離する
+- ゲームの画像・文章などの素材をリポジトリに入れない
