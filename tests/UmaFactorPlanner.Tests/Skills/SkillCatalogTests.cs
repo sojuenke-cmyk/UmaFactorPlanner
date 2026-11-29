@@ -36,6 +36,13 @@ public class SkillCatalogTests
     }
 
     [Fact]
+    public void すべてのスキルに説明文がある()
+    {
+        Assert.All(Catalog.Skills, s => Assert.False(string.IsNullOrWhiteSpace(s.Description)));
+        Assert.Equal("いずれかのコーナーのどこかで\n速度がわずかに上がる", Catalog.Get(200332).Description);
+    }
+
+    [Fact]
     public void 参照先のスキルがすべて存在する()
     {
         foreach (var skill in Catalog.Skills)

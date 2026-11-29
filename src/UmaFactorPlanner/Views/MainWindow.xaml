@@ -8,7 +8,19 @@
         d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
         Title="{Binding Title}"
         Width="1100" Height="700">
-    <Grid Margin="16">
+    <DockPanel Margin="16">
+        <DockPanel DockPanel.Dock="Bottom" DataContext="{Binding ImageUpdate}">
+            <Button DockPanel.Dock="Right" Margin="8,0,0,0" Padding="12,4"
+                    Content="中断" Command="{Binding UpdateCancelCommand}" />
+            <Button DockPanel.Dock="Right" Margin="8,0,0,0" Padding="12,4"
+                    Content="不足画像を取得" Command="{Binding UpdateCommand}" />
+            <TextBlock DockPanel.Dock="Right" Margin="8,0,0,0" VerticalAlignment="Center">
+                <Run Text="{Binding Completed, Mode=OneWay}" /><Run Text=" / " /><Run Text="{Binding Total, Mode=OneWay}" />
+            </TextBlock>
+            <ProgressBar DockPanel.Dock="Right" Width="200" Height="12" VerticalAlignment="Center"
+                         Maximum="{Binding Total, Mode=OneWay}" Value="{Binding Completed, Mode=OneWay}" />
+            <TextBlock VerticalAlignment="Center" Text="{Binding Message}" TextTrimming="CharacterEllipsis" />
+        </DockPanel>
         <TextBlock Text="{Binding Title}" FontSize="24" />
-    </Grid>
+    </DockPanel>
 </Window>

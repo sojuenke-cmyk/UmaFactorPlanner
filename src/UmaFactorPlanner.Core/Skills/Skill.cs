@@ -119,6 +119,9 @@ public sealed record Skill
 
     public string? Kana { get; init; }
 
+    /// <summary>ゲーム内の説明文。</summary>
+    public required string Description { get; init; }
+
     [JsonPropertyName("kind")]
     public required SkillForm Form { get; init; }
 

@@ -1,0 +1,5 @@
+{
+  "characterUrl": "https://static.kouryaku.tools/umamusume/images/cards/{dressId}/chara_stand.png",
+  "supportUrl": "https://static.kouryaku.tools/umamusume/images/supports/{id}/thumb.png",
+  "intervalMilliseconds": 600
+}

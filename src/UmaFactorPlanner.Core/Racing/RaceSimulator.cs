@@ -164,6 +164,9 @@ public static class RaceSimulator
                 target = Math.Min(target, dashLimit);
             }
 
+            // 加速度を下げる効果があっても、減速はしない。
+            acceleration = Math.Max(acceleration, 0);
+
             var deceleration = isPaceDown ? 0.5 : section switch { 0 => 1.2, 1 => 0.8, _ => 1.0 };
             var nextSpeed = speed < target
                 ? Math.Min(target, speed + acceleration * o.TimeStep)

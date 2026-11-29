@@ -2,7 +2,7 @@
 
 『ウマ娘 プリティーダービー』の因子周回を計画する Windows デスクトップアプリです。
 
-> 開発初期です。レースの計算(コースデータ・スキルの発動位置・加速スキルの効果)と、スキルデータの読み込みを Core に実装した段階で、画面と因子周回の計画機能はまだありません。
+> 開発初期です。レースの計算(コースデータ・スキルの発動位置・コースごとのスキル評価)と、スキル・育成ウマ娘・サポートカードのデータの読み込みを Core に実装した段階で、画面と因子周回の計画機能はまだありません。
 
 ## 必要な環境
 
@@ -29,7 +29,7 @@ dotnet test UmaFactorPlanner.slnx
 | パス | 内容 |
 | --- | --- |
 | `src/UmaFactorPlanner` | WPF アプリ(View・ViewModel) |
-| `src/UmaFactorPlanner.Core` | モデルとドメインロジック。`Racing` にレースの計算、`Skills` にスキル、`Data` にコース・係数・スキルのデータ(JSON) |
+| `src/UmaFactorPlanner.Core` | モデルとドメインロジック。`Racing` にレースの計算、`Skills` にスキル、`Evaluation` にコースでのスキル評価、`Cards` に育成ウマ娘とサポートカード、`Images` に画像の取得、`Data` に各データ(JSON) |
 | `tests/UmaFactorPlanner.Tests` | テスト |
 
 MVVM には [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet)、DI には Microsoft.Extensions.Hosting を使っています。
@@ -38,6 +38,10 @@ MVVM には [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet)�
 
 単走のレースを時間積分で計算します。他のウマ娘、枠、乱数、下り坂加速モードは扱いません。係数には有志の検証値を含み、ゲーム内の結果と一致しないことがあります。
 
+## 画像について
+
+カードの画像は同梱していません。起動時に、手元に無い画像だけを [U-tools](https://xn--gck1f423k.xn--1bvt37a.tools) から 1 件ずつ取得し、`%LOCALAPPDATA%/UmaFactorPlanner/images` に保存します(全部で約 220 MB)。途中で中断でき、次回は続きから取得します。
+
 ## 免責
 
 個人が作成した非公式のツールです。株式会社 Cygames とは関係ありません。ゲームの名称などの権利は、それぞれの権利者に帰属します。
@@ -45,3 +49,5 @@ MVVM には [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet)�
 ## ライセンス
 
 [MIT License](LICENSE)
+
+ゲームに由来する名称・文章・画像は MIT License の対象外です。これらの権利は、それぞれの権利者に帰属します。
