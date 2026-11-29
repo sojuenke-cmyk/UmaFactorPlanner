@@ -485,3 +485,7 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# ローカル専用の資料・設定
+/docs/
+/CLAUDE.local.md
