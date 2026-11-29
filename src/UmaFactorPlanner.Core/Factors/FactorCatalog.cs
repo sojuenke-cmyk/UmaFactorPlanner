@@ -26,6 +26,9 @@ public sealed class FactorCatalog
 
     public FactorDefinition Get(int id) => _byId[id];
 
+    /// <summary>ID が一致する因子。無ければ null。</summary>
+    public FactorDefinition? Find(int id) => _byId.GetValueOrDefault(id);
+
     /// <summary>名前が一致する因子。無ければ null。</summary>
     public FactorDefinition? FindByName(string name) => _byName.GetValueOrDefault(name);
 

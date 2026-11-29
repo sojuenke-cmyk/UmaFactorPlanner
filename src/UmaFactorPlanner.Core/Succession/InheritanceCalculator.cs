@@ -111,12 +111,12 @@ public sealed class InheritanceCalculator(
 
         return [.. groups.Select(g =>
         {
-            var counts = CountDistribution(g.Sources.Select(s => s.Rate));
+            var counts = Probability.CountDistribution(g.Sources.Select(s => s.Rate));
             if (parameters.EventLimits.TryGetValue(g.Factor.Category, out var limit))
             {
                 var others = groups.Where(o => o.Factor.Category == g.Factor.Category && o.Factor != g.Factor);
                 counts = ApplyLimit(
-                    counts, CountDistribution(others.SelectMany(o => o.Sources).Select(s => s.Rate)), limit);
+                    counts, Probability.CountDistribution(others.SelectMany(o => o.Sources).Select(s => s.Rate)), limit);
             }
 
             return new FactorActivation(
@@ -133,25 +133,6 @@ public sealed class InheritanceCalculator(
         var value = affinities.GetIndividual(slot);
         return new(
             slot, factor.Stars, value, parameters.GetRate(factor.Definition.Category, factor.Stars, value));
-    }
-
-    /// <summary>独立に発動する数の分布。</summary>
-    private static double[] CountDistribution(IEnumerable<double> rates)
-    {
-        double[] result = [1];
-        foreach (var rate in rates)
-        {
-            var next = new double[result.Length + 1];
-            for (var i = 0; i < result.Length; i++)
-            {
-                next[i] += result[i] * (1 - rate);
-                next[i + 1] += result[i] * rate;
-            }
-
-            result = next;
-        }
-
-        return result;
     }
 
     /// <summary>合計が上限を超えたら、上限の数だけ均等に選ばれるとしたときの分布。</summary>
@@ -171,22 +152,11 @@ public sealed class InheritanceCalculator(
 
                 for (var k = Math.Max(0, limit - b); k <= Math.Min(a, limit); k++)
                 {
-                    result[k] += p * Choose(a, k) * Choose(b, limit - k) / Choose(a + b, limit);
+                    result[k] += p * Probability.Choose(a, k) * Probability.Choose(b, limit - k) / Probability.Choose(a + b, limit);
                 }
             }
         }
 
         return result;
-    }
-
-    private static double Choose(int n, int k)
-    {
-        var value = 1.0;
-        for (var i = 1; i <= k; i++)
-        {
-            value = value * (n - k + i) / i;
-        }
-
-        return value;
     }
 }

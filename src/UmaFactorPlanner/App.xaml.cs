@@ -4,7 +4,11 @@ using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using UmaFactorPlanner.Core.Cards;
+using UmaFactorPlanner.Core.Factors;
+using UmaFactorPlanner.Core.Farming;
 using UmaFactorPlanner.Core.Images;
+using UmaFactorPlanner.Core.Storage;
+using UmaFactorPlanner.Core.Succession;
 using UmaFactorPlanner.ViewModels;
 using UmaFactorPlanner.Views;
 
@@ -20,10 +24,18 @@ public partial class App : Application
         var builder = Host.CreateApplicationBuilder();
         builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddSingleton(_ => CardCatalog.LoadDefault());
+        builder.Services.AddSingleton(_ => FactorCatalog.LoadDefault());
+        builder.Services.AddSingleton(_ => AffinityCalculator.LoadDefault());
+        builder.Services.AddSingleton(_ => InheritanceParameters.LoadDefault());
+        builder.Services.AddSingleton<InheritanceCalculator>();
+        builder.Services.AddSingleton(_ => FarmingParameters.LoadDefault());
+        builder.Services.AddSingleton<FarmingCalculator>();
+        builder.Services.AddSingleton(p => new UserDataStore(
+            GetDataPath("user-data.json"), p.GetRequiredService<FactorCatalog>()));
         builder.Services.AddSingleton(_ => ImageSources.LoadDefault());
         builder.Services.AddSingleton(_ => CreateHttpClient());
         builder.Services.AddSingleton(p => new CardImageStore(
-            GetImageFolder(), p.GetRequiredService<CardCatalog>(), p.GetRequiredService<ImageSources>()));
+            GetDataPath("images"), p.GetRequiredService<CardCatalog>(), p.GetRequiredService<ImageSources>()));
         builder.Services.AddSingleton<CardImageDownloader>();
         builder.Services.AddSingleton<ImageUpdateViewModel>();
         builder.Services.AddSingleton<MainViewModel>();
@@ -49,8 +61,8 @@ public partial class App : Application
         base.OnExit(e);
     }
 
-    private static string GetImageFolder() => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "UmaFactorPlanner", "images");
+    private static string GetDataPath(string name) => Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "UmaFactorPlanner", name);
 
     private static HttpClient CreateHttpClient()
     {
