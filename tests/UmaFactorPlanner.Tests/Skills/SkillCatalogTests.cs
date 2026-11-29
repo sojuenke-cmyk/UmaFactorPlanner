@@ -1,0 +1,140 @@
+using UmaFactorPlanner.Core.Racing;
+using UmaFactorPlanner.Core.Skills;
+
+namespace UmaFactorPlanner.Tests.Skills;
+
+public class SkillCatalogTests
+{
+    private static readonly SkillCatalog Catalog = SkillCatalog.LoadDefault();
+
+    [Theory]
+    [InlineData(SkillForm.Common, 603)]
+    [InlineData(SkillForm.Rare, 355)]
+    [InlineData(SkillForm.Unique, 300)]
+    [InlineData(SkillForm.InheritedUnique, 274)]
+    [InlineData(SkillForm.Evolved, 641)]
+    [InlineData(SkillForm.ScenarioEvolved, 53)]
+    [InlineData(SkillForm.InheritedEvolved, 3)]
+    public void 区分ごとの件数(SkillForm form, int count)
+    {
+        Assert.Equal(count, Catalog.Skills.Count(s => s.Form == form));
+    }
+
+    [Fact]
+    public void すべての条件式を解釈できる()
+    {
+        Assert.All(Catalog.Skills, s =>
+        {
+            Assert.NotEmpty(s.Patterns);
+            Assert.All(s.Patterns, p =>
+            {
+                Assert.NotEmpty(p.ParsedCondition.Groups);
+                Assert.NotNull(p.ParsedPrecondition);
+                Assert.NotEmpty(p.Effects);
+            });
+        });
+    }
+
+    [Fact]
+    public void 参照先のスキルがすべて存在する()
+    {
+        foreach (var skill in Catalog.Skills)
+        {
+            int?[] ids = [skill.InheritedSkillId, skill.OriginalSkillId, skill.LowerSkillId, skill.Evolution?.BaseSkillId];
+            Assert.All(ids.OfType<int>(), id => Assert.NotNull(Catalog.Find(id)));
+        }
+    }
+
+    [Fact]
+    public void 育成ウマ娘の固有にはすべて継承版がある()
+    {
+        var uniques = Catalog.Skills.Where(s => s.Form == SkillForm.Unique && s.CharacterCardId is not null);
+
+        Assert.All(uniques, s => Assert.Equal(SkillForm.InheritedUnique, Catalog.GetInherited(s)!.Form));
+    }
+
+    [Fact]
+    public void 継承版からも元の固有をたどれる()
+    {
+        Assert.All(
+            Catalog.Skills.Where(s => s.Form is SkillForm.InheritedUnique or SkillForm.InheritedEvolved),
+            s => Assert.Equal(SkillForm.Unique, Catalog.Get(s.OriginalSkillId!.Value).Form));
+    }
+
+    [Fact]
+    public void 進化スキルには育成ウマ娘と進化条件がある()
+    {
+        Assert.All(Catalog.Skills.Where(s => s.Form == SkillForm.Evolved), s =>
+        {
+            Assert.True(s.Evolution!.CharacterCardId > 0);
+            Assert.NotEmpty(s.Evolution.ConditionGroups);
+            Assert.All(s.Evolution.ConditionGroups, Assert.NotEmpty);
+        });
+    }
+
+    [Fact]
+    public void 固有と継承の効果()
+    {
+        var unique = Catalog.Get(100011);
+        var inherited = Catalog.GetInherited(unique)!;
+
+        Assert.Equal(100101, unique.CharacterCardId);
+        Assert.Equal(900011, inherited.Id);
+        Assert.Equal(0.35, unique.Patterns[0].Effects.Single(e => e.Type == SkillEffect.Types.CurrentSpeed).ActualValue, 9);
+        Assert.Equal(0.15, inherited.Patterns[0].Effects.Single(e => e.Type == SkillEffect.Types.CurrentSpeed).ActualValue, 9);
+        Assert.Equal(6, unique.Patterns[0].DurationSeconds);
+        Assert.Equal(3.6, inherited.Patterns[0].DurationSeconds);
+        Assert.Equal(SkillKind.Unique, unique.Kind);
+        Assert.Equal(SkillKind.Common, inherited.Kind);
+    }
+
+    [Fact]
+    public void 進化先をカードで絞り込める()
+    {
+        var evolution = Catalog.Get(114901211);
+
+        Assert.Equal(204691, evolution.Evolution!.BaseSkillId);
+        Assert.Contains(evolution, Catalog.GetEvolutions(204691, 114901));
+        Assert.Contains(evolution, Catalog.GetByCharacterCard(114901));
+        Assert.Equal([2, 1], evolution.Evolution.ConditionGroups.Select(g => g.Count));
+    }
+
+    [Fact]
+    public void サポートカードから引ける()
+    {
+        Assert.Contains(Catalog.Get(200332), Catalog.GetBySupportCard(30304));
+    }
+
+    [Fact]
+    public void 元の条件式を優先する()
+    {
+        // 整形後のデータでは corner!=0 が欠けているスキル。
+        var condition = Catalog.Get(100101).Patterns[0].Condition;
+
+        Assert.Equal("is_finalcorner_laterhalf==1&corner!=0&order>=3&order_rate<=40", condition);
+    }
+
+    [Fact]
+    public void 条件式の構造()
+    {
+        var condition = SkillCondition.Parse("phase==1&corner!=0@order_rate<=50");
+
+        Assert.Equal(2, condition.Groups.Count);
+        Assert.Equal(new ConditionTerm("corner", ConditionOperator.NotEqual, 0), condition.Groups[0][1]);
+        Assert.Equal(new ConditionTerm("order_rate", ConditionOperator.LessOrEqual, 50), condition.Groups[1][0]);
+        Assert.Empty(SkillCondition.Parse("").Groups);
+        Assert.Throws<FormatException>(() => SkillCondition.Parse("phase=1"));
+    }
+
+    [Fact]
+    public void 条件の競馬場IDはコースと対応する()
+    {
+        var trackIds = CourseCatalog.LoadDefault().Courses.Select(c => c.TrackId).ToHashSet();
+        var used = Catalog.Skills.SelectMany(s => s.Patterns)
+            .SelectMany(p => p.ParsedCondition.Groups.Concat(p.ParsedPrecondition.Groups)).SelectMany(g => g)
+            .Where(t => t is { Name: "track_id", Operator: ConditionOperator.Equal })
+            .Select(t => (int)t.Value).Distinct();
+
+        Assert.All(used, id => Assert.Contains(id, trackIds));
+    }
+}

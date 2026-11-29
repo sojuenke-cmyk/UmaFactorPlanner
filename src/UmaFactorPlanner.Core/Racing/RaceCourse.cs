@@ -17,6 +17,11 @@ public readonly record struct Slope(double Start, double End, double Grade)
 /// <summary>レースコース。位置はスタートを 0 とした距離(m)。</summary>
 public sealed record RaceCourse
 {
+    public required int Id { get; init; }
+
+    /// <summary>スキルの条件 track_id と対応する競馬場の ID。</summary>
+    public required int TrackId { get; init; }
+
     public required string Track { get; init; }
 
     public required Surface Surface { get; init; }

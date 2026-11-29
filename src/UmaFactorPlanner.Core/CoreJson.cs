@@ -1,7 +1,8 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using UmaFactorPlanner.Core.Racing;
 
-namespace UmaFactorPlanner.Core.Racing;
+namespace UmaFactorPlanner.Core;
 
 /// <summary>同梱データの読み込み。</summary>
 internal static class CoreJson

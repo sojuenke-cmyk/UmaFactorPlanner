@@ -1,0 +1,179 @@
+using System.Text.Json.Serialization;
+using UmaFactorPlanner.Core.Racing;
+
+namespace UmaFactorPlanner.Core.Skills;
+
+/// <summary>スキルの区分。</summary>
+public enum SkillForm
+{
+    /// <summary>通常。</summary>
+    Common,
+
+    /// <summary>レア(金)。</summary>
+    Rare,
+
+    /// <summary>固有。</summary>
+    Unique,
+
+    /// <summary>継承した固有。</summary>
+    InheritedUnique,
+
+    /// <summary>育成ウマ娘の進化スキル。</summary>
+    Evolved,
+
+    /// <summary>シナリオの進化スキル。</summary>
+    ScenarioEvolved,
+
+    /// <summary>継承した固有の進化。</summary>
+    InheritedEvolved,
+}
+
+/// <summary>発動条件の出どころ。</summary>
+public enum ConditionSource
+{
+    /// <summary>元の条件式そのもの。</summary>
+    Master,
+
+    /// <summary>整形後の条件が一致する、元の条件式を当てたもの。</summary>
+    Matched,
+
+    /// <summary>整形後の条件から組み立て直したもの。一部の条件が欠けている可能性がある。</summary>
+    Restored,
+}
+
+/// <summary>スキルの効果。</summary>
+/// <param name="Type">効果の種類。</param>
+/// <param name="Value">効果量(1 万倍)。</param>
+/// <param name="Target">対象の種類。1 は自分。</param>
+/// <param name="TargetValue">対象の数など。</param>
+public sealed record SkillEffect(int Type, int Value, int Target, int TargetValue)
+{
+    /// <summary>効果の種類の番号。意味を確認できたものだけ。</summary>
+    public static class Types
+    {
+        public const int Speed = 1;
+        public const int Stamina = 2;
+        public const int Power = 3;
+        public const int Guts = 4;
+        public const int Wisdom = 5;
+        public const int Recovery = 9;
+        public const int CurrentSpeed = 22;
+        public const int TargetSpeed = 27;
+        public const int Acceleration = 31;
+        public const int FullThrottle = 48;
+    }
+
+    /// <summary>実際の効果量。</summary>
+    [JsonIgnore]
+    public double ActualValue => Value / 10000.0;
+}
+
+/// <summary>発動条件と効果の組。1 つのスキルが複数持つことがある。</summary>
+public sealed record SkillPattern
+{
+    private SkillCondition? _parsedCondition;
+    private SkillCondition? _parsedPrecondition;
+
+    /// <summary>前提条件の式。無ければ空。</summary>
+    public required string Precondition { get; init; }
+
+    /// <summary>発動条件の式。</summary>
+    public required string Condition { get; init; }
+
+    /// <summary>持続時間(1 万倍の秒)。負の値は常時。</summary>
+    public required int Duration { get; init; }
+
+    /// <summary>再発動までの時間(1 万倍の秒)。</summary>
+    public required int Cooldown { get; init; }
+
+    public required IReadOnlyList<SkillEffect> Effects { get; init; }
+
+    /// <summary>持続時間(秒)。常時なら null。</summary>
+    [JsonIgnore]
+    public double? DurationSeconds => Duration < 0 ? null : Duration / 10000.0;
+
+    [JsonIgnore]
+    public SkillCondition ParsedCondition => _parsedCondition ??= SkillCondition.Parse(Condition);
+
+    [JsonIgnore]
+    public SkillCondition ParsedPrecondition => _parsedPrecondition ??= SkillCondition.Parse(Precondition);
+}
+
+/// <summary>進化の条件。</summary>
+public sealed record EvolutionRequirement(long Id, string Text);
+
+/// <summary>進化スキルの情報。</summary>
+/// <param name="CharacterCardId">進化できる育成ウマ娘。</param>
+/// <param name="Rank">必要な覚醒 Lv など。</param>
+/// <param name="BaseSkillId">進化元のスキル。</param>
+/// <param name="ConditionGroups">進化条件。グループの中はどれか 1 つ、グループの間はすべて満たす。</param>
+public sealed record SkillEvolution(
+    int CharacterCardId, int Rank, int BaseSkillId, IReadOnlyList<IReadOnlyList<EvolutionRequirement>> ConditionGroups);
+
+/// <summary>スキル。</summary>
+public sealed record Skill
+{
+    public required int Id { get; init; }
+
+    public required string Name { get; init; }
+
+    public string? Kana { get; init; }
+
+    [JsonPropertyName("kind")]
+    public required SkillForm Form { get; init; }
+
+    public required int Rarity { get; init; }
+
+    /// <summary>上位・下位などをまとめるグループ。</summary>
+    public required int GroupId { get; init; }
+
+    public required int GroupRate { get; init; }
+
+    /// <summary>評価点。</summary>
+    public required int GradeValue { get; init; }
+
+    public required int Category { get; init; }
+
+    public required IReadOnlyList<int> Tags { get; init; }
+
+    /// <summary>賢さによる発動判定の有無を表す値。</summary>
+    public required int ActivateLot { get; init; }
+
+    public required int IconId { get; init; }
+
+    /// <summary>習得に必要なスキル Pt。習得の対象でなければ null。</summary>
+    public int? NeedSkillPoint { get; init; }
+
+    /// <summary>固有スキルの持ち主の育成ウマ娘。</summary>
+    public int? CharacterCardId { get; init; }
+
+    /// <summary>このスキルを持つ育成ウマ娘(覚醒など)。</summary>
+    public IReadOnlyList<int> CharacterCardIds { get; init; } = [];
+
+    /// <summary>このスキルのヒントを持つサポートカード。</summary>
+    public IReadOnlyList<int> SupportCardIds { get; init; } = [];
+
+    /// <summary>固有では継承したときのスキル、継承進化では進化前の継承スキル。</summary>
+    public int? InheritedSkillId { get; init; }
+
+    /// <summary>継承・継承進化の元になる固有スキル。</summary>
+    public int? OriginalSkillId { get; init; }
+
+    /// <summary>星 1・2 のときの固有スキル。</summary>
+    public int? LowerSkillId { get; init; }
+
+    public SkillEvolution? Evolution { get; init; }
+
+    public required ConditionSource ConditionSource { get; init; }
+
+    public required IReadOnlyList<SkillPattern> Patterns { get; init; }
+
+    /// <summary>レースの計算での種類。</summary>
+    [JsonIgnore]
+    public SkillKind Kind => Rarity switch
+    {
+        1 => SkillKind.Common,
+        3 or 4 or 5 => SkillKind.Unique,
+        _ => SkillKind.Rare,
+    };
+}
