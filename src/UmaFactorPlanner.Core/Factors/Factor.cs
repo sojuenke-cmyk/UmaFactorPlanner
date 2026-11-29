@@ -1,22 +1,19 @@
-namespace UmaFactorPlanner.Core.Models;
+namespace UmaFactorPlanner.Core.Factors;
 
 /// <summary>1 つの因子。星は 1 から 3。</summary>
 public sealed record Factor
 {
-    public Factor(FactorKind kind, string name, int stars)
+    public Factor(FactorDefinition definition, int stars)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        ArgumentNullException.ThrowIfNull(definition);
         ArgumentOutOfRangeException.ThrowIfLessThan(stars, 1);
         ArgumentOutOfRangeException.ThrowIfGreaterThan(stars, 3);
 
-        Kind = kind;
-        Name = name;
+        Definition = definition;
         Stars = stars;
     }
 
-    public FactorKind Kind { get; }
-
-    public string Name { get; }
+    public FactorDefinition Definition { get; }
 
     public int Stars { get; }
 }
