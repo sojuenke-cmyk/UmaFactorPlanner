@@ -26,7 +26,7 @@ dotnet run --project src/UmaFactorPlanner
 
 ## 構成
 
-- `src/UmaFactorPlanner` : WPF アプリ。`Views/`、`ViewModels/`、`App.xaml.cs`(DI の構成)
+- `src/UmaFactorPlanner` : WPF アプリ。`Views/`、`ViewModels/`、`Services/`(WPF を使うサービス)、`App.xaml.cs`(DI の構成)
 - `src/UmaFactorPlanner.Core` : Model とドメインロジック。`net11.0` で、WPF に依存しない
   - `Racing/` : コース、計算式、発動位置、シミュレーター
   - `Skills/` : スキル、条件式の解析、ID による紐付け
@@ -36,6 +36,7 @@ dotnet run --project src/UmaFactorPlanner
   - `Succession/` : 関係性グループと相性の計算、因子設計図からの継承計算
   - `Farming/` : 周回の確率、計画、記録、所持の継承ウマ娘
   - `Storage/` : ユーザーのデータの保存
+  - `Importing/` : レシート因子画像の読み取り
   - `Images/` : 不足画像の取得
   - `Data/` : コース・係数表・スキル・カード・因子・相性・継承・獲得率・画像の取得元の JSON(埋め込みリソース)。数値の変更はここで行う
     - JSON は 2 スペースで整形する。値だけの配列は 120 桁まで 1 行にする。1 要素 1 行に詰めた形にしない

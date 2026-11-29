@@ -2,7 +2,7 @@
 
 『ウマ娘 プリティーダービー』の因子周回を計画する Windows デスクトップアプリです。
 
-> 開発初期です。レースの計算(コースデータ・スキルの発動位置・コースごとのスキル評価)と、スキル・育成ウマ娘・サポートカード・因子・相性のデータの読み込み、相性・継承・周回確率の計算、所持と周回の記録の保存を Core に実装した段階で、画面と因子周回の計画機能はまだありません。
+> 開発初期です。レースの計算(コースデータ・スキルの発動位置・コースごとのスキル評価)と、スキル・育成ウマ娘・サポートカード・因子・相性のデータの読み込み、相性・継承・周回確率の計算、所持と周回の記録の保存、因子の画像の読み取りを Core に実装した段階で、画面と因子周回の計画機能はまだありません。
 
 ## 必要な環境
 
@@ -29,7 +29,7 @@ dotnet test UmaFactorPlanner.slnx
 | パス | 内容 |
 | --- | --- |
 | `src/UmaFactorPlanner` | WPF アプリ(View・ViewModel) |
-| `src/UmaFactorPlanner.Core` | モデルとドメインロジック。`Racing` にレースの計算、`Skills` にスキル、`Evaluation` にコースでのスキル評価、`Cards` に育成ウマ娘とサポートカード、`Factors` に因子、`Succession` に相性と継承の計算、`Farming` に周回の確率と記録、`Storage` に保存、`Images` に画像の取得、`Data` に各データ(JSON) |
+| `src/UmaFactorPlanner.Core` | モデルとドメインロジック。`Racing` にレースの計算、`Skills` にスキル、`Evaluation` にコースでのスキル評価、`Cards` に育成ウマ娘とサポートカード、`Factors` に因子、`Succession` に相性と継承の計算、`Farming` に周回の確率と記録、`Storage` に保存、`Importing` に画像の読み取り、`Images` に画像の取得、`Data` に各データ(JSON) |
 | `tests/UmaFactorPlanner.Tests` | テスト |
 
 MVVM には [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet)、DI には Microsoft.Extensions.Hosting を使っています。
@@ -49,6 +49,12 @@ MVVM には [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet)�
 ## 保存するデータ
 
 所持の継承ウマ娘、周回の計画、周回の記録を `%LOCALAPPDATA%/UmaFactorPlanner/user-data.json` に保存します。1 つ前の内容は `user-data.json.bak` に残ります。
+
+確定した文字の形は、次の読み取りのために `%LOCALAPPDATA%/UmaFactorPlanner/glyphs` に保存します。
+
+## 因子の画像の読み取りについて
+
+DMM 版の縦画面のスクリーンショットを、レシート因子メーカーで結合した画像を読み取ります。既知の因子名を描画したものと見比べる方式で、文字認識のソフトは要りません。書体が近いので BIZ UDゴシック(日本語の Windows に付属)を使います。
 
 ## 画像について
 

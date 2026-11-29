@@ -7,8 +7,10 @@ using UmaFactorPlanner.Core.Cards;
 using UmaFactorPlanner.Core.Factors;
 using UmaFactorPlanner.Core.Farming;
 using UmaFactorPlanner.Core.Images;
+using UmaFactorPlanner.Core.Importing;
 using UmaFactorPlanner.Core.Storage;
 using UmaFactorPlanner.Core.Succession;
+using UmaFactorPlanner.Services;
 using UmaFactorPlanner.ViewModels;
 using UmaFactorPlanner.Views;
 
@@ -32,6 +34,11 @@ public partial class App : Application
         builder.Services.AddSingleton<FarmingCalculator>();
         builder.Services.AddSingleton(p => new UserDataStore(
             GetDataPath("user-data.json"), p.GetRequiredService<FactorCatalog>()));
+        builder.Services.AddSingleton<IImageLoader, WpfImageLoader>();
+        builder.Services.AddSingleton<ITextRenderer, WpfTextRenderer>();
+        builder.Services.AddSingleton(_ => new GlyphStore(GetDataPath("glyphs")));
+        builder.Services.AddSingleton<FactorNameMatcher>();
+        builder.Services.AddSingleton<ReceiptReader>();
         builder.Services.AddSingleton(_ => ImageSources.LoadDefault());
         builder.Services.AddSingleton(_ => CreateHttpClient());
         builder.Services.AddSingleton(p => new CardImageStore(
