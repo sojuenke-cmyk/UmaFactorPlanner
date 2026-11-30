@@ -4,12 +4,28 @@
 
 レースの条件から収益の高いスキルを出し、本育成で取れないものを、因子周回のサポートカードで集める計画を立てます。
 
-## 必要な環境
+## ダウンロード
 
-- Windows 11(開発・動作確認の環境)
-- [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0)
+[Releases](https://github.com/sojuenke-cmyk/UmaFactorPlanner/releases/latest) から zip をダウンロードし、好きな場所に展開して `UmaFactorPlanner.exe` を実行します。Windows 11(64 ビット)で動作を確認しています。.NET のインストールは不要です。
+
+### ウイルス対策ソフトの警告について
+
+実行ファイルにデジタル署名が無いため、ウイルス対策ソフトや Windows の SmartScreen が警告したり、実行を止めたり、ファイルを隔離したりすることがあります。その場合は、次のように対処してください。
+
+- 上の Releases からダウンロードしたものであることを確かめる。リリースに記載した SHA-256 と、次のコマンドの結果が一致すれば、公開したファイルと同じものです
+
+  ```powershell
+  Get-FileHash .\UmaFactorPlanner-v1.0.0-win-x64.zip
+  ```
+
+- ウイルス対策ソフトの除外リスト(例外)に、展開したフォルダーを加える。隔離されたファイルは、ウイルス対策ソフトから復元するか、展開し直す。ウイルス対策ソフト自体は無効にしない
+- SmartScreen の「Windows によって PC が保護されました」は、「詳細情報」から「実行」を選ぶ
+
+除外した場所のファイルは検査されなくなります。このアプリのフォルダーだけを除外し、ほかのファイルを置かないでください。心配な場合は、下の手順でソースコードからビルドできます。
 
 ## ビルドと実行
+
+[.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) が必要です。
 
 ```powershell
 git clone https://github.com/sojuenke-cmyk/UmaFactorPlanner.git
@@ -70,5 +86,7 @@ MVVM には [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet)�
 ## ライセンス
 
 [MIT License](LICENSE)
+
+配布する zip には .NET と CommunityToolkit.Mvvm を含みます。それぞれのライセンスは、zip の `licenses` フォルダーにあります。
 
 ゲームに由来する名称・文章・画像は MIT License の対象外です。これらの権利は、それぞれの権利者に帰属します。
