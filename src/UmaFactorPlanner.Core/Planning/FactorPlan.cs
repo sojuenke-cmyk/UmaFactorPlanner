@@ -19,6 +19,9 @@ public sealed record FactorPlan
     /// <summary>編成の枚数。</summary>
     public const int DeckSize = 6;
 
+    /// <summary>固有スキルの Lv の上限。</summary>
+    public const int MaxUniqueLevel = 6;
+
     public required Guid Id { get; init; }
 
     public required string Name { get; init; }
@@ -45,6 +48,9 @@ public sealed record FactorPlan
 
     /// <summary>本育成のウマ娘。決めなければ null。</summary>
     public int? CharacterCardId { get; init; }
+
+    /// <summary>本育成のウマ娘の固有スキルの Lv。</summary>
+    public int UniqueLevel { get; init; } = MaxUniqueLevel;
 
     /// <summary>本育成の育成シナリオ。決めなければ null。</summary>
     public int? MainScenarioId { get; init; }

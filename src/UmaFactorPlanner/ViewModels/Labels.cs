@@ -1,5 +1,6 @@
 using UmaFactorPlanner.Core.Cards;
 using UmaFactorPlanner.Core.Decks;
+using UmaFactorPlanner.Core.Evaluation;
 using UmaFactorPlanner.Core.Racing;
 using UmaFactorPlanner.Core.Skills;
 
@@ -80,6 +81,19 @@ public static class Labels
         SkillForm.ScenarioEvolved => "シナリオ進化",
         _ => "継承固有の進化",
     };
+
+    /// <summary>評価の注意の印。</summary>
+    public static string GetMarks(SkillEvaluation evaluation) => string.Concat(
+        evaluation.IsRandom ? "ラ" : "",
+        evaluation.Assumptions.Count > 0 ? "展" : "",
+        evaluation.HasOtherEffects ? "他" : "",
+        evaluation.Skill.ConditionSource == ConditionSource.Restored ? "推" : "");
+
+    /// <summary>評価の詳細。改行で始まる。</summary>
+    public static string GetDetail(SkillEvaluation evaluation) =>
+        (evaluation.Zone.Count == 0 ? "" : $"\n発動区間 {evaluation.Zone[0].Start:F0}〜{evaluation.Zone[^1].End:F0}m")
+        + $"\n最速 {evaluation.Bashin.Earliest:F2} / 最遅 {evaluation.Bashin.Latest:F2} / 最大 {evaluation.Bashin.Best:F2}"
+        + (evaluation.Assumptions.Count == 0 ? "" : $"\n満たす前提の条件 {string.Join("、", evaluation.Assumptions)}");
 
     public static string Get(SkillSourceKind kind) => kind switch
     {

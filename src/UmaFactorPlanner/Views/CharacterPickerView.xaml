@@ -8,7 +8,7 @@
              mc:Ignorable="d" d:DataContext="{d:DesignInstance Type=vm:CharacterPickerViewModel}">
     <Grid>
         <!-- 今のウマ娘。押すと一覧を開く -->
-        <ToggleButton x:Name="Toggle" Padding="2" IsChecked="{Binding IsOpen}" ToolTip="{Binding Selected.Name, TargetNullValue=ウマ娘を選ぶ}">
+        <ToggleButton x:Name="Toggle" Padding="2" IsChecked="{Binding IsOpen}" ToolTip="{Binding SelectedToolTip, TargetNullValue=ウマ娘を選ぶ}">
             <!-- 一覧を開いている間に押しても、閉じてすぐ開き直さない -->
             <ToggleButton.Style>
                 <Style TargetType="ToggleButton" BasedOn="{StaticResource {x:Type ToggleButton}}">

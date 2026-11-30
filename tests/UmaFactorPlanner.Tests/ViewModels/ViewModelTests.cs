@@ -35,7 +35,7 @@ public sealed class ViewModelTests : IDisposable
     private PlanStore CreateStore() => new(Path.Combine(_folder, "plans.json"));
 
     private static PlannerViewModel CreatePlanner(PlanStore store, int targetCount = 40) => new(
-        store, Courses, Skills, Analyzer, new(Cards, Analyzer), new TargetSelector(), Supports, Characters,
+        store, Courses, Skills, Analyzer, new(Cards, Analyzer), new TargetSelector(), new(Skills, Cards), Supports, Characters,
         ScenarioCatalog.LoadDefault(), RaceEventCatalog.LoadDefault(), new YesDialogs())
     {
         TargetCount = targetCount,
@@ -566,6 +566,59 @@ public sealed class ViewModelTests : IDisposable
         Assert.Equal((picker.Items[3].Choice, false), (picked, picker.IsOpen));
         picker.ClearCommand.Execute(null);
         Assert.Null(picker.Selected);
+    }
+
+    [Fact]
+    public async Task 本育成のウマ娘を収益で並べ内訳を見る()
+    {
+        var planner = CreatePlanner(CreateStore(), 0);
+        await planner.LoadCommand.ExecuteAsync(null);
+        planner.Condition.Course = Courses.Get("東京", Surface.Turf, 2400);
+        await planner.EvaluateAsync();
+        await planner.EvaluatingCharacters;
+
+        var picker = planner.Character;
+        Assert.Equal("", picker.GainMessage);
+        picker.Sort = CharacterSort.Gain;
+        Assert.Equal(Cards.Characters.Count, picker.Items.Count);
+        Assert.Equal(picker.Items.OrderByDescending(i => i.Gain!.Total).Select(i => i.Choice), picker.Items.Select(i => i.Choice));
+        Assert.True(picker.Items[0].Gain!.Total > picker.Items[^1].Gain!.Total);
+
+        // 選ばずに内訳を見る。
+        picker.ShowDetailCommand.Execute(picker.Items[0].Choice);
+        Assert.Null(picker.Selected);
+        Assert.Equal(picker.Items[0].Choice, picker.Detail!.Choice);
+        Assert.Equal(picker.Detail.Gain!.Total, picker.Detail.Gain.Rows.Where(r => r.IsAdopted).Sum(r => r.Bashin), 9);
+
+        // 進化先が 2 つあるものは、両方を出して 1 つだけを採用する。
+        picker.Select(100202);
+        picker.IsOpen = true;
+        var rows = picker.Detail!.Gain!.Rows;
+        var routes = rows.Where(r => r.Name is "瑠璃色エスケイプ" or "滄海を越えしフーガ").ToArray();
+        Assert.Equal(2, routes.Length);
+        Assert.Contains("進化条件: 作戦「逃げ」かつ1番人気で重賞を6勝以上する", routes.Single(r => r.Name == "滄海を越えしフーガ").ToolTip);
+        Assert.Single(routes, r => r.IsAdopted);
+        Assert.All(rows, r => Assert.True(r.Source is "固有" or "進化 Lv3" or "進化 Lv5"));
+        Assert.Contains(picker.Items, i => i.Gain!.Rows.Any(r => r is { IsAdopted: true, AdoptedMark: "採用" } && r.Source.StartsWith("覚醒")));
+
+        // 固有 Lv を変えると、固有の収益だけが変わる。計画に残る。
+        var before = picker.Items.ToDictionary(i => i.Choice.Card.Id, i => i.Gain!);
+        picker.UniqueLevel = 1;
+        await planner.EvaluatingCharacters;
+        var changed = picker.Items.SelectMany(i => i.Gain!.Rows.Zip(i.Gain.Rows.Select(r => before[i.Choice.Card.Id].Rows.First(b => (b.Name, b.Source) == (r.Name, r.Source)))))
+            .Where(x => x.First.Bashin != x.Second.Bashin).ToArray();
+        Assert.NotEmpty(changed);
+        Assert.All(changed, x => Assert.Equal("固有", x.First.Source));
+        await planner.SaveCommand.ExecuteAsync(null);
+        Assert.Equal(1, planner.SelectedPlan!.UniqueLevel);
+
+        // 条件を変えると、計算し直す。
+        planner.Condition.Strategy = Strategy.FrontRunner;
+        await planner.EvaluateAsync();
+        await planner.EvaluatingCharacters;
+        Assert.Contains(picker.Detail!.Gain!.Rows, r => r is { Name: "瑠璃色エスケイプ", IsAdopted: true, AdoptedMark: "採用", Bashin: > 0 });
+        Assert.Contains(picker.Detail.Gain.Rows, r => r is { Name: "滄海を越えしフーガ", IsAdopted: false, BashinText: "発動しない" });
+        Assert.Contains("バ身", picker.SelectedToolTip);
     }
 
     [Fact]

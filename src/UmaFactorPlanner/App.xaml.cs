@@ -38,6 +38,7 @@ public partial class App : Application
         builder.Services.AddSingleton<DeckAnalyzer>();
         builder.Services.AddSingleton<SupportScorer>();
         builder.Services.AddSingleton<TargetSelector>();
+        builder.Services.AddSingleton<CharacterGainCalculator>();
         builder.Services.AddSingleton(_ => new PlanStore(GetDataPath("plans.json")));
         builder.Services.AddSingleton<IDialogService, WpfDialogService>();
         builder.Services.AddSingleton(_ => ImageSources.LoadDefault());

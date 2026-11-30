@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UmaFactorPlanner.Core.Cards;
 using UmaFactorPlanner.Core.Images;
+using UmaFactorPlanner.Core.Planning;
 
 namespace UmaFactorPlanner.ViewModels;
 
@@ -34,22 +35,69 @@ public sealed record CharacterAffinity(int Pair, int Total);
 
 /// <summary>一覧の 1 人。</summary>
 /// <param name="Score">並べ替えに使う相性。無ければ null。</param>
-public sealed record CharacterItem(CharacterChoice Choice, int? Score);
+/// <param name="Gain">収益。無ければ null。</param>
+public sealed record CharacterItem(CharacterChoice Choice, int? Score, CharacterGainViewModel? Gain)
+{
+    public string ToolTip => Gain is null ? Choice.Name : $"{Choice.Name}\n{Gain.Summary}";
+}
+
+/// <summary>並べ方。</summary>
+public enum CharacterSort
+{
+    /// <summary>五十音。</summary>
+    Name,
+
+    /// <summary>相性。</summary>
+    Affinity,
+
+    /// <summary>相性の合計。</summary>
+    TotalAffinity,
+
+    /// <summary>収益。</summary>
+    Gain,
+}
 
 /// <summary>アイコンで育成ウマ娘を選ぶ ViewModel。</summary>
 public sealed partial class CharacterPickerViewModel : ObservableObject
 {
     private readonly CharacterChoices _choices;
     private IReadOnlyDictionary<int, CharacterAffinity>? _affinities;
+    private IReadOnlyDictionary<int, CharacterGainViewModel> _gains = new Dictionary<int, CharacterGainViewModel>();
 
-    public CharacterPickerViewModel(CharacterChoices choices)
+    /// <param name="choices">選択肢。</param>
+    /// <param name="hasGain">収益を出すか。出さなければ、相性を出す。</param>
+    public CharacterPickerViewModel(CharacterChoices choices, bool hasGain = false)
     {
         _choices = choices;
+        HasGain = hasGain;
+        Sorts = hasGain
+            ? [new(CharacterSort.Name, "五十音"), new(CharacterSort.Gain, "バ身の合計")]
+            : [new(CharacterSort.Name, "五十音"), new(CharacterSort.Affinity, "相性"), new(CharacterSort.TotalAffinity, "相性の合計")];
         Refresh();
     }
 
     /// <summary>並べ方。</summary>
-    public static IReadOnlyList<string> Sorts { get; } = ["五十音", "相性", "相性の合計"];
+    public IReadOnlyList<Choice<CharacterSort>> Sorts { get; }
+
+    /// <summary>収益を出すか。</summary>
+    public bool HasGain { get; }
+
+    public static IReadOnlyList<int> UniqueLevels { get; } = [.. Enumerable.Range(1, FactorPlan.MaxUniqueLevel)];
+
+    /// <summary>収益での、固有スキルの Lv。</summary>
+    [ObservableProperty]
+    public partial int UniqueLevel { get; set; } = FactorPlan.MaxUniqueLevel;
+
+    /// <summary>収益の状態。</summary>
+    [ObservableProperty]
+    public partial string GainMessage { get; set; } = "";
+
+    /// <summary>内訳を見ているウマ娘。無ければ null。</summary>
+    [ObservableProperty]
+    public partial CharacterItem? Detail { get; private set; }
+
+    /// <summary>選んだウマ娘の説明。選んでいなければ null。</summary>
+    public string? SelectedToolTip => Selected is { } selected ? CreateItem(selected).ToolTip : null;
 
     /// <summary>絞り込んだ選択肢。</summary>
     [ObservableProperty]
@@ -57,6 +105,7 @@ public sealed partial class CharacterPickerViewModel : ObservableObject
 
     /// <summary>選んだ育成ウマ娘。決めていなければ null。</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SelectedToolTip))]
     [NotifyCanExecuteChangedFor(nameof(ClearCommand))]
     public partial CharacterChoice? Selected { get; private set; }
 
@@ -69,10 +118,14 @@ public sealed partial class CharacterPickerViewModel : ObservableObject
     public partial string SearchText { get; set; } = "";
 
     [ObservableProperty]
-    public partial int SortIndex { get; set; }
+    public partial CharacterSort Sort { get; set; }
+
+    /// <summary>並べ方を選べるか。</summary>
+    public bool IsSortable => HasGain || HasAffinity;
 
     /// <summary>相性で並べられるか。</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsSortable))]
     public partial bool HasAffinity { get; private set; }
 
     /// <summary>カードの ID で選ぶ。</summary>
@@ -83,12 +136,26 @@ public sealed partial class CharacterPickerViewModel : ObservableObject
     {
         _affinities = affinities;
         HasAffinity = affinities is not null;
-        SortIndex = HasAffinity ? 2 : 0;
+        Sort = HasAffinity ? CharacterSort.TotalAffinity : CharacterSort.Name;
         Select(cardId);
         SearchText = "";
         Refresh();
         IsOpen = true;
     }
+
+    /// <summary>収益を入れ替える。内訳は、同じウマ娘のものにする。</summary>
+    public void SetGains(IReadOnlyDictionary<int, CharacterGainViewModel> gains)
+    {
+        _gains = gains;
+        OnPropertyChanged(nameof(SelectedToolTip));
+        Refresh();
+        ShowDetail(Detail?.Choice);
+    }
+
+    /// <summary>選ばずに、内訳を見る。</summary>
+    [RelayCommand]
+    private void ShowDetail(CharacterChoice? choice) =>
+        Detail = choice is null || !_gains.ContainsKey(choice.Card.Id) ? null : CreateItem(choice);
 
     /// <summary>選んだ。外したときは null。</summary>
     public event EventHandler<CharacterChoice?>? Picked;
@@ -117,12 +184,13 @@ public sealed partial class CharacterPickerViewModel : ObservableObject
         if (value)
         {
             SearchText = "";
+            ShowDetail(Selected);
         }
     }
 
     partial void OnSearchTextChanged(string value) => Refresh();
 
-    partial void OnSortIndexChanged(int value) => Refresh();
+    partial void OnSortChanged(CharacterSort value) => Refresh();
 
     private void Refresh()
     {
@@ -131,11 +199,19 @@ public sealed partial class CharacterPickerViewModel : ObservableObject
             .Where(c => text.Length == 0
                 || c.Name.Contains(text, StringComparison.OrdinalIgnoreCase)
                 || c.Card.CommonName?.Contains(text, StringComparison.OrdinalIgnoreCase) == true)
-            .Select(c => new CharacterItem(c, GetScore(c)));
-        Items = SortIndex == 0 || _affinities is null ? [.. items] : [.. items.OrderByDescending(i => i.Score)];
+            .Select(CreateItem);
+        Items = Sort switch
+        {
+            CharacterSort.Gain => [.. items.OrderByDescending(i => i.Gain?.Total)],
+            CharacterSort.Affinity or CharacterSort.TotalAffinity => [.. items.OrderByDescending(i => i.Score)],
+            _ => [.. items],
+        };
     }
 
+    private CharacterItem CreateItem(CharacterChoice choice) =>
+        new(choice, GetScore(choice), _gains.GetValueOrDefault(choice.Card.Id));
+
     private int? GetScore(CharacterChoice choice) => _affinities?.GetValueOrDefault(choice.Card.Id) is { } affinity
-        ? SortIndex == 2 ? affinity.Total : affinity.Pair
+        ? Sort == CharacterSort.TotalAffinity ? affinity.Total : affinity.Pair
         : null;
 }

@@ -20,6 +20,8 @@ namespace UmaFactorPlanner.ViewModels;
 /// </summary>
 public sealed partial class PlannerViewModel : ObservableObject
 {
+    private const string EvaluatingMessage = "評価しています";
+
     private static readonly TimeSpan EvaluationDelay = TimeSpan.FromMilliseconds(400);
 
     private readonly PlanStore _store;
@@ -28,6 +30,7 @@ public sealed partial class PlannerViewModel : ObservableObject
     private readonly DeckAnalyzer _analyzer;
     private readonly SupportScorer _scorer;
     private readonly TargetSelector _selector;
+    private readonly CharacterGainCalculator _characterGains;
     private readonly SupportChoices _supports;
     private readonly CharacterChoices _characters;
     private readonly ScenarioCatalog _scenarios;
@@ -38,6 +41,7 @@ public sealed partial class PlannerViewModel : ObservableObject
     private Dictionary<int, SkillRowViewModel> _rowById = [];
     private IReadOnlyDictionary<int, double> _weights = new Dictionary<int, double>();
     private CancellationTokenSource? _evaluation;
+    private CancellationTokenSource? _characterEvaluation;
     private Guid _id = Guid.NewGuid();
     private int _refreshVersion;
     private bool _loading;
@@ -45,7 +49,7 @@ public sealed partial class PlannerViewModel : ObservableObject
 
     public PlannerViewModel(
         PlanStore store, CourseCatalog courses, SkillCatalog skills, DeckAnalyzer analyzer, SupportScorer scorer,
-        TargetSelector selector, SupportChoices supports, CharacterChoices characters,
+        TargetSelector selector, CharacterGainCalculator characterGains, SupportChoices supports, CharacterChoices characters,
         ScenarioCatalog scenarios, RaceEventCatalog events, IDialogService dialogs)
     {
         _store = store;
@@ -54,12 +58,13 @@ public sealed partial class PlannerViewModel : ObservableObject
         _analyzer = analyzer;
         _scorer = scorer;
         _selector = selector;
+        _characterGains = characterGains;
         _supports = supports;
         _characters = characters;
         _scenarios = scenarios;
         _dialogs = dialogs;
         Condition = new(courses, events);
-        Character = new(characters);
+        Character = new(characters, hasGain: true);
         MainDeck = new("本育成", supports);
         FarmDeck = new("因子周回", supports);
         _loading = true;
@@ -218,6 +223,9 @@ public sealed partial class PlannerViewModel : ObservableObject
     /// <summary>裏で行っている、狙うスキルと候補の計算。</summary>
     public Task Refreshing { get; private set; } = Task.CompletedTask;
 
+    /// <summary>裏で行っている、育成ウマ娘の収益の計算。</summary>
+    public Task EvaluatingCharacters { get; private set; } = Task.CompletedTask;
+
     /// <summary>保存データを読み込み、評価を始める。</summary>
     [RelayCommand]
     private async Task LoadAsync()
@@ -242,14 +250,17 @@ public sealed partial class PlannerViewModel : ObservableObject
     public async Task EvaluateAsync(TimeSpan delay = default)
     {
         _evaluation?.Cancel();
+        _characterEvaluation?.Cancel();
         var source = _evaluation = new();
         if (Condition.GetError() is { Length: > 0 } error)
         {
             Message = error;
+            Character.GainMessage = error;
             return;
         }
 
         var plan = CreatePlan();
+        Character.GainMessage = EvaluatingMessage;
         try
         {
             if (delay > TimeSpan.Zero)
@@ -257,7 +268,7 @@ public sealed partial class PlannerViewModel : ObservableObject
                 await Task.Delay(delay, source.Token);
             }
 
-            Message = "評価しています";
+            Message = EvaluatingMessage;
             var evaluations = await Task.Run(() => Evaluate(plan, source.Token));
             if (source.IsCancellationRequested)
             {
@@ -268,6 +279,10 @@ public sealed partial class PlannerViewModel : ObservableObject
             Message = "";
             RefreshTargets();
             await Refreshing;
+            if (!source.IsCancellationRequested)
+            {
+                EvaluateCharacters();
+            }
         }
         catch (OperationCanceledException)
         {
@@ -276,6 +291,7 @@ public sealed partial class PlannerViewModel : ObservableObject
         catch (Exception e) when (e is InvalidOperationException or AggregateException)
         {
             Message = $"評価できませんでした: {e.GetBaseException().Message}";
+            Character.GainMessage = Message;
         }
     }
 
@@ -452,6 +468,11 @@ public sealed partial class PlannerViewModel : ObservableObject
         {
             RefreshTargets();
         }
+        else if (e.PropertyName == nameof(CharacterPickerViewModel.UniqueLevel)
+            && !_loading && Condition.GetError().Length == 0 && _evaluations.Count > 0)
+        {
+            EvaluateCharacters();
+        }
     }
 
     /// <summary>一覧にある育成シナリオ。無ければ、最も新しいもの。</summary>
@@ -464,6 +485,7 @@ public sealed partial class PlannerViewModel : ObservableObject
         Name = string.IsNullOrWhiteSpace(Name) ? "名前なし" : Name.Trim(),
         CourseId = 0,
         CharacterCardId = Character.Selected?.Card.Id,
+        UniqueLevel = Character.UniqueLevel,
         MainScenarioId = MainScenario.Id,
         FarmScenarioId = FarmScenario.Id,
         MainDeck = MainDeck.Ids,
@@ -481,6 +503,7 @@ public sealed partial class PlannerViewModel : ObservableObject
         Name = plan.Name;
         Condition.Load(plan);
         Character.Select(plan.CharacterCardId);
+        Character.UniqueLevel = Math.Clamp(plan.UniqueLevel, 1, FactorPlan.MaxUniqueLevel);
         MainScenario = GetScenario(MainScenarios, plan.MainScenarioId);
         FarmScenario = GetScenario(FarmScenarios, plan.FarmScenarioId);
         MainDeck.Load(plan.MainDeck);
@@ -494,15 +517,49 @@ public sealed partial class PlannerViewModel : ObservableObject
         return EvaluateAsync();
     }
 
-    private List<SkillEvaluation> Evaluate(FactorPlan plan, CancellationToken cancellationToken)
+    private List<SkillEvaluation> Evaluate(FactorPlan plan, CancellationToken cancellationToken) => Evaluate(
+        plan, _skills.Skills.Where(s => s.Form is SkillForm.Common or SkillForm.Rare or SkillForm.InheritedUnique), cancellationToken);
+
+    private List<SkillEvaluation> Evaluate(FactorPlan plan, IEnumerable<Skill> skills, CancellationToken cancellationToken)
     {
         var evaluator = new SkillEvaluator(plan.CreateContext(_courses));
-        return [.. _skills.Skills
-            .Where(s => s.Form is SkillForm.Common or SkillForm.Rare or SkillForm.InheritedUnique)
+        return [.. skills
             .AsParallel().AsOrdered().WithDegreeOfParallelism(Math.Max(1, Environment.ProcessorCount - 2))
-            .Select(s => cancellationToken.IsCancellationRequested ? null : evaluator.Evaluate(s))
+            .Select(s => cancellationToken.IsCancellationRequested ? null : evaluator.Evaluate(s, plan.UniqueLevel))
             .OfType<SkillEvaluation>()
             .Where(e => e.CanActivate)];
+    }
+
+    /// <summary>育成ウマ娘の収益を、裏で計算し直す。スキルの一覧を待たせないよう、その評価の後に行う。</summary>
+    private void EvaluateCharacters()
+    {
+        _characterEvaluation?.Cancel();
+        var source = _characterEvaluation = new();
+        EvaluatingCharacters = EvaluateCharactersAsync(CreatePlan(), _evaluations, source.Token);
+    }
+
+    private async Task EvaluateCharactersAsync(
+        FactorPlan plan, IReadOnlyList<SkillEvaluation> evaluations, CancellationToken cancellationToken)
+    {
+        Character.GainMessage = EvaluatingMessage;
+        try
+        {
+            var gains = await Task.Run(() => _characterGains
+                .CalculateAll(evaluations.Concat(Evaluate(plan, _characterGains.OwnSkills, cancellationToken)).ToDictionary(e => e.Skill.Id))
+                .ToDictionary(g => g.Key, g => new CharacterGainViewModel(g.Value)));
+            if (!cancellationToken.IsCancellationRequested)
+            {
+                Character.SetGains(gains);
+                Character.GainMessage = "";
+            }
+        }
+        catch (Exception e) when (e is InvalidOperationException or AggregateException)
+        {
+            if (!cancellationToken.IsCancellationRequested)
+            {
+                Character.GainMessage = $"評価できませんでした: {e.GetBaseException().Message}";
+            }
+        }
     }
 
     /// <summary>狙うスキルと候補を、裏で計算し直す。</summary>

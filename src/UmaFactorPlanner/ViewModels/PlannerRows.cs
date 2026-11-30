@@ -83,17 +83,63 @@ public sealed partial class SkillRowViewModel : ObservableObject
     }
 
     /// <summary>注意の印。ラ=区間の中のどこか、展=展開などに左右される、他=バ身に入らない効果、推=条件が推定。</summary>
-    public string Marks => string.Concat(
-        Gain.Evaluation.IsRandom ? "ラ" : "",
-        Gain.Evaluation.Assumptions.Count > 0 ? "展" : "",
-        Gain.Evaluation.HasOtherEffects ? "他" : "",
-        Skill.ConditionSource == ConditionSource.Restored ? "推" : "");
+    public string Marks => Labels.GetMarks(Gain.Evaluation);
 
     public string ToolTip => Skill.Description
-        + (Gain.Evaluation.Zone.Count == 0 ? "" : $"\n発動区間 {Gain.Evaluation.Zone[0].Start:F0}〜{Gain.Evaluation.Zone[^1].End:F0}m")
-        + $"\n最速 {Gain.Evaluation.Bashin.Earliest:F2} / 最遅 {Gain.Evaluation.Bashin.Latest:F2} / 最大 {Gain.Evaluation.Bashin.Best:F2}"
-        + (Gain.Evaluation.Assumptions.Count == 0 ? "" : $"\n満たす前提の条件 {string.Join("、", Gain.Evaluation.Assumptions)}")
+        + Labels.GetDetail(Gain.Evaluation)
         + (ScenarioText.Length == 0 ? "" : $"\n取れるシナリオ {ScenarioText}");
+}
+
+/// <summary>育成ウマ娘の収益の内訳の 1 行。</summary>
+/// <param name="skill">スキル。</param>
+/// <param name="isAdopted">合計に数えるか。</param>
+/// <param name="hasOptions">採用しなかった進化先があるか。</param>
+public sealed class CharacterSkillRow(CharacterSkill skill, bool isAdopted, bool hasOptions)
+{
+    public string Name => skill.Skill.Name;
+
+    /// <summary>固有か、進化か、進化元の覚醒。</summary>
+    public string Source => skill.AwakeningLevel is not { } level ? "固有"
+        : skill.Skill.Form == SkillForm.Evolved ? $"進化 Lv{level}" : $"覚醒 Lv{level}";
+
+    /// <summary>バ身。発動しなければ 0。</summary>
+    public double Bashin => skill.Bashin;
+
+    public string BashinText => skill.Evaluation is null ? "発動しない" : $"{Bashin:F2}";
+
+    /// <summary>合計に数えるか。</summary>
+    public bool IsAdopted => isAdopted;
+
+    /// <summary>進化先が複数あるか、発動しないときの、採用したものの印。</summary>
+    public string AdoptedMark => isAdopted && hasOptions ? "採用" : "";
+
+    public string Marks => skill.Evaluation is { } evaluation ? Labels.GetMarks(evaluation) : "";
+
+    public string ToolTip => skill.Skill.Description
+        + (skill.Evaluation is { } evaluation ? Labels.GetDetail(evaluation) : "\nこの条件では発動しません")
+        + (skill.Skill.Evolution is { } evolution
+            ? string.Concat(evolution.ConditionGroups.Select(g => "\n進化条件: " + string.Join(" または ", g.Select(c => c.Text))))
+            : "")
+        + (skill is { AwakeningLevel: not null, Skill.Form: not SkillForm.Evolved } ? "\n進化スキルが発動しないので、進化元で数えます" : "");
+}
+
+/// <summary>育成ウマ娘の収益と内訳。</summary>
+public sealed class CharacterGainViewModel(CharacterGain gain)
+{
+    private IReadOnlyList<CharacterSkillRow>? _rows;
+
+    /// <summary>バ身の合計。</summary>
+    public double Total => gain.Total;
+
+    /// <summary>内訳。ほかの進化先は、採用したものの後に続く。</summary>
+    public IReadOnlyList<CharacterSkillRow> Rows => _rows ??=
+        [.. gain.Groups.SelectMany(g => g.All.Select(s => new CharacterSkillRow(s, s == g.Adopted, g.Others.Count > 0)))];
+
+    /// <summary>合計に数えるものだけの、短い内訳。</summary>
+    public string Summary => string.Join('\n', Rows
+        .Where(r => r is { IsAdopted: true, Bashin: not 0 })
+        .Select(r => $"{r.BashinText}  {r.Name}({r.Source})")
+        .Prepend($"合計 {Total:F2} バ身"));
 }
 
 /// <summary>候補のカードのスキル 1 つ。</summary>
