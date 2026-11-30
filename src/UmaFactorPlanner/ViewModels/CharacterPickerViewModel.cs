@@ -8,13 +8,28 @@ namespace UmaFactorPlanner.ViewModels;
 
 /// <summary>選べる育成ウマ娘。</summary>
 /// <param name="ImagePath">アイコンの画像。</param>
-public sealed record CharacterChoice(CharacterCard Card, string ImagePath)
+/// <param name="Events">育成イベント。</param>
+public sealed record CharacterChoice(CharacterCard Card, string ImagePath, CardTrainingEvents Events)
 {
     public string Name => $"{Card.CharacterName} {Card.Title}";
+
+    /// <summary>固有のイベントで「切れ者」を取れるか(切れ族)。</summary>
+    public bool IsFastLearner => Events.IsFastLearner;
+
+    /// <summary>「切れ者」の印。取れなければ空。</summary>
+    public string FastLearnerMark => Events.IsAfterRaceFastLearner ? "切れ レース後" : IsFastLearner ? "切れ" : "";
+
+    /// <summary>「切れ者」を取れるイベント。取れなければ空。</summary>
+    public string FastLearnerText => !IsFastLearner ? "" : string.Join('\n', Events.FastLearner
+        .Select(e => Labels.Get(e.Section)
+            + (e.Event.Length == 0 ? "" : $"「{e.Event}」")
+            + (e.Choice.Length == 0 || e.Section == TrainingEventSection.Awakening ? "" : $" {e.Choice}")
+            + (e.IsChance ? "(確率)" : "(条件を満たせば取得)"))
+        .Prepend("切れ族: 固有のイベントで「切れ者」を取れます"));
 }
 
 /// <summary>選べる育成ウマ娘の一覧。同じウマ娘の衣装違いを続けて並べる。</summary>
-public sealed class CharacterChoices(CardCatalog cards, CardImageStore images)
+public sealed class CharacterChoices(CardCatalog cards, TrainingEventCatalog events, CardImageStore images)
 {
     public IReadOnlyList<CharacterChoice> All { get; } =
     [
@@ -22,7 +37,7 @@ public sealed class CharacterChoices(CardCatalog cards, CardImageStore images)
             .OrderBy(c => c.CharacterName, StringComparer.CurrentCulture)
             .ThenBy(c => c.CharacterId)
             .ThenBy(c => c.Id)
-            .Select(c => new CharacterChoice(c, images.GetCharacterPath(c.Id))),
+            .Select(c => new CharacterChoice(c, images.GetCharacterPath(c.Id), events.Get(c.Id))),
     ];
 
     public CharacterChoice? Find(int? cardId) => cardId is null ? null : All.FirstOrDefault(c => c.Card.Id == cardId);
@@ -36,9 +51,16 @@ public sealed record CharacterAffinity(int Pair, int Total);
 /// <summary>一覧の 1 人。</summary>
 /// <param name="Score">並べ替えに使う相性。無ければ null。</param>
 /// <param name="Gain">収益。無ければ null。</param>
-public sealed record CharacterItem(CharacterChoice Choice, int? Score, CharacterGainViewModel? Gain)
+/// <param name="ShowsFastLearner">切れ族かを出すか。</param>
+public sealed record CharacterItem(CharacterChoice Choice, int? Score, CharacterGainViewModel? Gain, bool ShowsFastLearner)
 {
-    public string ToolTip => Gain is null ? Choice.Name : $"{Choice.Name}\n{Gain.Summary}";
+    /// <summary>「切れ者」の印。出さなければ空。</summary>
+    public string FastLearnerMark => ShowsFastLearner ? Choice.FastLearnerMark : "";
+
+    public string ToolTip => string.Join('\n', new[]
+    {
+        Choice.Name, ShowsFastLearner ? Choice.FastLearnerText : "", Gain?.Summary ?? "",
+    }.Where(t => t.Length > 0));
 }
 
 /// <summary>並べ方。</summary>
@@ -65,7 +87,7 @@ public sealed partial class CharacterPickerViewModel : ObservableObject
     private IReadOnlyDictionary<int, CharacterGainViewModel> _gains = new Dictionary<int, CharacterGainViewModel>();
 
     /// <param name="choices">選択肢。</param>
-    /// <param name="hasGain">収益を出すか。出さなければ、相性を出す。</param>
+    /// <param name="hasGain">収益と、切れ族かを出すか。出さなければ、相性を出す。</param>
     public CharacterPickerViewModel(CharacterChoices choices, bool hasGain = false)
     {
         _choices = choices;
@@ -79,7 +101,7 @@ public sealed partial class CharacterPickerViewModel : ObservableObject
     /// <summary>並べ方。</summary>
     public IReadOnlyList<Choice<CharacterSort>> Sorts { get; }
 
-    /// <summary>収益を出すか。</summary>
+    /// <summary>収益と、切れ族かを出すか。</summary>
     public bool HasGain { get; }
 
     public static IReadOnlyList<int> UniqueLevels { get; } = [.. Enumerable.Range(1, FactorPlan.MaxUniqueLevel)];
@@ -96,6 +118,9 @@ public sealed partial class CharacterPickerViewModel : ObservableObject
     [ObservableProperty]
     public partial CharacterItem? Detail { get; private set; }
 
+    /// <summary>選んだウマ娘の「切れ者」の印。出さなければ空。</summary>
+    public string SelectedMark => Selected is { } selected ? CreateItem(selected).FastLearnerMark : "";
+
     /// <summary>選んだウマ娘の説明。選んでいなければ null。</summary>
     public string? SelectedToolTip => Selected is { } selected ? CreateItem(selected).ToolTip : null;
 
@@ -105,7 +130,7 @@ public sealed partial class CharacterPickerViewModel : ObservableObject
 
     /// <summary>選んだ育成ウマ娘。決めていなければ null。</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(SelectedToolTip))]
+    [NotifyPropertyChangedFor(nameof(SelectedToolTip), nameof(SelectedMark))]
     [NotifyCanExecuteChangedFor(nameof(ClearCommand))]
     public partial CharacterChoice? Selected { get; private set; }
 
@@ -209,7 +234,7 @@ public sealed partial class CharacterPickerViewModel : ObservableObject
     }
 
     private CharacterItem CreateItem(CharacterChoice choice) =>
-        new(choice, GetScore(choice), _gains.GetValueOrDefault(choice.Card.Id));
+        new(choice, GetScore(choice), _gains.GetValueOrDefault(choice.Card.Id), HasGain);
 
     private int? GetScore(CharacterChoice choice) => _affinities?.GetValueOrDefault(choice.Card.Id) is { } affinity
         ? Sort == CharacterSort.TotalAffinity ? affinity.Total : affinity.Pair

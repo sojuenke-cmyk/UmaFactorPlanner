@@ -517,15 +517,13 @@ public sealed partial class PlannerViewModel : ObservableObject
         return EvaluateAsync();
     }
 
-    private List<SkillEvaluation> Evaluate(FactorPlan plan, CancellationToken cancellationToken) => Evaluate(
-        plan, _skills.Skills.Where(s => s.Form is SkillForm.Common or SkillForm.Rare or SkillForm.InheritedUnique), cancellationToken);
-
-    private List<SkillEvaluation> Evaluate(FactorPlan plan, IEnumerable<Skill> skills, CancellationToken cancellationToken)
+    private List<SkillEvaluation> Evaluate(FactorPlan plan, CancellationToken cancellationToken)
     {
         var evaluator = new SkillEvaluator(plan.CreateContext(_courses));
-        return [.. skills
+        return [.. _skills.Skills
+            .Where(s => s.Form is SkillForm.Common or SkillForm.Rare or SkillForm.InheritedUnique)
             .AsParallel().AsOrdered().WithDegreeOfParallelism(Math.Max(1, Environment.ProcessorCount - 2))
-            .Select(s => cancellationToken.IsCancellationRequested ? null : evaluator.Evaluate(s, plan.UniqueLevel))
+            .Select(s => cancellationToken.IsCancellationRequested ? null : evaluator.Evaluate(s))
             .OfType<SkillEvaluation>()
             .Where(e => e.CanActivate)];
     }
@@ -535,23 +533,26 @@ public sealed partial class PlannerViewModel : ObservableObject
     {
         _characterEvaluation?.Cancel();
         var source = _characterEvaluation = new();
-        EvaluatingCharacters = EvaluateCharactersAsync(CreatePlan(), _evaluations, source.Token);
+        EvaluatingCharacters = EvaluateCharactersAsync(CreatePlan(), source.Token);
     }
 
-    private async Task EvaluateCharactersAsync(
-        FactorPlan plan, IReadOnlyList<SkillEvaluation> evaluations, CancellationToken cancellationToken)
+    private async Task EvaluateCharactersAsync(FactorPlan plan, CancellationToken cancellationToken)
     {
         Character.GainMessage = EvaluatingMessage;
         try
         {
             var gains = await Task.Run(() => _characterGains
-                .CalculateAll(evaluations.Concat(Evaluate(plan, _characterGains.OwnSkills, cancellationToken)).ToDictionary(e => e.Skill.Id))
+                .CalculateAll(plan, _courses, cancellationToken)
                 .ToDictionary(g => g.Key, g => new CharacterGainViewModel(g.Value)));
             if (!cancellationToken.IsCancellationRequested)
             {
                 Character.SetGains(gains);
                 Character.GainMessage = "";
             }
+        }
+        catch (OperationCanceledException)
+        {
+            // 新しい条件での計算に任せる。
         }
         catch (Exception e) when (e is InvalidOperationException or AggregateException)
         {

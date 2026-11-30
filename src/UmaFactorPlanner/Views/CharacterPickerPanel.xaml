@@ -16,12 +16,16 @@
                     <TextBlock VerticalAlignment="Center" Foreground="#C05000" TextTrimming="CharacterEllipsis" Text="{Binding GainMessage}" />
                 </DockPanel>
                 <TextBlock DockPanel.Dock="Bottom" Foreground="Gray" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0"
-                           Text="固有と進化スキルが 1 つずつ発動したときのバ身の合計。進化先が複数あれば、最も大きいものだけを数え、発動しなければ進化元で数えます(灰色は数えないもの)。進化条件は満たすものとします(行に重ねると条件が出ます)" />
+                           Text="固有と進化スキルが 1 つずつ発動したときのバ身の合計。脚質は、条件によらず、適性 A 以上のうち最も合計の大きいもの。進化先が複数あれば、最も大きいものだけを数え、発動しなければ進化元で数えます(灰色は数えないもの)。進化条件は満たすものとします(行に重ねると条件が出ます)" />
                 <DockPanel DataContext="{Binding Detail}" Visibility="{Binding Converter={StaticResource HideEmpty}}">
                     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,4">
-                        <TextBlock DockPanel.Dock="Right" Margin="8,0,0,0" FontWeight="Bold" Text="{Binding Gain.Total, StringFormat={}{0:F2} バ身}" />
+                        <TextBlock DockPanel.Dock="Right" Margin="8,0,0,0" FontWeight="Bold" Text="{Binding Gain.Text, StringFormat={}{0} バ身}" />
                         <TextBlock FontWeight="Bold" TextTrimming="CharacterEllipsis" Text="{Binding Choice.Name}" />
                     </DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Margin="0,0,0,4" Text="{Binding Gain.OthersText}"
+                               Visibility="{Binding Gain.OthersText, Converter={StaticResource HideEmpty}}" />
+                    <TextBlock DockPanel.Dock="Top" Margin="0,0,0,4" MaxHeight="150" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" Foreground="#B04A00"
+                               Text="{Binding Choice.FastLearnerText}" Visibility="{Binding Choice.IsFastLearner, Converter={StaticResource HideEmpty}}" />
                     <DataGrid ItemsSource="{Binding Gain.Rows}" AutoGenerateColumns="False" HeadersVisibility="Column" IsReadOnly="True" CanUserSortColumns="False"
                               GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E4E4E4">
                         <DataGrid.RowStyle>
@@ -63,13 +67,16 @@
                                 Command="{Binding DataContext.PickCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                 CommandParameter="{Binding}">
                             <StackPanel>
-                                <Image Width="88" Height="88" views:AsyncImage.Path="{Binding Choice.ImagePath}" RenderOptions.BitmapScalingMode="HighQuality" />
+                                <Grid>
+                                    <Image Width="88" Height="88" views:AsyncImage.Path="{Binding Choice.ImagePath}" RenderOptions.BitmapScalingMode="HighQuality" />
+                                    <ContentControl Focusable="False" Content="{Binding FastLearnerMark}" ContentTemplate="{StaticResource FastLearnerMark}" />
+                                </Grid>
                                 <TextBlock FontSize="10" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Choice.Card.CharacterName}" />
                                 <Border HorizontalAlignment="Center" Padding="8,0" CornerRadius="6" Background="#46664E"
                                         Visibility="{Binding Score, Converter={StaticResource HideEmpty}}">
                                     <TextBlock FontSize="11" Foreground="White" Text="{Binding Score}" />
                                 </Border>
-                                <Button HorizontalAlignment="Center" Padding="8,0" FontSize="11" Content="{Binding Gain.Total}" ContentStringFormat="F2"
+                                <Button HorizontalAlignment="Center" Padding="8,0" FontSize="11" Content="{Binding Gain.Text}"
                                         ToolTip="選ばずに、内訳を見ます"
                                         Visibility="{Binding Gain, Converter={StaticResource HideEmpty}}"
                                         Command="{Binding DataContext.ShowDetailCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"

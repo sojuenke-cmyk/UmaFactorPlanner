@@ -124,22 +124,32 @@ public sealed class CharacterSkillRow(CharacterSkill skill, bool isAdopted, bool
 }
 
 /// <summary>育成ウマ娘の収益と内訳。</summary>
-public sealed class CharacterGainViewModel(CharacterGain gain)
+/// <param name="gains">得意な脚質ごとの収益。先頭を採用する。</param>
+public sealed class CharacterGainViewModel(IReadOnlyList<CharacterGain> gains)
 {
+    private readonly CharacterGain _gain = gains[0];
     private IReadOnlyList<CharacterSkillRow>? _rows;
 
     /// <summary>バ身の合計。</summary>
-    public double Total => gain.Total;
+    public double Total => _gain.Total;
+
+    /// <summary>採用した脚質と、バ身の合計。</summary>
+    public string Text => GetText(_gain);
+
+    /// <summary>採用しなかった、得意な脚質の収益。無ければ空。</summary>
+    public string OthersText => gains.Count == 1 ? "" : $"ほかの得意な脚質: {string.Join("、", gains.Skip(1).Select(GetText))}";
 
     /// <summary>内訳。ほかの進化先は、採用したものの後に続く。</summary>
     public IReadOnlyList<CharacterSkillRow> Rows => _rows ??=
-        [.. gain.Groups.SelectMany(g => g.All.Select(s => new CharacterSkillRow(s, s == g.Adopted, g.Others.Count > 0)))];
+        [.. _gain.Groups.SelectMany(g => g.All.Select(s => new CharacterSkillRow(s, s == g.Adopted, g.Others.Count > 0)))];
 
     /// <summary>合計に数えるものだけの、短い内訳。</summary>
     public string Summary => string.Join('\n', Rows
         .Where(r => r is { IsAdopted: true, Bashin: not 0 })
         .Select(r => $"{r.BashinText}  {r.Name}({r.Source})")
-        .Prepend($"合計 {Total:F2} バ身"));
+        .Prepend($"{Text} バ身"));
+
+    private static string GetText(CharacterGain gain) => $"{Labels.GetName(Labels.Strategies, gain.Strategy)} {gain.Total:F2}";
 }
 
 /// <summary>候補のカードのスキル 1 つ。</summary>

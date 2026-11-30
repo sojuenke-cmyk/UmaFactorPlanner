@@ -95,6 +95,19 @@ public static class Labels
         + $"\n最速 {evaluation.Bashin.Earliest:F2} / 最遅 {evaluation.Bashin.Latest:F2} / 最大 {evaluation.Bashin.Best:F2}"
         + (evaluation.Assumptions.Count == 0 ? "" : $"\n満たす前提の条件 {string.Join("、", evaluation.Assumptions)}");
 
+    public static string Get(TrainingEventSection section) => section switch
+    {
+        TrainingEventSection.Random => "ランダムイベント",
+        TrainingEventSection.Outfit => "勝負服イベント",
+        TrainingEventSection.Outing => "おでかけの後",
+        TrainingEventSection.Fixed => "時期の決まったイベント",
+        TrainingEventSection.GoalRace => "目標レースの後",
+        TrainingEventSection.OtherRace => "目標以外のレースの後",
+        TrainingEventSection.Special => "特殊イベント",
+        TrainingEventSection.AfterRace => "レースの後",
+        _ => "覚醒 Lv7 のイベント",
+    };
+
     public static string Get(SkillSourceKind kind) => kind switch
     {
         SkillSourceKind.SupportHint => "ヒント",

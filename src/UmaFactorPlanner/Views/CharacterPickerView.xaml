@@ -34,6 +34,7 @@
                     </TextBlock.Style>
                 </TextBlock>
                 <Image views:AsyncImage.Path="{Binding Selected.ImagePath}" RenderOptions.BitmapScalingMode="HighQuality" />
+                <ContentControl Focusable="False" Content="{Binding SelectedMark}" ContentTemplate="{StaticResource FastLearnerMark}" />
             </Grid>
         </ToggleButton>
         <Popup PlacementTarget="{Binding ElementName=Toggle}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True" IsOpen="{Binding IsOpen}">

@@ -1,5 +1,7 @@
+using System.Collections.Concurrent;
 using UmaFactorPlanner.Core.Cards;
 using UmaFactorPlanner.Core.Evaluation;
+using UmaFactorPlanner.Core.Racing;
 using UmaFactorPlanner.Core.Skills;
 
 namespace UmaFactorPlanner.Core.Planning;
@@ -22,49 +24,77 @@ public sealed record CharacterSkillGroup(CharacterSkill Adopted, IReadOnlyList<C
     public IEnumerable<CharacterSkill> All => Others.Prepend(Adopted);
 }
 
-/// <summary>育成ウマ娘の、固有スキルと進化スキルの収益。</summary>
+/// <summary>育成ウマ娘の、1 つの脚質で走るときの、固有スキルと進化スキルの収益。</summary>
 /// <param name="Groups">スキルの組。バ身の大きい順。</param>
-public sealed record CharacterGain(int CardId, IReadOnlyList<CharacterSkillGroup> Groups)
+public sealed record CharacterGain(int CardId, Strategy Strategy, IReadOnlyList<CharacterSkillGroup> Groups)
 {
     /// <summary>1 つずつ発動したときのバ身の合計。</summary>
     public double Total { get; } = Groups.Sum(g => g.Adopted.Bashin);
 }
 
 /// <summary>
-/// 育成ウマ娘の固有スキルと進化スキルの収益を求める。
+/// 育成ウマ娘の固有スキルと進化スキルの収益を、そのウマ娘の得意な脚質で求める。
 /// 1 つの覚醒スキルに進化先が複数あるときは、バ身の大きいものを採用する。
 /// どの進化先もコースで発動しなければ、進化元の覚醒スキルを採用する。進化元も発動しなければ 0 とする。
 /// </summary>
 public sealed class CharacterGainCalculator(SkillCatalog skills, CardCatalog cards)
 {
-    /// <summary>対象の、固有スキルと進化スキル。進化元の覚醒スキルは含まない。</summary>
-    public IReadOnlyList<Skill> OwnSkills { get; } =
+    private static readonly Strategy[] Strategies =
+        [Strategy.FrontRunner, Strategy.PaceChaser, Strategy.LateSurger, Strategy.EndCloser];
+
+    /// <summary>
+    /// すべての育成ウマ娘の、得意な脚質ごとの収益。バ身の大きい順で、先頭を採用する。
+    /// 計画の脚質は使わない。ほかの条件は計画に従う。
+    /// </summary>
+    public IReadOnlyDictionary<int, IReadOnlyList<CharacterGain>> CalculateAll(
+        FactorPlan plan, CourseCatalog courses, CancellationToken cancellationToken = default)
+    {
+        var evaluators = Strategies.ToDictionary(
+            s => s, s => new Lazy<SkillEvaluator>(() => new((plan with { Strategy = s }).CreateContext(courses))));
+        var cache = new ConcurrentDictionary<(Strategy, int), Lazy<SkillEvaluation?>>();
+        return cards.Characters
+            .AsParallel().WithCancellation(cancellationToken).WithDegreeOfParallelism(Math.Max(1, Environment.ProcessorCount - 2))
+            .Select(c => (c.Id, Gains: CalculateAll(c, Evaluate)))
+            .ToDictionary(x => x.Id, x => x.Gains);
+
+        SkillEvaluation? Evaluate(Strategy strategy, Skill skill) => cache.GetOrAdd((strategy, skill.Id), _ => new(() =>
+            evaluators[strategy].Value.Evaluate(skill, plan.UniqueLevel) is { CanActivate: true } evaluation ? evaluation : null)).Value;
+    }
+
+    /// <summary>得意な脚質ごとの収益。バ身の大きい順。同じなら、適性の高い順、前の脚質の順。</summary>
+    /// <param name="evaluate">脚質ごとのスキルの評価。発動しなければ null。</param>
+    public IReadOnlyList<CharacterGain> CalculateAll(CharacterCard card, Func<Strategy, Skill, SkillEvaluation?> evaluate) =>
     [
-        .. cards.Characters
-            .SelectMany(c => c.AwakeningSkills.SelectMany(a => skills.GetEvolutions(a.SkillId, c.Id)).Prepend(GetUnique(c, skills)))
-            .DistinctBy(s => s.Id),
+        .. GetStrategies(card)
+            .Select(s => Calculate(card, s, skill => evaluate(s, skill)))
+            .OrderByDescending(g => g.Total)
+            .ThenBy(g => card.Aptitudes.Get(g.Strategy)),
     ];
 
-    /// <summary>すべての育成ウマ娘の収益。</summary>
-    /// <param name="evaluations">固有・進化・覚醒のスキルごとの評価。発動しないものは含まない。</param>
-    public IReadOnlyDictionary<int, CharacterGain> CalculateAll(IReadOnlyDictionary<int, SkillEvaluation> evaluations) =>
-        cards.Characters.ToDictionary(c => c.Id, c => Calculate(c, evaluations));
-
-    public CharacterGain Calculate(CharacterCard card, IReadOnlyDictionary<int, SkillEvaluation> evaluations)
+    /// <summary>得意な脚質。初期の適性が A 以上のもの。無ければ、最も高いもの。</summary>
+    public static IReadOnlyList<Strategy> GetStrategies(CharacterCard card)
     {
-        CharacterSkill Create(Skill skill, int? level) => new(skill, level, evaluations.GetValueOrDefault(skill.Id));
+        var limit = Strategies.Select(card.Aptitudes.Get).Append(Aptitude.G).Min();
+        return [.. Strategies.Where(s => card.Aptitudes.Get(s) <= (limit > Aptitude.A ? limit : Aptitude.A))];
+    }
 
+    private CharacterGain Calculate(CharacterCard card, Strategy strategy, Func<Skill, SkillEvaluation?> evaluate)
+    {
+        CharacterSkill Create(Skill skill, int? level) => new(skill, level, evaluate(skill));
+
+        // 進化元は、どの進化先も発動しないときだけ評価する。
         var groups = card.AwakeningSkills
             .Select(a => (
-                Base: Create(skills.Get(a.SkillId), a.Level),
+                Awakening: a,
                 Evolved: skills.GetEvolutions(a.SkillId, card.Id).Select(s => Create(s, a.Level))
                     .OrderByDescending(s => s.Evaluation is not null).ThenByDescending(s => s.Bashin).ToArray()))
             .Where(x => x.Evolved.Length > 0)
-            .Select(x => x.Evolved[0].Evaluation is null && x.Base.Evaluation is not null
-                ? new CharacterSkillGroup(x.Base, x.Evolved)
-                : new CharacterSkillGroup(x.Evolved[0], x.Evolved[1..]))
+            .Select(x => x.Evolved[0].Evaluation is null
+                && Create(skills.Get(x.Awakening.SkillId), x.Awakening.Level) is { Evaluation: not null } awakening
+                    ? new CharacterSkillGroup(awakening, x.Evolved)
+                    : new CharacterSkillGroup(x.Evolved[0], x.Evolved[1..]))
             .Prepend(new(Create(GetUnique(card, skills), null), []));
-        return new(card.Id, [.. groups.OrderByDescending(g => g.Adopted.Bashin)]);
+        return new(card.Id, strategy, [.. groups.OrderByDescending(g => g.Adopted.Bashin)]);
     }
 
     /// <summary>固有スキル。星 1・2 の版があるものは、星 3 以上の版。</summary>

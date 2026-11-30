@@ -3,6 +3,14 @@
                     xmlns:views="clr-namespace:UmaFactorPlanner.Views">
     <views:HideEmptyConverter x:Key="HideEmpty" />
 
+    <!-- 「切れ者」の印 -->
+    <DataTemplate x:Key="FastLearnerMark">
+        <Border HorizontalAlignment="Left" VerticalAlignment="Top" Padding="4,0" CornerRadius="6" Background="#E0D05A00"
+                Visibility="{Binding Converter={StaticResource HideEmpty}}">
+            <TextBlock FontSize="10" FontWeight="Bold" Foreground="White" Text="{Binding}" />
+        </Border>
+    </DataTemplate>
+
     <Style x:Key="CommandButton" TargetType="Button">
         <Setter Property="Margin" Value="0,0,8,0" />
         <Setter Property="Padding" Value="10,3" />
