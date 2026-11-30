@@ -146,6 +146,29 @@ public class SkillCatalogTests
     }
 
     [Theory]
+    [InlineData("右回り○", true)]
+    [InlineData("右回り◎", false)]
+    [InlineData("右回り×", false)]
+    [InlineData("逃げためらい", true)]
+    [InlineData("アオハル点火・力", true)]
+    [InlineData("中距離レースへの想い", false)]
+    [InlineData("星の煌き", false)]
+    [InlineData("聖女の挑戦", false)]
+    [InlineData("ハヤテ一文字", false)]
+    public void 白因子の有無(string name, bool expected)
+    {
+        var skill = SkillCatalog.LoadDefault().Skills.Single(s => s.Name == name && s.Form is (SkillForm.Common or SkillForm.Rare));
+
+        Assert.Equal(expected, skill.HasFactor);
+    }
+
+    [Fact]
+    public void 白因子のあるスキルの数()
+    {
+        Assert.Equal(453, SkillCatalog.LoadDefault().Skills.Count(s => s.HasFactor));
+    }
+
+    [Theory]
     [InlineData("右回り◎", SkillEffectGroups.Green)]
     [InlineData("東京レース場×", SkillEffectGroups.Green)]
     [InlineData("末脚", SkillEffectGroups.Speed)]

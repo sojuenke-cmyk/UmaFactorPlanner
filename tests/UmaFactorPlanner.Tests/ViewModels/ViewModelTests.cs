@@ -1,7 +1,6 @@
 using System.IO;
 using UmaFactorPlanner.Core.Cards;
 using UmaFactorPlanner.Core.Decks;
-using UmaFactorPlanner.Core.Factors;
 using UmaFactorPlanner.Core.Images;
 using UmaFactorPlanner.Core.Planning;
 using UmaFactorPlanner.Core.Racing;
@@ -36,7 +35,7 @@ public sealed class ViewModelTests : IDisposable
     private PlanStore CreateStore() => new(Path.Combine(_folder, "plans.json"));
 
     private static PlannerViewModel CreatePlanner(PlanStore store, int targetCount = 40) => new(
-        store, Courses, Skills, Analyzer, new(Cards, Analyzer), new(FactorCatalog.LoadDefault()), Supports, Characters,
+        store, Courses, Skills, Analyzer, new(Cards, Analyzer), new TargetSelector(), Supports, Characters,
         ScenarioCatalog.LoadDefault(), RaceEventCatalog.LoadDefault(), new YesDialogs())
     {
         TargetCount = targetCount,

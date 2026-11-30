@@ -5,7 +5,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using UmaFactorPlanner.Core.Cards;
 using UmaFactorPlanner.Core.Decks;
-using UmaFactorPlanner.Core.Factors;
 using UmaFactorPlanner.Core.Images;
 using UmaFactorPlanner.Core.Planning;
 using UmaFactorPlanner.Core.Racing;
@@ -33,7 +32,6 @@ public partial class App : Application
         builder.Services.AddSingleton(_ => ScenarioCatalog.LoadDefault());
         builder.Services.AddSingleton(_ => CourseCatalog.LoadDefault());
         builder.Services.AddSingleton(_ => SkillCatalog.LoadDefault());
-        builder.Services.AddSingleton(_ => FactorCatalog.LoadDefault());
         builder.Services.AddSingleton(_ => AffinityCalculator.LoadDefault());
         builder.Services.AddSingleton(_ => SuccessionParameters.LoadDefault());
         builder.Services.AddSingleton<PedigreeCalculator>();

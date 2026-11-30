@@ -181,6 +181,13 @@ public sealed record Skill
     /// <summary>習得に必要なスキル Pt。習得の対象でなければ null。</summary>
     public int? NeedSkillPoint { get; init; }
 
+    /// <summary>通常スキルの条件を満たすが、白因子の無いもの。</summary>
+    public bool NoFactor { get; init; }
+
+    /// <summary>白因子で得られるか。○ などの基本の通常スキルだけで、◎ や × には無い。</summary>
+    [JsonIgnore]
+    public bool HasFactor => Form == SkillForm.Common && GroupRate == 1 && NeedSkillPoint > 0 && !NoFactor;
+
     /// <summary>固有スキルの持ち主の育成ウマ娘。</summary>
     public int? CharacterCardId { get; init; }
 

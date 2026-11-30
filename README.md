@@ -48,7 +48,7 @@ dotnet test UmaFactorPlanner.slnx
 | パス | 内容 |
 | --- | --- |
 | `src/UmaFactorPlanner` | WPF アプリ(View・ViewModel) |
-| `src/UmaFactorPlanner.Core` | モデルとドメインロジック。`Racing` にレースの計算、`Skills` にスキル、`Evaluation` にコースでのスキル評価、`Cards` に育成ウマ娘とサポートカード、`Scenarios` に育成シナリオ、`Factors` に因子、`Decks` に編成で取れるスキルとサポートカードの点数、`Planning` に計画と保存、`Succession` に設計図と相性、`Images` に画像の取得、`Data` に各データ(JSON) |
+| `src/UmaFactorPlanner.Core` | モデルとドメインロジック。`Racing` にレースの計算、`Skills` にスキル、`Evaluation` にコースでのスキル評価、`Cards` に育成ウマ娘とサポートカード、`Scenarios` に育成シナリオ、`Decks` に編成で取れるスキルとサポートカードの点数、`Planning` に計画と保存、`Succession` に設計図と相性、`Images` に画像の取得、`Data` に各データ(JSON) |
 | `tests/UmaFactorPlanner.Tests` | テスト |
 
 MVVM には [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet)、DI には Microsoft.Extensions.Hosting を使っています。

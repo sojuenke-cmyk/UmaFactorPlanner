@@ -1,6 +1,5 @@
 using UmaFactorPlanner.Core.Decks;
 using UmaFactorPlanner.Core.Evaluation;
-using UmaFactorPlanner.Core.Factors;
 using UmaFactorPlanner.Core.Skills;
 
 namespace UmaFactorPlanner.Core.Planning;
@@ -35,7 +34,7 @@ public sealed record SkillGain
 }
 
 /// <summary>本育成で取得できないスキルから、因子周回で狙うスキルを決める。</summary>
-public sealed class TargetSelector(FactorCatalog factors)
+public sealed class TargetSelector
 {
     /// <summary>
     /// 収益の高い順に並べ、狙うスキルを決める。本育成で確かに取得できるスキルは狙わない。
@@ -78,7 +77,7 @@ public sealed class TargetSelector(FactorCatalog factors)
             SkillPoint = skill.NeedSkillPoint,
             PerSkillPoint = perPoint,
             Gain = plan.Metric == GainMetric.Bashin ? bashin : perPoint,
-            HasFactor = skill.Form == SkillForm.Common && factors.GetBySkill(skill.Id).Any(),
+            HasFactor = skill.HasFactor,
             Main = main.GetValueOrDefault(skill.Id) ?? SkillAvailability.None,
             Override = plan.Overrides.TryGetValue(skill.Id, out var value) ? value : null,
             IsTarget = false,
