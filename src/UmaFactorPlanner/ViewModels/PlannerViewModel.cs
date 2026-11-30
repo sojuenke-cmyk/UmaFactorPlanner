@@ -63,8 +63,8 @@ public sealed partial class PlannerViewModel : ObservableObject
         MainDeck = new("本育成", supports);
         FarmDeck = new("因子周回", supports);
         _loading = true;
-        MainScenario = GetScenario(null);
-        FarmScenario = GetScenario(null);
+        MainScenario = GetScenario(MainScenarios, null);
+        FarmScenario = GetScenario(FarmScenarios, null);
         _loading = false;
         Condition.PropertyChanged += OnConditionChanged;
         Character.PropertyChanged += OnCharacterChanged;
@@ -90,8 +90,11 @@ public sealed partial class PlannerViewModel : ObservableObject
 
     public DeckViewModel FarmDeck { get; }
 
-    /// <summary>選べる育成シナリオ。新しい順。</summary>
-    public IReadOnlyList<Scenario> Scenarios => _scenarios.Selectable;
+    /// <summary>本育成で選べる育成シナリオ。新しい順。</summary>
+    public IReadOnlyList<Scenario> MainScenarios => _scenarios.Selectable;
+
+    /// <summary>因子周回で選べる育成シナリオ。新しい順。</summary>
+    public IReadOnlyList<Scenario> FarmScenarios => _scenarios.Scenarios;
 
     /// <summary>本育成の育成シナリオ。</summary>
     [ObservableProperty]
@@ -131,6 +134,10 @@ public sealed partial class PlannerViewModel : ObservableObject
 
     /// <summary>効果の分類での絞り込み。複数選べる。何も選ばなければ絞り込まない。</summary>
     public IReadOnlyList<FilterOption<SkillEffectGroups>> EffectGroups { get; }
+
+    /// <summary>シナリオスキルだけを出すか。効果の分類と重ねて絞り込む。</summary>
+    [ObservableProperty]
+    public partial bool OnlyScenario { get; set; }
 
     /// <summary>本育成で取得できるスキルも出すか。</summary>
     [ObservableProperty]
@@ -420,6 +427,8 @@ public sealed partial class PlannerViewModel : ObservableObject
 
     partial void OnSearchTextChanged(string value) => Filter();
 
+    partial void OnOnlyScenarioChanged(bool value) => Filter();
+
     partial void OnShowObtainableChanged(bool value) => Filter();
 
     partial void OnShowInheritedChanged(bool value) => Filter();
@@ -445,8 +454,9 @@ public sealed partial class PlannerViewModel : ObservableObject
         }
     }
 
-    /// <summary>選べる育成シナリオ。選べないものなら、最も新しいもの。</summary>
-    private Scenario GetScenario(int? id) => Scenarios.FirstOrDefault(s => s.Id == id) ?? Scenarios[0];
+    /// <summary>一覧にある育成シナリオ。無ければ、最も新しいもの。</summary>
+    private static Scenario GetScenario(IReadOnlyList<Scenario> scenarios, int? id) =>
+        scenarios.FirstOrDefault(s => s.Id == id) ?? scenarios[0];
 
     private FactorPlan CreatePlan() => Condition.Apply(new()
     {
@@ -471,8 +481,8 @@ public sealed partial class PlannerViewModel : ObservableObject
         Name = plan.Name;
         Condition.Load(plan);
         Character.Select(plan.CharacterCardId);
-        MainScenario = GetScenario(plan.MainScenarioId);
-        FarmScenario = GetScenario(plan.FarmScenarioId);
+        MainScenario = GetScenario(MainScenarios, plan.MainScenarioId);
+        FarmScenario = GetScenario(FarmScenarios, plan.FarmScenarioId);
         MainDeck.Load(plan.MainDeck);
         FarmDeck.Load(plan.FarmDeck);
         Metric = plan.Metric;
@@ -632,6 +642,7 @@ public sealed partial class PlannerViewModel : ObservableObject
                 _ => r.CanTarget,
             }
             && (ShowObtainable || r.MainKind != AvailabilityKind.Certain || r.IsTarget || r.IsOverridden)
+            && (!OnlyScenario || r.Skill.IsScenario)
             && (groups == SkillEffectGroups.None || (r.EffectGroups & groups) != 0)
             && (!HideUncertain || r.Gain.Evaluation.Assumptions.Count == 0)
             && (text.Length == 0 || r.Name.Contains(text, StringComparison.OrdinalIgnoreCase)))];

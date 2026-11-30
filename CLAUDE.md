@@ -32,7 +32,7 @@ dotnet run --project src/UmaFactorPlanner
   - `Skills/` : スキル、条件式の解析、ID による紐付け
   - `Evaluation/` : コースでの発動判定と、スキルのバ身評価
   - `Cards/` : 育成ウマ娘とサポートカード、育成イベント
-  - `Scenarios/` : 育成シナリオで取れるスキル。計画で選べるのは `selectable` のものだけ(新シナリオが出たら `Data/scenarios.json` に足して切り替える)
+  - `Scenarios/` : 育成シナリオで取れるスキル。本育成で選べるのは `selectable` のものだけ、因子周回ではすべて(新シナリオが出たら `Data/scenarios.json` に足して切り替える)
   - `Factors/` : 因子の一覧、スキル・育成ウマ娘との紐付け
   - `Decks/` : 編成で取れるスキル(択一の判定)、サポートカードの点数、編成のカバー
   - `Planning/` : 計画、狙うスキルの選び方、保存

@@ -82,7 +82,7 @@ public class ScenarioTests
     }
 
     [Fact]
-    public void 選べるのは最新のシナリオだけ()
+    public void 本育成で選べるのは最新のシナリオだけ()
     {
         Assert.Equal(Festival, Assert.Single(Catalog.Selectable).Id);
     }
@@ -90,8 +90,9 @@ public class ScenarioTests
     [Fact]
     public void シナリオスキルはどれもシナリオを逆引きできる()
     {
-        // シナリオ独自のスキルの番号。
-        var missing = Skills.Skills.Where(s => s.Id is > 210000 and < 211000 && !Analyzer.FindScenarios(s.Id).Any());
+        var scenarioSkills = Skills.Skills.Where(s => s.IsScenario && s.Form != SkillForm.ScenarioEvolved).ToArray();
+        Assert.Equal(Skills.Skills.Where(s => s.Id is > 210000 and < 211000), scenarioSkills);
+        var missing = scenarioSkills.Where(s => !Analyzer.FindScenarios(s.Id).Any());
         Assert.Equal([], missing.Select(s => s.Name));
 
         var source = Assert.Single(Analyzer.FindScenarios(Id("彼方の呼び声")));

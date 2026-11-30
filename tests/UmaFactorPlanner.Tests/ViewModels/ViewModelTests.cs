@@ -199,8 +199,8 @@ public sealed class ViewModelTests : IDisposable
     public async Task 育成シナリオで取れるスキルは狙わずカバーに数える()
     {
         var planner = CreatePlanner(CreateStore());
-        Assert.Equal("駿大祭", Assert.Single(planner.Scenarios).Name);
-        Assert.Equal((planner.Scenarios[0], planner.Scenarios[0]), (planner.MainScenario, planner.FarmScenario));
+        Assert.Equal("駿大祭", Assert.Single(planner.MainScenarios).Name);
+        Assert.Equal((planner.MainScenarios[0], planner.FarmScenarios[0]), (planner.MainScenario, planner.FarmScenario));
         planner.TargetCount = 500;
         planner.ShowObtainable = true;
         await planner.EvaluateAsync();
@@ -215,6 +215,34 @@ public sealed class ViewModelTests : IDisposable
         var choice = planner.Rows.Single(r => r.Name == "ウマ好み");
         Assert.Equal((true, AvailabilityKind.Choice), (choice.IsTarget, choice.MainKind));
         Assert.Equal("駿大祭(択一)", planner.Coverage.Single(c => c.Name == "ウマ好み").Cards);
+    }
+
+    [Fact]
+    public async Task 因子周回の育成シナリオはすべてから選んで保存できる()
+    {
+        var planner = CreatePlanner(CreateStore());
+        Assert.Equal(15, planner.FarmScenarios.Count);
+        await planner.LoadCommand.ExecuteAsync(null);
+        planner.TargetCount = 500;
+        planner.ShowObtainable = true;
+        await planner.Refreshing;
+
+        // 因子周回だけを変えても、狙うスキルは変わらない。
+        var targets = planner.Rows.Where(r => r.IsTarget).Select(r => r.Skill.Id).ToArray();
+        planner.FarmScenario = planner.FarmScenarios.Single(s => s.Name == "グランドマスターズ");
+        await planner.Refreshing;
+        Assert.Equal(targets, planner.Rows.Where(r => r.IsTarget).Select(r => r.Skill.Id));
+        Assert.Equal("駿大祭", planner.MainScenario.Name);
+        Assert.Contains("グランドマスターズ シナリオ", planner.Rows.Single(r => r.Name == "末脚").FarmText);
+        Assert.DoesNotContain("駿大祭", planner.Rows.Single(r => r.Name == "直線巧者").FarmText);
+
+        await planner.SaveCommand.ExecuteAsync(null);
+        var saved = planner.SelectedPlan;
+        await planner.NewCommand.ExecuteAsync(null);
+        Assert.Equal("駿大祭", planner.FarmScenario.Name);
+        planner.SelectedPlan = saved;
+        Assert.Equal("グランドマスターズ", planner.FarmScenario.Name);
+        await planner.Refreshing;
     }
 
     [Fact]
@@ -374,6 +402,28 @@ public sealed class ViewModelTests : IDisposable
         planner.EffectGroups.Single(o => o.Value == SkillEffectGroups.Green).IsOn = true;
         planner.EffectGroups.Single(o => o.Value == SkillEffectGroups.Acceleration).IsOn = true;
         Assert.Equal(all.Where(r => (r.EffectGroups & (SkillEffectGroups.Green | SkillEffectGroups.Acceleration)) != 0), planner.Rows);
+    }
+
+    [Fact]
+    public async Task シナリオスキルだけに絞り効果と重ねる()
+    {
+        var planner = CreatePlanner(CreateStore(), 0);
+        await planner.EvaluateAsync();
+        var all = planner.Rows.ToArray();
+
+        planner.OnlyScenario = true;
+        Assert.Equal(all.Where(r => r.Skill.IsScenario), planner.Rows);
+        Assert.Contains(planner.Rows, r => r.Name == "アオハル点火・力");
+        Assert.DoesNotContain(planner.Rows, r => r.Name == "末脚");
+
+        planner.EffectGroups.Single(o => o.Value == SkillEffectGroups.Speed).IsOn = true;
+        Assert.NotEmpty(planner.Rows);
+        Assert.Equal(all.Where(r => r.Skill.IsScenario && r.EffectGroups.HasFlag(SkillEffectGroups.Speed)), planner.Rows);
+
+        // 本育成で取れるシナリオスキルは、出すようにすれば出る。
+        Assert.DoesNotContain(planner.Rows, r => r.Name == "彼方の呼び声");
+        planner.ShowObtainable = true;
+        Assert.Contains(planner.Rows, r => r.Name == "彼方の呼び声");
     }
 
     [Fact]

@@ -169,6 +169,10 @@ public sealed record Skill
 
     public required IReadOnlyList<int> Tags { get; init; }
 
+    /// <summary>育成シナリオ独自のスキルか。タグの 800 番台が、シナリオを表す。</summary>
+    [JsonIgnore]
+    public bool IsScenario => Tags.Any(t => t is > 800 and < 900);
+
     /// <summary>賢さによる発動判定の有無を表す値。</summary>
     public required int ActivateLot { get; init; }
 

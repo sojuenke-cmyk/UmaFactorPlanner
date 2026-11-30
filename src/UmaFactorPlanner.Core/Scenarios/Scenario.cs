@@ -36,7 +36,7 @@ public sealed record Scenario
 
     public required DateOnly StartedOn { get; init; }
 
-    /// <summary>計画で選べるか。選べないものは、スキルを取れるシナリオの確認にだけ使う。</summary>
+    /// <summary>本育成で選べるか。因子周回では、これによらずすべて選べる。</summary>
     public bool Selectable { get; init; }
 
     public required IReadOnlyList<ScenarioEvent> Events { get; init; }
@@ -70,7 +70,7 @@ public sealed class ScenarioCatalog
 
     public IReadOnlyList<Scenario> Scenarios { get; }
 
-    /// <summary>計画で選べるシナリオ。新しい順。</summary>
+    /// <summary>本育成で選べるシナリオ。新しい順。</summary>
     public IReadOnlyList<Scenario> Selectable { get; }
 
     /// <summary>同梱データを読み込む。</summary>
