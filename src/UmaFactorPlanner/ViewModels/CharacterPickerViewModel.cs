@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using UmaFactorPlanner.Core.Cards;
 using UmaFactorPlanner.Core.Images;
 using UmaFactorPlanner.Core.Planning;
+using UmaFactorPlanner.Core.Racing;
 
 namespace UmaFactorPlanner.ViewModels;
 
@@ -12,6 +13,9 @@ namespace UmaFactorPlanner.ViewModels;
 public sealed record CharacterChoice(CharacterCard Card, string ImagePath, CardTrainingEvents Events)
 {
     public string Name => $"{Card.CharacterName} {Card.Title}";
+
+    /// <summary>得意な脚質。</summary>
+    public IReadOnlyList<Strategy> Strategies { get; } = CharacterGainCalculator.GetStrategies(Card);
 
     /// <summary>固有のイベントで「切れ者」を取れるか(切れ族)。</summary>
     public bool IsFastLearner => Events.IsFastLearner;
@@ -95,13 +99,22 @@ public sealed partial class CharacterPickerViewModel : ObservableObject
         Sorts = hasGain
             ? [new(CharacterSort.Name, "五十音"), new(CharacterSort.Gain, "バ身の合計")]
             : [new(CharacterSort.Name, "五十音"), new(CharacterSort.Affinity, "相性"), new(CharacterSort.TotalAffinity, "相性の合計")];
+        Strategies = [.. CharacterGainCalculator.Strategies.Select(s =>
+            new FilterOption<Strategy>(s, Labels.GetName(Labels.Strategies, s), OnFilterChanged))];
         Refresh();
     }
+
+    /// <summary>得意な脚質での絞り込み。複数選べる。何も選ばなければ絞り込まない。</summary>
+    public IReadOnlyList<FilterOption<Strategy>> Strategies { get; }
+
+    /// <summary>切れ族だけを出すか。</summary>
+    [ObservableProperty]
+    public partial bool OnlyFastLearner { get; set; }
 
     /// <summary>並べ方。</summary>
     public IReadOnlyList<Choice<CharacterSort>> Sorts { get; }
 
-    /// <summary>収益と、切れ族かを出すか。</summary>
+    /// <summary>収益と、切れ族かを出すか。それらの絞り込みも出す。</summary>
     public bool HasGain { get; }
 
     public static IReadOnlyList<int> UniqueLevels { get; } = [.. Enumerable.Range(1, FactorPlan.MaxUniqueLevel)];
@@ -180,7 +193,7 @@ public sealed partial class CharacterPickerViewModel : ObservableObject
     /// <summary>選ばずに、内訳を見る。</summary>
     [RelayCommand]
     private void ShowDetail(CharacterChoice? choice) =>
-        Detail = choice is null || !_gains.ContainsKey(choice.Card.Id) ? null : CreateItem(choice);
+        Detail = choice is null || !_gains.ContainsKey(choice.Card.Id) ? null : CreateFilteredItem(choice);
 
     /// <summary>選んだ。外したときは null。</summary>
     public event EventHandler<CharacterChoice?>? Picked;
@@ -217,14 +230,24 @@ public sealed partial class CharacterPickerViewModel : ObservableObject
 
     partial void OnSortChanged(CharacterSort value) => Refresh();
 
+    partial void OnOnlyFastLearnerChanged(bool value) => Refresh();
+
+    private void OnFilterChanged()
+    {
+        Refresh();
+        ShowDetail(Detail?.Choice);
+    }
+
     private void Refresh()
     {
+        Strategy[] strategies = [.. Strategies.Where(o => o.IsOn).Select(o => o.Value)];
         var text = SearchText.Trim();
         var items = _choices.All
             .Where(c => text.Length == 0
                 || c.Name.Contains(text, StringComparison.OrdinalIgnoreCase)
                 || c.Card.CommonName?.Contains(text, StringComparison.OrdinalIgnoreCase) == true)
-            .Select(CreateItem);
+            .Where(c => (strategies.Length == 0 || c.Strategies.Intersect(strategies).Any()) && (!OnlyFastLearner || c.IsFastLearner))
+            .Select(CreateFilteredItem);
         Items = Sort switch
         {
             CharacterSort.Gain => [.. items.OrderByDescending(i => i.Gain?.Total)],
@@ -235,6 +258,13 @@ public sealed partial class CharacterPickerViewModel : ObservableObject
 
     private CharacterItem CreateItem(CharacterChoice choice) =>
         new(choice, GetScore(choice), _gains.GetValueOrDefault(choice.Card.Id), HasGain);
+
+    /// <summary>脚質を絞り込んでいれば、その中で収益の最も大きいものを採用する。</summary>
+    private CharacterItem CreateFilteredItem(CharacterChoice choice)
+    {
+        var item = CreateItem(choice);
+        return item with { Gain = item.Gain?.Prefer([.. Strategies.Where(o => o.IsOn).Select(o => o.Value)]) };
+    }
 
     private int? GetScore(CharacterChoice choice) => _affinities?.GetValueOrDefault(choice.Card.Id) is { } affinity
         ? Sort == CharacterSort.TotalAffinity ? affinity.Total : affinity.Pair

@@ -1,9 +1,26 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using UmaFactorPlanner.Core.Decks;
+using UmaFactorPlanner.Core.Evaluation;
 using UmaFactorPlanner.Core.Planning;
+using UmaFactorPlanner.Core.Racing;
 using UmaFactorPlanner.Core.Skills;
 
 namespace UmaFactorPlanner.ViewModels;
+
+/// <summary>1 種類の効果の量と時間。効果が続けて働くときは、順に並べる。</summary>
+public sealed class EffectCell(IReadOnlyList<EffectValue> values)
+{
+    /// <summary>効果量の合計。並べ替えに使う。</summary>
+    public double? Value { get; } = values.Count == 0 ? null : values.Sum(v => v.Value);
+
+    /// <summary>最も長い時間。並べ替えに使う。常時は最も長いものとする。</summary>
+    public double? Duration { get; } = values.Count == 0 ? null : values.Max(v => v.Duration ?? double.MaxValue);
+
+    public string ValueText { get; } = string.Join("→", values.Select(v => v.Value.ToString("0.###")));
+
+    /// <summary>1000m あたりの秒数。</summary>
+    public string DurationText { get; } = string.Join("→", values.Select(v => v.Duration?.ToString("0.0##") ?? "常時"));
+}
 
 /// <summary>スキル 1 つの行。</summary>
 public sealed partial class SkillRowViewModel : ObservableObject
@@ -24,6 +41,7 @@ public sealed partial class SkillRowViewModel : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Average), nameof(PerSkillPoint), nameof(MainKind), nameof(IsOverridden), nameof(Marks), nameof(ToolTip))]
+    [NotifyPropertyChangedFor(nameof(TargetSpeed), nameof(CurrentSpeed), nameof(Acceleration))]
     public partial SkillGain Gain { get; private set; }
 
     /// <summary>新しい結果にする。手で決めたことにはならない。</summary>
@@ -49,6 +67,12 @@ public sealed partial class SkillRowViewModel : ObservableObject
     public int? SkillPoint => Gain.SkillPoint;
 
     public double? PerSkillPoint => Gain.SkillPoint is null ? null : Gain.PerSkillPoint;
+
+    public EffectCell TargetSpeed => new(Gain.Evaluation.GetEffects(SkillEffect.Types.TargetSpeed));
+
+    public EffectCell CurrentSpeed => new(Gain.Evaluation.GetEffects(SkillEffect.Types.CurrentSpeed));
+
+    public EffectCell Acceleration => new(Gain.Evaluation.GetEffects(SkillEffect.Types.Acceleration));
 
     /// <summary>本育成での取得。</summary>
     [ObservableProperty]
@@ -132,6 +156,11 @@ public sealed class CharacterGainViewModel(IReadOnlyList<CharacterGain> gains)
 
     /// <summary>バ身の合計。</summary>
     public double Total => _gain.Total;
+
+    /// <summary>指定した脚質の中で、収益の最も大きいものを採用する。指定が無いか、得意でなければ、そのまま。</summary>
+    public CharacterGainViewModel Prefer(IReadOnlyCollection<Strategy> strategies) =>
+        strategies.Contains(_gain.Strategy) || !gains.Any(g => strategies.Contains(g.Strategy)) ? this
+        : new([.. gains.OrderByDescending(g => strategies.Contains(g.Strategy))]);
 
     /// <summary>採用した脚質と、バ身の合計。</summary>
     public string Text => GetText(_gain);

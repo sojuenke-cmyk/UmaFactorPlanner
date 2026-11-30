@@ -44,7 +44,7 @@
             </ToggleButton.Style>
         </ToggleButton>
         <Popup PlacementTarget="{Binding ElementName=Toggle}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True" IsOpen="{Binding IsOpen}">
-            <Border Width="720" Height="540" Margin="0,0,8,8" Padding="8" Background="White" BorderBrush="#A0A0A0" BorderThickness="1">
+            <Border Width="806" Height="600" Margin="0,0,8,8" Padding="8" Background="White" BorderBrush="#A0A0A0" BorderThickness="1">
                 <DockPanel>
                     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
                         <views:SupportFilterView DockPanel.Dock="Right" Margin="8,0,0,0" DataContext="{Binding Filter}" />
@@ -54,12 +54,12 @@
                     <ItemsControl Style="{StaticResource VirtualGrid}" ItemsSource="{Binding Items}">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
-                                <views:VirtualizingWrapPanel ItemWidth="84" ItemHeight="134" />
+                                <views:VirtualizingWrapPanel ItemWidth="96" ItemHeight="142" />
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Button Style="{StaticResource IconButton}" Width="84"
+                                <Button Style="{StaticResource IconButton}" Width="96"
                                         Command="{Binding DataContext.AddCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}">
                                     <Button.ToolTip>
                                         <StackPanel>
@@ -69,10 +69,10 @@
                                     </Button.ToolTip>
                                     <StackPanel>
                                         <Image Height="92" views:AsyncImage.Path="{Binding ImagePath}" RenderOptions.BitmapScalingMode="HighQuality" />
-                                        <TextBlock FontSize="10" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis">
+                                        <TextBlock FontSize="9.5pt" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis">
                                             <Run Text="{Binding Card.Rarity, Mode=OneWay}" /><Run Text=" " /><Run Text="{Binding TypeName, Mode=OneWay}" Foreground="Gray" />
                                         </TextBlock>
-                                        <TextBlock FontSize="10" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Card.Name}" />
+                                        <TextBlock FontSize="9.5pt" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Card.Name}" />
                                     </StackPanel>
                                 </Button>
                             </DataTemplate>

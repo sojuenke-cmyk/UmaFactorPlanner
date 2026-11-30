@@ -22,8 +22,8 @@
         <!-- 条件 -->
         <StackPanel DockPanel.Dock="Top">
             <WrapPanel Margin="0,0,0,4">
-                <ComboBox Width="150" ItemsSource="{Binding Plans}" SelectedItem="{Binding SelectedPlan}" DisplayMemberPath="Name" ToolTip="保存した計画" />
-                <TextBox Width="150" Margin="8,0" VerticalContentAlignment="Center" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" ToolTip="計画の名前" />
+                <ComboBox Width="180" ItemsSource="{Binding Plans}" SelectedItem="{Binding SelectedPlan}" DisplayMemberPath="Name" ToolTip="保存した計画" />
+                <TextBox Width="180" Margin="8,0" VerticalContentAlignment="Center" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" ToolTip="計画の名前" />
                 <Button Style="{StaticResource CommandButton}" Content="保存" Command="{Binding SaveCommand}" />
                 <Button Style="{StaticResource CommandButton}" Content="複製" Command="{Binding CopyCommand}" />
                 <Button Style="{StaticResource CommandButton}" Content="新しい計画" Command="{Binding NewCommand}" />
@@ -46,29 +46,29 @@
             </WrapPanel>
             <WrapPanel DataContext="{Binding Condition}" Margin="0,0,0,4">
                 <TextBlock Style="{StaticResource Label}" Margin="0,0,4,0" Text="コース" />
-                <ComboBox Width="110" ItemsSource="{Binding Tracks}" SelectedItem="{Binding Track}" MaxDropDownHeight="420" ToolTip="レース場" />
-                <ComboBox Width="120" Margin="4,0,0,0" ItemsSource="{Binding TrackCourses}" SelectedItem="{Binding SelectedCourse}" DisplayMemberPath="ShortName"
+                <ComboBox Width="130" ItemsSource="{Binding Tracks}" SelectedItem="{Binding Track}" MaxDropDownHeight="420" ToolTip="レース場" />
+                <ComboBox Width="140" Margin="4,0,0,0" ItemsSource="{Binding TrackCourses}" SelectedItem="{Binding SelectedCourse}" DisplayMemberPath="ShortName"
                           MaxDropDownHeight="420" ToolTip="{Binding Note}" />
                 <TextBlock Style="{StaticResource Label}" Text="脚質" />
-                <ComboBox Width="64" ItemsSource="{x:Static vm:Labels.Strategies}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Strategy}" />
+                <ComboBox Width="78" ItemsSource="{x:Static vm:Labels.Strategies}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Strategy}" />
                 <TextBlock Style="{StaticResource Label}" Text="バ場" />
-                <ComboBox Width="56" ItemsSource="{x:Static vm:Labels.Grounds}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Ground}" />
+                <ComboBox Width="68" ItemsSource="{x:Static vm:Labels.Grounds}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Ground}" />
                 <TextBlock Style="{StaticResource Label}" Text="季節" />
-                <ComboBox Width="80" ItemsSource="{x:Static vm:Labels.Seasons}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Season}" />
+                <ComboBox Width="98" ItemsSource="{x:Static vm:Labels.Seasons}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Season}" />
                 <TextBlock Style="{StaticResource Label}" Text="天候" />
-                <ComboBox Width="80" ItemsSource="{x:Static vm:Labels.Weathers}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Weather}" />
+                <ComboBox Width="98" ItemsSource="{x:Static vm:Labels.Weathers}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Weather}" />
                 <TextBlock Style="{StaticResource Label}" Text="能力" />
-                <TextBox Width="42" Text="{Binding Speed, Delay=300, UpdateSourceTrigger=PropertyChanged}" ToolTip="スピード" />
-                <TextBox Width="42" Text="{Binding Stamina, Delay=300, UpdateSourceTrigger=PropertyChanged}" ToolTip="スタミナ" />
-                <TextBox Width="42" Text="{Binding Power, Delay=300, UpdateSourceTrigger=PropertyChanged}" ToolTip="パワー" />
-                <TextBox Width="42" Text="{Binding Guts, Delay=300, UpdateSourceTrigger=PropertyChanged}" ToolTip="根性" />
-                <TextBox Width="42" Text="{Binding Wisdom, Delay=300, UpdateSourceTrigger=PropertyChanged}" ToolTip="賢さ" />
+                <TextBox Width="52" Text="{Binding Speed, Delay=300, UpdateSourceTrigger=PropertyChanged}" ToolTip="スピード" />
+                <TextBox Width="52" Text="{Binding Stamina, Delay=300, UpdateSourceTrigger=PropertyChanged}" ToolTip="スタミナ" />
+                <TextBox Width="52" Text="{Binding Power, Delay=300, UpdateSourceTrigger=PropertyChanged}" ToolTip="パワー" />
+                <TextBox Width="52" Text="{Binding Guts, Delay=300, UpdateSourceTrigger=PropertyChanged}" ToolTip="根性" />
+                <TextBox Width="52" Text="{Binding Wisdom, Delay=300, UpdateSourceTrigger=PropertyChanged}" ToolTip="賢さ" />
                 <TextBlock Style="{StaticResource Label}" Text="距離" />
-                <ComboBox Width="44" ItemsSource="{x:Static vm:Labels.Aptitudes}" SelectedItem="{Binding DistanceAptitude}" />
+                <ComboBox Width="54" ItemsSource="{x:Static vm:Labels.Aptitudes}" SelectedItem="{Binding DistanceAptitude}" />
                 <TextBlock Style="{StaticResource Label}" Text="バ場適性" />
-                <ComboBox Width="44" ItemsSource="{x:Static vm:Labels.Aptitudes}" SelectedItem="{Binding SurfaceAptitude}" />
+                <ComboBox Width="54" ItemsSource="{x:Static vm:Labels.Aptitudes}" SelectedItem="{Binding SurfaceAptitude}" />
                 <TextBlock Style="{StaticResource Label}" Text="やる気" />
-                <ComboBox Width="72" ItemsSource="{x:Static vm:Labels.Moods}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Mood}" />
+                <ComboBox Width="90" ItemsSource="{x:Static vm:Labels.Moods}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Mood}" />
             </WrapPanel>
 
             <!-- 編成 -->
@@ -77,7 +77,7 @@
                     <StackPanel>
                         <DockPanel>
                             <Button DockPanel.Dock="Right" Padding="8,0" Content="空にする" Command="{Binding MainDeck.ClearCommand}" />
-                            <ComboBox DockPanel.Dock="Right" Width="120" Margin="8,0" ItemsSource="{Binding MainScenarios}" DisplayMemberPath="Name"
+                            <ComboBox DockPanel.Dock="Right" Width="145" Margin="8,0" ItemsSource="{Binding MainScenarios}" DisplayMemberPath="Name"
                                       SelectedItem="{Binding MainScenario}" ToolTip="本育成の育成シナリオ。ここで取れるスキルも狙いません" />
                             <TextBlock Style="{StaticResource Head}" Text="本育成(ここで取れるスキルは狙わない)" />
                         </DockPanel>
@@ -93,7 +93,7 @@
                             <Button DockPanel.Dock="Right" Margin="8,0,0,0" Padding="8,0" Content="空にする" Command="{Binding FarmDeck.ClearCommand}" />
                             <Button DockPanel.Dock="Right" Padding="8,0" Content="おすすめで埋める" Command="{Binding FillFarmDeckCommand}"
                                     ToolTip="足りないスキルの点が高いカードから入れます" />
-                            <ComboBox DockPanel.Dock="Right" Width="145" Margin="8,0" ItemsSource="{Binding FarmScenarios}" DisplayMemberPath="Name"
+                            <ComboBox DockPanel.Dock="Right" Width="175" Margin="8,0" ItemsSource="{Binding FarmScenarios}" DisplayMemberPath="Name"
                                       SelectedItem="{Binding FarmScenario}" ToolTip="因子周回の育成シナリオ。取れるスキルをカバーに数えます" />
                             <TextBlock Style="{StaticResource Head}" Text="因子周回" />
                         </DockPanel>
@@ -105,11 +105,11 @@
 
         <Grid>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" MinWidth="380" />
+                <ColumnDefinition Width="*" MinWidth="480" />
                 <ColumnDefinition Width="8" />
-                <ColumnDefinition Width="500" MinWidth="300" />
+                <ColumnDefinition Width="370" MinWidth="300" />
                 <ColumnDefinition Width="8" />
-                <ColumnDefinition Width="290" MinWidth="200" />
+                <ColumnDefinition Width="240" MinWidth="180" />
             </Grid.ColumnDefinitions>
 
             <!-- スキル -->
@@ -118,16 +118,16 @@
                     <TextBlock Style="{StaticResource Head}" Text="スキル" Margin="0,0,8,0" />
                     <TextBlock VerticalAlignment="Center" Text="{Binding TargetText}" />
                     <TextBlock Style="{StaticResource Label}" Text="収益" />
-                    <ComboBox Width="120" ItemsSource="{x:Static vm:PlannerViewModel.Metrics}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Metric}" />
+                    <ComboBox Width="150" ItemsSource="{x:Static vm:PlannerViewModel.Metrics}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Metric}" />
                     <TextBlock Style="{StaticResource Label}" Text="上位" />
-                    <TextBox Width="36" Text="{Binding TargetCount, Delay=300, UpdateSourceTrigger=PropertyChanged}" ToolTip="収益の高い順に、この数までを自動で狙います。0 なら、チェックしたものだけを狙います" />
+                    <TextBox Width="44" Text="{Binding TargetCount, Delay=300, UpdateSourceTrigger=PropertyChanged}" ToolTip="収益の高い順に、この数までを自動で狙います。0 なら、チェックしたものだけを狙います" />
                     <TextBlock Style="{StaticResource Label}" Text="重み" />
-                    <ComboBox Width="90" ItemsSource="{x:Static vm:PlannerViewModel.Emphases}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Emphasis}"
+                    <ComboBox Width="125" ItemsSource="{x:Static vm:PlannerViewModel.Emphases}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Emphasis}"
                               ToolTip="収益の高いスキルを、点数でどれだけ重く見るか" />
                     <Button Margin="8,0,0,0" Padding="8,0" Content="手の指定を戻す" ToolTip="手で付けたり外したりしたチェックを、すべて戻します" Command="{Binding ResetOverridesCommand}" />
                 </WrapPanel>
                 <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
-                    <TextBox Width="110" Margin="0,0,8,0" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" ToolTip="スキル名で絞り込み" />
+                    <TextBox Width="130" Margin="0,0,8,0" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" ToolTip="スキル名で絞り込み" />
                     <ItemsControl ItemsSource="{Binding EffectGroups}" Margin="0,0,6,0" Focusable="False">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
@@ -143,15 +143,15 @@
                     </ItemsControl>
                     <ToggleButton Margin="0,0,8,0" Padding="4,1" VerticalAlignment="Center" Content="シナリオ" IsChecked="{Binding OnlyScenario}"
                                   ToolTip="育成シナリオ独自のスキルだけにします。効果と重ねて絞り込めます" />
-                    <CheckBox Margin="0,0,8,0" VerticalAlignment="Center" Content="本育成で取れるものも" IsChecked="{Binding ShowObtainable}" />
-                    <CheckBox Margin="0,0,8,0" VerticalAlignment="Center" Content="継承固有" IsChecked="{Binding ShowInherited}" />
-                    <CheckBox Margin="0,0,8,0" VerticalAlignment="Center" Content="レア" IsChecked="{Binding ShowRare}" />
-                    <CheckBox VerticalAlignment="Center" Content="展開に左右されるものを隠す" IsChecked="{Binding HideUncertain}" />
+                    <CheckBox Margin="0,3,8,3" VerticalAlignment="Center" Content="本育成で取れるものも" IsChecked="{Binding ShowObtainable}" />
+                    <CheckBox Margin="0,3,8,3" VerticalAlignment="Center" Content="継承固有" IsChecked="{Binding ShowInherited}" />
+                    <CheckBox Margin="0,3,8,3" VerticalAlignment="Center" Content="レア" IsChecked="{Binding ShowRare}" />
+                    <CheckBox Margin="0,3" VerticalAlignment="Center" Content="展開に左右されるものを隠す" IsChecked="{Binding HideUncertain}" />
                 </WrapPanel>
-                <TextBlock DockPanel.Dock="Bottom" Foreground="Gray" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,0"
-                           Text="印: ラ=区間のどこかで発動、展=順位など展開に左右される(満たす前提)、他=バ身に入らない効果、推=条件が推定" />
+                <TextBlock DockPanel.Dock="Bottom" Foreground="Gray" FontSize="10.25pt" TextWrapping="Wrap" Margin="0,2,0,0"
+                           Text="印: ラ=区間のどこかで発動、展=順位など展開に左右される(満たす前提)、他=バ身に入らない効果、推=条件が推定。時間は 1000m あたりの秒数で、→ は続けて働く効果" />
                 <!-- スキルからの逆引き -->
-                <Border DockPanel.Dock="Bottom" Height="250" Margin="0,6,0,0" Padding="6,4" Background="#F7F7F7" CornerRadius="4"
+                <Border DockPanel.Dock="Bottom" Height="280" Margin="0,6,0,0" Padding="6,4" Background="#F7F7F7" CornerRadius="4"
                         Visibility="{Binding LookupSkill, Converter={StaticResource HideEmpty}}">
                     <DockPanel>
                         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,4">
@@ -181,7 +181,7 @@
                         <ItemsControl Style="{StaticResource VirtualGrid}" ItemsSource="{Binding SkillSupports}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
-                                    <views:VirtualizingWrapPanel ItemWidth="84" ItemHeight="126" />
+                                    <views:VirtualizingWrapPanel ItemWidth="94" ItemHeight="136" />
                                 </ItemsPanelTemplate>
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
@@ -202,11 +202,11 @@
                                                 <Image Height="84" views:AsyncImage.Path="{Binding Choice.ImagePath}" RenderOptions.BitmapScalingMode="HighQuality" />
                                                 <Border VerticalAlignment="Bottom" HorizontalAlignment="Center" Padding="6,0" CornerRadius="8" Background="#D02E8B30"
                                                         Visibility="{Binding DeckText, Converter={StaticResource HideEmpty}}">
-                                                    <TextBlock FontSize="10" Foreground="White" Text="{Binding DeckText}" />
+                                                    <TextBlock FontSize="9.5pt" Foreground="White" Text="{Binding DeckText}" />
                                                 </Border>
                                             </Grid>
-                                            <TextBlock FontSize="10" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Choice.Card.Name}" />
-                                            <TextBlock FontSize="10" HorizontalAlignment="Center" Foreground="Gray" TextTrimming="CharacterEllipsis" Text="{Binding SourceText}" />
+                                            <TextBlock FontSize="9.5pt" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Choice.Card.Name}" />
+                                            <TextBlock FontSize="9.5pt" HorizontalAlignment="Center" Foreground="Gray" TextTrimming="CharacterEllipsis" Text="{Binding SourceText}" />
                                         </StackPanel>
                                     </Border>
                                 </DataTemplate>
@@ -215,7 +215,8 @@
                     </DockPanel>
                 </Border>
                 <DataGrid ItemsSource="{Binding Rows}" SelectedItem="{Binding SelectedRow}" SelectionMode="Single" IsReadOnly="True" AutoGenerateColumns="False" HeadersVisibility="Column" CanUserAddRows="False" CanUserDeleteRows="False"
-                          GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E4E4E4" EnableRowVirtualization="True" VirtualizingPanel.VirtualizationMode="Recycling">
+                          GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E4E4E4" EnableRowVirtualization="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                          HorizontalScrollBarVisibility="Auto" FrozenColumnCount="2">
                     <DataGrid.RowStyle>
                         <Style TargetType="DataGridRow">
                             <Setter Property="ToolTip" Value="{Binding ToolTip}" />
@@ -233,7 +234,7 @@
                         </Style>
                     </DataGrid.RowStyle>
                     <DataGrid.Columns>
-                        <DataGridTemplateColumn Header="狙う" SortMemberPath="IsTarget">
+                        <DataGridTemplateColumn Header="狙う" MinWidth="46" SortMemberPath="IsTarget">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <CheckBox HorizontalAlignment="Center" IsChecked="{Binding IsTarget, UpdateSourceTrigger=PropertyChanged}"
@@ -241,13 +242,19 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
-                        <DataGridTextColumn Header="スキル" Width="*" MinWidth="110" Binding="{Binding Name, Mode=OneWay}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="SP効率" Binding="{Binding PerSkillPoint, Mode=OneWay, StringFormat=F2}" ElementStyle="{StaticResource Number}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="バ身" SortDirection="Descending" Binding="{Binding Average, Mode=OneWay, StringFormat=F2}" ElementStyle="{StaticResource Number}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="SP" Binding="{Binding SkillPoint, Mode=OneWay}" ElementStyle="{StaticResource Number}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="印" Binding="{Binding Marks, Mode=OneWay}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="本育成" Width="90" Binding="{Binding MainText, Mode=OneWay}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="因子周回" Width="90" Binding="{Binding FarmText, Mode=OneWay}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="スキル" Width="*" MinWidth="160" Binding="{Binding Name, Mode=OneWay}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="SP" MinWidth="44" Binding="{Binding SkillPoint, Mode=OneWay}" ElementStyle="{StaticResource Number}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="目標&#10;速度" MinWidth="50" SortMemberPath="TargetSpeed.Value" Binding="{Binding TargetSpeed.ValueText, Mode=OneWay}" ElementStyle="{StaticResource Number}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="目標&#10;時間" MinWidth="50" SortMemberPath="TargetSpeed.Duration" Binding="{Binding TargetSpeed.DurationText, Mode=OneWay}" ElementStyle="{StaticResource Number}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="現在&#10;速度" MinWidth="50" SortMemberPath="CurrentSpeed.Value" Binding="{Binding CurrentSpeed.ValueText, Mode=OneWay}" ElementStyle="{StaticResource Number}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="現在&#10;時間" MinWidth="50" SortMemberPath="CurrentSpeed.Duration" Binding="{Binding CurrentSpeed.DurationText, Mode=OneWay}" ElementStyle="{StaticResource Number}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="加速&#10;量" MinWidth="50" SortMemberPath="Acceleration.Value" Binding="{Binding Acceleration.ValueText, Mode=OneWay}" ElementStyle="{StaticResource Number}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="加速&#10;時間" MinWidth="50" SortMemberPath="Acceleration.Duration" Binding="{Binding Acceleration.DurationText, Mode=OneWay}" ElementStyle="{StaticResource Number}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="SP&#10;効率" MinWidth="50" Binding="{Binding PerSkillPoint, Mode=OneWay, StringFormat=F2}" ElementStyle="{StaticResource Number}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="バ身" MinWidth="50" SortDirection="Descending" Binding="{Binding Average, Mode=OneWay, StringFormat=F2}" ElementStyle="{StaticResource Number}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="印" MinWidth="50" Binding="{Binding Marks, Mode=OneWay}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="本育成" Width="110" MinWidth="110" Binding="{Binding MainText, Mode=OneWay}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="因子周回" Width="110" MinWidth="110" Binding="{Binding FarmText, Mode=OneWay}" IsReadOnly="True" />
                     </DataGrid.Columns>
                 </DataGrid>
             </DockPanel>
@@ -262,19 +269,19 @@
                 </Grid.RowDefinitions>
                 <DockPanel Margin="0,0,0,4">
                     <views:SupportFilterView DockPanel.Dock="Bottom" Margin="0,4,0,0" DataContext="{Binding CandidateFilter}" />
-                    <CheckBox DockPanel.Dock="Right" VerticalAlignment="Center" Content="編成に足りないスキルだけで点を付ける" IsChecked="{Binding OnlyMissing}" />
+                    <CheckBox DockPanel.Dock="Bottom" Margin="0,4,0,0" VerticalContentAlignment="Center" Content="編成に足りないスキルだけで点を付ける" IsChecked="{Binding OnlyMissing}" />
                     <TextBlock Style="{StaticResource Head}" Text="{Binding Candidates.Count, StringFormat='因子周回の候補 {0} 枚'}" />
                 </DockPanel>
                 <ListBox Grid.Row="1" ItemsSource="{Binding Candidates}" SelectedItem="{Binding SelectedCandidate}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                          ScrollViewer.CanContentScroll="True" VirtualizingPanel.IsVirtualizing="True">
                     <ListBox.ItemsPanel>
                         <ItemsPanelTemplate>
-                            <views:VirtualizingWrapPanel ItemWidth="90" ItemHeight="126" />
+                            <views:VirtualizingWrapPanel ItemWidth="106" ItemHeight="138" />
                         </ItemsPanelTemplate>
                     </ListBox.ItemsPanel>
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <StackPanel Width="76" Background="Transparent">
+                            <StackPanel Width="92" Background="Transparent">
                                 <StackPanel.InputBindings>
                                     <MouseBinding MouseAction="LeftDoubleClick" CommandParameter="{Binding Choice}"
                                                   Command="{Binding DataContext.AddToFarmCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
@@ -291,10 +298,10 @@
                                         <TextBlock Foreground="White" FontWeight="Bold" Text="{Binding Points, StringFormat=F2}" />
                                     </Border>
                                 </Grid>
-                                <TextBlock FontSize="10" HorizontalAlignment="Center" Foreground="Gray">
+                                <TextBlock FontSize="9.5pt" HorizontalAlignment="Center" Foreground="Gray">
                                     <Run Text="{Binding Choice.TypeName, Mode=OneWay}" />
                                 </TextBlock>
-                                <TextBlock FontSize="10" HorizontalAlignment="Center" Foreground="Gray" Text="{Binding HintText}" />
+                                <TextBlock FontSize="9.5pt" HorizontalAlignment="Center" Foreground="Gray" Text="{Binding HintText}" />
                             </StackPanel>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
@@ -342,10 +349,10 @@
                         <DataTemplate>
                             <DockPanel>
                                 <TextBlock DockPanel.Dock="Right" Foreground="Gray" Text="{Binding Weight, StringFormat=F2}" />
-                                <TextBlock x:Name="Mark" Width="20" Text="×" Foreground="#B00020" FontWeight="Bold" />
+                                <TextBlock x:Name="Mark" Width="22" Text="×" Foreground="#B00020" FontWeight="Bold" />
                                 <StackPanel>
                                     <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
-                                    <TextBlock FontSize="10" Foreground="Gray" TextWrapping="Wrap" Text="{Binding Cards}" Visibility="{Binding Cards, Converter={StaticResource HideEmpty}}" />
+                                    <TextBlock FontSize="9.5pt" Foreground="Gray" TextWrapping="Wrap" Text="{Binding Cards}" Visibility="{Binding Cards, Converter={StaticResource HideEmpty}}" />
                                 </StackPanel>
                             </DockPanel>
                             <DataTemplate.Triggers>

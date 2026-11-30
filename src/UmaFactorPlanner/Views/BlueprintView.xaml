@@ -16,8 +16,8 @@
         <DataTemplate x:Key="Aptitude" DataType="{x:Type vm:AptitudeCell}">
             <Border x:Name="Frame" Margin="1" Background="White" CornerRadius="3" ToolTip="{Binding ToolTip}">
                 <StackPanel>
-                    <TextBlock HorizontalAlignment="Center" FontSize="11" Text="{Binding Label}" />
-                    <TextBlock x:Name="Value" HorizontalAlignment="Center" FontSize="13" Text="{Binding Value}" />
+                    <TextBlock HorizontalAlignment="Center" FontSize="10.25pt" Text="{Binding Label}" />
+                    <TextBlock x:Name="Value" HorizontalAlignment="Center" FontSize="11.75pt" Text="{Binding Value}" />
                 </StackPanel>
             </Border>
             <DataTemplate.Triggers>
@@ -50,8 +50,8 @@
                         </Style>
                     </ToggleButton.Style>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <TextBlock FontSize="11" FontWeight="Bold" Margin="0,0,2,0" Text="{Binding RedName}" />
-                        <TextBlock FontSize="11">
+                        <TextBlock FontSize="10.25pt" FontWeight="Bold" Margin="0,0,2,0" Text="{Binding RedName}" />
+                        <TextBlock FontSize="10.25pt">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock" BasedOn="{StaticResource Star}">
                                     <Style.Triggers>
@@ -60,7 +60,7 @@
                                 </Style>
                             </TextBlock.Style>
                         </TextBlock>
-                        <TextBlock FontSize="11">
+                        <TextBlock FontSize="10.25pt">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock" BasedOn="{StaticResource Star}">
                                     <Style.Triggers>
@@ -69,7 +69,7 @@
                                 </Style>
                             </TextBlock.Style>
                         </TextBlock>
-                        <TextBlock FontSize="11">
+                        <TextBlock FontSize="10.25pt">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock" BasedOn="{StaticResource Star}">
                                     <Style.Triggers>
@@ -81,7 +81,7 @@
                     </StackPanel>
                 </ToggleButton>
                 <Popup PlacementTarget="{Binding ElementName=Toggle}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True" IsOpen="{Binding IsRedOpen}">
-                    <Border Width="200" Padding="8" Margin="0,0,8,8" Background="White" BorderBrush="#A0A0A0" BorderThickness="1" CornerRadius="4">
+                    <Border Width="240" Padding="8" Margin="0,0,8,8" Background="White" BorderBrush="#A0A0A0" BorderThickness="1" CornerRadius="4">
                         <StackPanel>
                             <ItemsControl x:Name="Kinds" ItemsSource="{x:Static vm:BlueprintSlotViewModel.RedChoices}">
                                 <ItemsControl.ItemsPanel>
@@ -110,7 +110,7 @@
 
         <!-- 育成ウマ娘、親、祖父母 -->
         <DataTemplate x:Key="LargeSlot" DataType="{x:Type vm:BlueprintSlotViewModel}">
-            <Border Width="190" Margin="4" Padding="6" Background="#EDEDED" CornerRadius="8" HorizontalAlignment="Center"
+            <Border Width="226" Margin="4" Padding="6" Background="#EDEDED" CornerRadius="8" HorizontalAlignment="Center"
                     views:SlotDrag.Path="{Binding Path}"
                     views:SlotDrag.Command="{Binding DataContext.CopySlotCommand, RelativeSource={RelativeSource AncestorType=UserControl}}">
                 <StackPanel>
@@ -120,10 +120,10 @@
                                 Command="{Binding DataContext.PickCharacterCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}">
                             <Image Width="66" Height="66" views:AsyncImage.Path="{Binding Character.ImagePath}" RenderOptions.BitmapScalingMode="HighQuality" />
                         </Button>
-                        <Button DockPanel.Dock="Right" VerticalAlignment="Top" Width="18" Content="×" FontSize="10" ToolTip="この枠と継承元を空にする"
+                        <Button DockPanel.Dock="Right" VerticalAlignment="Top" Width="20" Content="×" FontSize="9.5pt" ToolTip="この枠と継承元を空にする"
                                 Command="{Binding DataContext.ClearSlotCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
                         <StackPanel Margin="4,0,0,0" VerticalAlignment="Center">
-                            <TextBlock FontWeight="Bold" FontSize="11" TextWrapping="Wrap" Text="{Binding Character.Card.CharacterName, TargetNullValue=未定, FallbackValue=未定}" />
+                            <TextBlock FontWeight="Bold" FontSize="10.25pt" TextWrapping="Wrap" Text="{Binding Character.Card.CharacterName, TargetNullValue=未定, FallbackValue=未定}" />
                             <Border HorizontalAlignment="Left" Margin="0,2,0,0" Padding="8,1" CornerRadius="8" Background="#46664E" ToolTip="{Binding AffinityText}"
                                     Visibility="{Binding AffinityText, Converter={StaticResource HideEmpty}}">
                                 <TextBlock Foreground="White" FontWeight="Bold" Text="{Binding Affinity, StringFormat='♡ {0}'}" />
@@ -137,9 +137,9 @@
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                     </ItemsControl>
-                    <TextBlock FontSize="11" Foreground="#7A5200" TextWrapping="Wrap" Text="{Binding Genes, StringFormat='遺伝子 {0}'}" ToolTip="育成したときに付く遺伝子(○ 付くことがある、◎ 必ず付く)"
+                    <TextBlock FontSize="10.25pt" Foreground="#7A5200" TextWrapping="Wrap" Text="{Binding Genes, StringFormat='遺伝子 {0}'}" ToolTip="育成したときに付く遺伝子(○ 付くことがある、◎ 必ず付く)"
                                Visibility="{Binding Genes, Converter={StaticResource HideEmpty}}" />
-                    <TextBlock FontSize="11" Foreground="#B00020" TextWrapping="Wrap" Text="{Binding Problem}" Visibility="{Binding Problem, Converter={StaticResource HideEmpty}}" />
+                    <TextBlock FontSize="10.25pt" Foreground="#B00020" TextWrapping="Wrap" Text="{Binding Problem}" Visibility="{Binding Problem, Converter={StaticResource HideEmpty}}" />
                     <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Red}" Focusable="False">
                         <ContentControl.Style>
                             <Style TargetType="ContentControl">
@@ -165,7 +165,7 @@
                             Command="{Binding DataContext.PickCharacterCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}">
                         <Image Width="44" Height="44" views:AsyncImage.Path="{Binding Character.ImagePath}" RenderOptions.BitmapScalingMode="HighQuality" />
                     </Button>
-                    <TextBlock FontSize="10" Foreground="#7A5200" HorizontalAlignment="Center" Text="{Binding Genes}" Visibility="{Binding Genes, Converter={StaticResource HideEmpty}}" />
+                    <TextBlock FontSize="9.5pt" Foreground="#7A5200" HorizontalAlignment="Center" Text="{Binding Genes}" Visibility="{Binding Genes, Converter={StaticResource HideEmpty}}" />
                     <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Red}" Focusable="False" />
                 </StackPanel>
             </Border>
@@ -177,8 +177,8 @@
     </UserControl.Resources>
     <DockPanel Margin="8">
         <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-            <ComboBox Width="150" Margin="0,0,8,0" ItemsSource="{Binding Blueprints}" SelectedItem="{Binding SelectedBlueprint}" DisplayMemberPath="Name" ToolTip="保存した設計図" />
-            <TextBox Width="150" Margin="0,0,8,0" VerticalContentAlignment="Center" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" ToolTip="設計図の名前" />
+            <ComboBox Width="180" Margin="0,0,8,0" ItemsSource="{Binding Blueprints}" SelectedItem="{Binding SelectedBlueprint}" DisplayMemberPath="Name" ToolTip="保存した設計図" />
+            <TextBox Width="180" Margin="0,0,8,0" VerticalContentAlignment="Center" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" ToolTip="設計図の名前" />
             <Button Style="{StaticResource CommandButton}" Content="保存" Command="{Binding SaveCommand}" />
             <Button Style="{StaticResource CommandButton}" Content="複製" Command="{Binding CopyCommand}" />
             <Button Style="{StaticResource CommandButton}" Content="新しい設計図" Command="{Binding NewCommand}" />
@@ -190,7 +190,7 @@
         </WrapPanel>
         <Grid>
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
-                <StackPanel x:Name="Tree" Width="1180" HorizontalAlignment="Center">
+                <StackPanel x:Name="Tree" Width="1320" HorizontalAlignment="Center">
                     <ItemsControl ItemsSource="{Binding Generations[0]}" ItemTemplate="{StaticResource LargeSlot}" ItemsPanel="{StaticResource Row}" />
                     <ItemsControl ItemsSource="{Binding Generations[1]}" ItemTemplate="{StaticResource LargeSlot}" ItemsPanel="{StaticResource Row}" />
                     <ItemsControl ItemsSource="{Binding Generations[2]}" ItemTemplate="{StaticResource LargeSlot}" ItemsPanel="{StaticResource Row}" />

@@ -3,11 +3,16 @@
                     xmlns:views="clr-namespace:UmaFactorPlanner.Views">
     <views:HideEmptyConverter x:Key="HideEmpty" />
 
+    <!-- 画面の文字の大きさは、説明には引き継がれない -->
+    <Style TargetType="ToolTip" BasedOn="{StaticResource {x:Type ToolTip}}">
+        <Setter Property="FontSize" Value="11pt" />
+    </Style>
+
     <!-- 「切れ者」の印 -->
     <DataTemplate x:Key="FastLearnerMark">
         <Border HorizontalAlignment="Left" VerticalAlignment="Top" Padding="4,0" CornerRadius="6" Background="#E0D05A00"
                 Visibility="{Binding Converter={StaticResource HideEmpty}}">
-            <TextBlock FontSize="10" FontWeight="Bold" Foreground="White" Text="{Binding}" />
+            <TextBlock FontSize="9.5pt" FontWeight="Bold" Foreground="White" Text="{Binding}" />
         </Border>
     </DataTemplate>
 

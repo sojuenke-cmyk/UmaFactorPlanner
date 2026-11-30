@@ -39,7 +39,8 @@ public sealed record CharacterGain(int CardId, Strategy Strategy, IReadOnlyList<
 /// </summary>
 public sealed class CharacterGainCalculator(SkillCatalog skills, CardCatalog cards)
 {
-    private static readonly Strategy[] Strategies =
+    /// <summary>計算する脚質。大逃げは、逃げとして計算する。</summary>
+    public static IReadOnlyList<Strategy> Strategies { get; } =
         [Strategy.FrontRunner, Strategy.PaceChaser, Strategy.LateSurger, Strategy.EndCloser];
 
     /// <summary>

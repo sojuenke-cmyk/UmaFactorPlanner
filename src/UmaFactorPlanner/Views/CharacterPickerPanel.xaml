@@ -6,17 +6,17 @@
              xmlns:views="clr-namespace:UmaFactorPlanner.Views"
              xmlns:vm="clr-namespace:UmaFactorPlanner.ViewModels"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance Type=vm:CharacterPickerViewModel}">
-    <Border Height="520" Margin="0,0,8,8" Padding="8" Background="White" BorderBrush="#A0A0A0" BorderThickness="1">
+    <Border Height="620" Margin="0,0,8,8" Padding="8" Background="White" BorderBrush="#A0A0A0" BorderThickness="1">
         <DockPanel>
             <!-- 収益の内訳 -->
-            <DockPanel DockPanel.Dock="Right" Width="440" Margin="8,0,0,0" Visibility="{Binding HasGain, Converter={StaticResource HideEmpty}}">
+            <DockPanel DockPanel.Dock="Right" Width="520" Margin="8,0,0,0" Visibility="{Binding HasGain, Converter={StaticResource HideEmpty}}">
                 <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-                    <ComboBox DockPanel.Dock="Right" Width="44" ItemsSource="{x:Static vm:CharacterPickerViewModel.UniqueLevels}" SelectedItem="{Binding UniqueLevel}" />
+                    <ComboBox DockPanel.Dock="Right" Width="54" ItemsSource="{x:Static vm:CharacterPickerViewModel.UniqueLevels}" SelectedItem="{Binding UniqueLevel}" />
                     <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" Margin="8,0,4,0" Text="固有Lv" />
                     <TextBlock VerticalAlignment="Center" Foreground="#C05000" TextTrimming="CharacterEllipsis" Text="{Binding GainMessage}" />
                 </DockPanel>
-                <TextBlock DockPanel.Dock="Bottom" Foreground="Gray" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0"
-                           Text="固有と進化スキルが 1 つずつ発動したときのバ身の合計。脚質は、条件によらず、適性 A 以上のうち最も合計の大きいもの。進化先が複数あれば、最も大きいものだけを数え、発動しなければ進化元で数えます(灰色は数えないもの)。進化条件は満たすものとします(行に重ねると条件が出ます)" />
+                <TextBlock DockPanel.Dock="Bottom" Foreground="Gray" FontSize="10.25pt" TextWrapping="Wrap" Margin="0,4,0,0"
+                           Text="固有と進化スキルが 1 つずつ発動したときのバ身の合計。脚質は、条件によらず、適性 A 以上(脚質で絞り込めばその中)で最も合計の大きいもの。進化先が複数あれば、最も大きいものだけを数え、発動しなければ進化元で数えます(灰色は数えないもの)。進化条件は満たすものとします(行に重ねると条件が出ます)" />
                 <DockPanel DataContext="{Binding Detail}" Visibility="{Binding Converter={StaticResource HideEmpty}}">
                     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,4">
                         <TextBlock DockPanel.Dock="Right" Margin="8,0,0,0" FontWeight="Bold" Text="{Binding Gain.Text, StringFormat={}{0} バ身}" />
@@ -24,7 +24,7 @@
                     </DockPanel>
                     <TextBlock DockPanel.Dock="Top" Margin="0,0,0,4" Text="{Binding Gain.OthersText}"
                                Visibility="{Binding Gain.OthersText, Converter={StaticResource HideEmpty}}" />
-                    <TextBlock DockPanel.Dock="Top" Margin="0,0,0,4" MaxHeight="150" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" Foreground="#B04A00"
+                    <TextBlock DockPanel.Dock="Top" Margin="0,0,0,4" MaxHeight="180" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" Foreground="#B04A00"
                                Text="{Binding Choice.FastLearnerText}" Visibility="{Binding Choice.IsFastLearner, Converter={StaticResource HideEmpty}}" />
                     <DataGrid ItemsSource="{Binding Gain.Rows}" AutoGenerateColumns="False" HeadersVisibility="Column" IsReadOnly="True" CanUserSortColumns="False"
                               GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E4E4E4">
@@ -48,22 +48,39 @@
                     </DataGrid>
                 </DockPanel>
             </DockPanel>
-            <DockPanel DockPanel.Dock="Top" Width="622" Margin="0,0,0,8">
+            <DockPanel DockPanel.Dock="Top" Width="646" Margin="0,0,0,8">
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,6,0,0" Visibility="{Binding HasGain, Converter={StaticResource HideEmpty}}">
+                    <ItemsControl ItemsSource="{Binding Strategies}" Focusable="False">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <ToggleButton Margin="0,0,2,0" Padding="6,1" Content="{Binding Name}" IsChecked="{Binding IsOn}"
+                                              ToolTip="適性が A 以上のウマ娘に絞り込み、その脚質で計算した収益を出します。複数選べます" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <ToggleButton Margin="6,0,0,0" Padding="6,1" Content="切れ族" IsChecked="{Binding OnlyFastLearner}"
+                                  ToolTip="固有のイベントで「切れ者」を取れるウマ娘だけにします" />
+                </StackPanel>
                 <Button DockPanel.Dock="Right" Margin="8,0,0,0" Padding="12,2" Content="選択を外す" Command="{Binding ClearCommand}" />
-                <ComboBox DockPanel.Dock="Right" Width="110" Margin="8,0,0,0" ItemsSource="{Binding Sorts}" SelectedValuePath="Value" DisplayMemberPath="Name"
+                <ComboBox DockPanel.Dock="Right" Width="135" Margin="8,0,0,0" ItemsSource="{Binding Sorts}" SelectedValuePath="Value" DisplayMemberPath="Name"
                           SelectedValue="{Binding Sort}" Visibility="{Binding IsSortable, Converter={StaticResource HideEmpty}}" />
                 <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,0,8,0" Text="絞り込み" />
                 <TextBox VerticalContentAlignment="Center" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=150}" />
             </DockPanel>
-            <ItemsControl Width="622" Style="{StaticResource VirtualGrid}" ItemsSource="{Binding Items}">
+            <ItemsControl Width="646" Style="{StaticResource VirtualGrid}" ItemsSource="{Binding Items}">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
-                        <views:VirtualizingWrapPanel ItemWidth="98" ItemHeight="128" />
+                        <views:VirtualizingWrapPanel ItemWidth="104" ItemHeight="138" />
                     </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Button Style="{StaticResource IconButton}" Width="98" ToolTip="{Binding ToolTip}"
+                        <Button Style="{StaticResource IconButton}" Width="104" ToolTip="{Binding ToolTip}"
                                 Command="{Binding DataContext.PickCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                 CommandParameter="{Binding}">
                             <StackPanel>
@@ -71,12 +88,12 @@
                                     <Image Width="88" Height="88" views:AsyncImage.Path="{Binding Choice.ImagePath}" RenderOptions.BitmapScalingMode="HighQuality" />
                                     <ContentControl Focusable="False" Content="{Binding FastLearnerMark}" ContentTemplate="{StaticResource FastLearnerMark}" />
                                 </Grid>
-                                <TextBlock FontSize="10" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Choice.Card.CharacterName}" />
+                                <TextBlock FontSize="9.5pt" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Choice.Card.CharacterName}" />
                                 <Border HorizontalAlignment="Center" Padding="8,0" CornerRadius="6" Background="#46664E"
                                         Visibility="{Binding Score, Converter={StaticResource HideEmpty}}">
-                                    <TextBlock FontSize="11" Foreground="White" Text="{Binding Score}" />
+                                    <TextBlock FontSize="10.25pt" Foreground="White" Text="{Binding Score}" />
                                 </Border>
-                                <Button HorizontalAlignment="Center" Padding="8,0" FontSize="11" Content="{Binding Gain.Text}"
+                                <Button HorizontalAlignment="Center" Padding="8,0" FontSize="10.25pt" Content="{Binding Gain.Text}"
                                         ToolTip="選ばずに、内訳を見ます"
                                         Visibility="{Binding Gain, Converter={StaticResource HideEmpty}}"
                                         Command="{Binding DataContext.ShowDetailCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"

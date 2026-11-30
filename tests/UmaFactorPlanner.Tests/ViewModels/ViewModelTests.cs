@@ -629,6 +629,70 @@ public sealed class ViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task スキルの効果量と効果時間を出す()
+    {
+        var planner = CreatePlanner(CreateStore(), 0);
+        planner.Condition.Course = Courses.Get("東京", Surface.Turf, 2400);
+        planner.ShowRare = planner.ShowInherited = true;
+        await planner.EvaluateAsync();
+        SkillRowViewModel Row(string name) => planner.Rows.Single(r => r.Name == name);
+
+        // 目標速度だけ。
+        var row = Row("コーナー巧者○");
+        Assert.Equal(("0.15", "2.4"), (row.TargetSpeed.ValueText, row.TargetSpeed.DurationText));
+        Assert.Equal(("", (double?)null), (row.Acceleration.ValueText, row.Acceleration.Value));
+
+        // 続けて働く効果は、このコースで働くものを順に並べる。
+        planner.Condition.Strategy = Strategy.LateSurger;
+        await planner.EvaluateAsync();
+        row = Row("Ring-a-Link");
+        Assert.Equal(("0.15→0.035", "3.0→3.0"), (row.CurrentSpeed.ValueText, row.CurrentSpeed.DurationText));
+        Assert.Equal(0.185, row.CurrentSpeed.Value!.Value, 9);
+
+        // 中距離でなければ、2 つ目は働かない。
+        planner.Condition.Course = Courses.Get("東京", Surface.Turf, 1600);
+        await planner.EvaluateAsync();
+        row = Row("Ring-a-Link");
+        Assert.Equal(("0.15", "3.0"), (row.CurrentSpeed.ValueText, row.CurrentSpeed.DurationText));
+    }
+
+    [Fact]
+    public async Task 本育成のウマ娘を脚質と切れ族で絞り込む()
+    {
+        var planner = CreatePlanner(CreateStore(), 0);
+        planner.Condition.Course = Courses.Get("東京", Surface.Turf, 2400);
+        await planner.EvaluateAsync();
+        await planner.EvaluatingCharacters;
+        var picker = planner.Character;
+        picker.Sort = CharacterSort.Gain;
+        var (late, end) = (picker.Strategies.Single(s => s.Name == "差し"), picker.Strategies.Single(s => s.Name == "追込"));
+
+        // 追込の方が収益の大きいウマ娘も、差しで絞れば差しの収益で並ぶ。
+        var both = picker.Items.First(i => i.Gain!.Text.StartsWith("追込") && i.Gain.OthersText.Contains("差し"));
+        picker.ShowDetailCommand.Execute(both.Choice);
+        late.IsOn = true;
+        Assert.All(picker.Items, i => Assert.Equal(Aptitude.A, i.Choice.Card.Aptitudes.Betweener));
+        Assert.All(picker.Items, i => Assert.StartsWith("差し", i.Gain!.Text));
+        Assert.Equal(Cards.Characters.Count(c => c.Aptitudes.Betweener == Aptitude.A), picker.Items.Count);
+        Assert.Equal(picker.Items.OrderByDescending(i => i.Gain!.Total).Select(i => i.Choice), picker.Items.Select(i => i.Choice));
+        Assert.Contains("追込", picker.Detail!.Gain!.OthersText);
+
+        // 複数選ぶと、どちらかが得意なもの。収益は大きい方。
+        end.IsOn = true;
+        Assert.Contains(picker.Items, i => i.Choice.Card.Aptitudes.Betweener > Aptitude.A);
+        Assert.Equal(both.Gain!.Text, picker.Items.Single(i => i.Choice == both.Choice).Gain!.Text);
+
+        // 切れ族と重ねる。
+        picker.OnlyFastLearner = true;
+        Assert.All(picker.Items, i => Assert.True(i.Choice.IsFastLearner));
+        late.IsOn = end.IsOn = false;
+        Assert.Equal(83, picker.Items.Count);
+        picker.OnlyFastLearner = false;
+        Assert.Equal(Cards.Characters.Count, picker.Items.Count);
+        Assert.Equal(both.Gain.Text, picker.Detail!.Gain!.Text);
+    }
+
+    [Fact]
     public void 本育成のウマ娘が切れ族か分かる()
     {
         var picker = new CharacterPickerViewModel(Characters, hasGain: true);

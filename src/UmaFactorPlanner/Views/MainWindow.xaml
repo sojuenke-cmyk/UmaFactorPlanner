@@ -7,8 +7,8 @@
         xmlns:vm="clr-namespace:UmaFactorPlanner.ViewModels"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
-        Title="{Binding Title}" FontFamily="BIZ UDPGothic, Meiryo"
-        Width="1440" Height="920">
+        Title="{Binding Title}" FontFamily="BIZ UDPGothic, Meiryo" FontSize="11pt"
+        Width="1720" Height="1000">
     <DockPanel Margin="8">
         <DockPanel DockPanel.Dock="Bottom" DataContext="{Binding ImageUpdate}">
             <Button DockPanel.Dock="Right" Margin="8,0,0,0" Padding="12,4"

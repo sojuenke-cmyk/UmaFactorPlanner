@@ -10,6 +10,11 @@ namespace UmaFactorPlanner.Core.Evaluation;
 /// <param name="Best">最も効果が大きいとき。</param>
 public readonly record struct BashinRange(double Earliest, double Average, double Latest, double Best);
 
+/// <summary>働く効果の量。</summary>
+/// <param name="Value">効果量。</param>
+/// <param name="Duration">1000m あたりの持続時間(秒)。常時なら null。</param>
+public readonly record struct EffectValue(double Value, double? Duration);
+
 /// <summary>1 つのスキルの評価。</summary>
 public sealed record SkillEvaluation
 {
@@ -17,6 +22,9 @@ public sealed record SkillEvaluation
 
     /// <summary>コースの条件で発動しうるか。</summary>
     public required bool CanActivate { get; init; }
+
+    /// <summary>このコースで働くパターン。発動する順。</summary>
+    public IReadOnlyList<SkillPattern> Patterns { get; init; } = [];
 
     /// <summary>発動しうる区間(最初の効果)。</summary>
     public IReadOnlyList<Segment> Zone { get; init; } = [];
@@ -34,6 +42,16 @@ public sealed record SkillEvaluation
 
     /// <summary>速度・加速・能力・回復のほかの効果を持つか(バ身には含まない)。</summary>
     public bool HasOtherEffects { get; init; }
+
+    /// <summary>自分への効果の量。パターンごとに 1 つ。発動する順。</summary>
+    /// <param name="type">効果の種類。</param>
+    public IReadOnlyList<EffectValue> GetEffects(int type) =>
+    [
+        .. Patterns
+            .Select(p => (Pattern: p, Effects: p.Effects.Where(e => e.IsSelf && e.Type == type).ToArray()))
+            .Where(x => x.Effects.Length > 0)
+            .Select(x => new EffectValue(x.Effects.Sum(e => e.ActualValue), x.Pattern.DurationSeconds)),
+    ];
 }
 
 /// <summary>スキルを、そのコースでのバ身差で評価する。順位などの条件は満たすものとして扱う。</summary>
@@ -83,6 +101,7 @@ public sealed class SkillEvaluator
         {
             Skill = skill,
             CanActivate = true,
+            Patterns = [.. chain.Select(c => c.Pattern)],
             Zone = chain[0].Range.Zone.Segments,
             IsRandom = chain[0].Range.IsRandom,
             Assumptions = [.. chain.SelectMany(c => c.Range.Assumptions).Distinct()],
