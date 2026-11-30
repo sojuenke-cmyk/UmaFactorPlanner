@@ -22,15 +22,51 @@ public sealed class EffectCell(IReadOnlyList<EffectValue> values)
     public string DurationText { get; } = string.Join("→", values.Select(v => v.Duration?.ToString("0.0##") ?? "常時"));
 }
 
+/// <summary>発動できる順位。順位の条件が続くときは、順に並べる。</summary>
+public sealed class RankCell
+{
+    public RankCell(IReadOnlyList<RankCondition> conditions, int runners)
+    {
+        RankRange[] ranges = [.. conditions.Select(c => c.Get(runners)).OfType<RankRange>()];
+        Text = string.Join("→", ranges.Select(GetText).Distinct());
+        SortKey = ranges.Length == 0 ? null
+            : ranges[0].Ranks.Count == 0 ? int.MaxValue
+            : ranges[0].Ranks[0] * 100 + ranges[0].Ranks[^1];
+    }
+
+    /// <summary>順位。順位を問わなければ空。</summary>
+    public string Text { get; }
+
+    /// <summary>並べ替えに使う値。順位を問わなければ null。</summary>
+    public int? SortKey { get; }
+
+    private static string GetText(RankRange range)
+    {
+        var parts = new List<string>();
+        for (int i = 0, start = 0; i < range.Ranks.Count; i++)
+        {
+            if (i + 1 == range.Ranks.Count || range.Ranks[i + 1] != range.Ranks[i] + 1)
+            {
+                parts.Add(i == start ? $"{range.Ranks[i]}" : $"{range.Ranks[start]}～{range.Ranks[i]}");
+                start = i + 1;
+            }
+        }
+
+        return (parts.Count == 0 ? "不可" : string.Join("、", parts)) + (range.IsKept ? "維持" : "");
+    }
+}
+
 /// <summary>スキル 1 つの行。</summary>
 public sealed partial class SkillRowViewModel : ObservableObject
 {
     private readonly Action<SkillRowViewModel, bool> _toggle;
     private bool _isTarget;
 
-    public SkillRowViewModel(SkillGain gain, string mainText, string farmText, string scenarioText, Action<SkillRowViewModel, bool> toggle)
+    public SkillRowViewModel(SkillGain gain, string mainText, string farmText, string scenarioText, CharacterChoice? owner,
+        Action<SkillRowViewModel, bool> toggle)
     {
         _toggle = toggle;
+        Owner = owner;
         ScenarioText = scenarioText;
         EffectGroups = gain.Skill.EffectGroups;
         Gain = gain;
@@ -41,7 +77,7 @@ public sealed partial class SkillRowViewModel : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Average), nameof(PerSkillPoint), nameof(MainKind), nameof(IsOverridden), nameof(Marks), nameof(ToolTip))]
-    [NotifyPropertyChangedFor(nameof(TargetSpeed), nameof(CurrentSpeed), nameof(Acceleration))]
+    [NotifyPropertyChangedFor(nameof(TargetSpeed), nameof(CurrentSpeed), nameof(Acceleration), nameof(ChampionsMeetingRank), nameof(LeagueOfHeroesRank))]
     public partial SkillGain Gain { get; private set; }
 
     /// <summary>新しい結果にする。手で決めたことにはならない。</summary>
@@ -56,6 +92,12 @@ public sealed partial class SkillRowViewModel : ObservableObject
     public Skill Skill => Gain.Skill;
 
     public string Name => Skill.Name;
+
+    /// <summary>継承固有の持ち主。継承固有でなければ null。</summary>
+    public CharacterChoice? Owner { get; }
+
+    /// <summary>継承固有の進化の印。進化でなければ空。名前は進化元と同じ。</summary>
+    public string EvolvedMark => Skill.Form == SkillForm.InheritedEvolved ? "進化" : "";
 
     /// <summary>効果の分類。</summary>
     public SkillEffectGroups EffectGroups { get; }
@@ -73,6 +115,12 @@ public sealed partial class SkillRowViewModel : ObservableObject
     public EffectCell CurrentSpeed => new(Gain.Evaluation.GetEffects(SkillEffect.Types.CurrentSpeed));
 
     public EffectCell Acceleration => new(Gain.Evaluation.GetEffects(SkillEffect.Types.Acceleration));
+
+    /// <summary>チャンピオンズミーティングで発動できる順位。</summary>
+    public RankCell ChampionsMeetingRank => new(Gain.Evaluation.RankConditions, RankCondition.ChampionsMeetingRunners);
+
+    /// <summary>リーグ オブ ヒーローズで発動できる順位。</summary>
+    public RankCell LeagueOfHeroesRank => new(Gain.Evaluation.RankConditions, RankCondition.LeagueOfHeroesRunners);
 
     /// <summary>本育成での取得。</summary>
     [ObservableProperty]
@@ -109,7 +157,8 @@ public sealed partial class SkillRowViewModel : ObservableObject
     /// <summary>注意の印。ラ=区間の中のどこか、展=展開などに左右される、他=バ身に入らない効果、推=条件が推定。</summary>
     public string Marks => Labels.GetMarks(Gain.Evaluation);
 
-    public string ToolTip => Skill.Description
+    public string ToolTip => (Owner is null ? "" : $"{Owner.Name} の{Form}\n")
+        + Skill.Description
         + Labels.GetDetail(Gain.Evaluation)
         + (ScenarioText.Length == 0 ? "" : $"\n取れるシナリオ {ScenarioText}");
 }

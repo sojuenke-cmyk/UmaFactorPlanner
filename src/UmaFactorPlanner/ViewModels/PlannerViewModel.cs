@@ -33,6 +33,7 @@ public sealed partial class PlannerViewModel : ObservableObject
     private readonly CharacterGainCalculator _characterGains;
     private readonly SupportChoices _supports;
     private readonly CharacterChoices _characters;
+    private readonly Dictionary<int, CharacterChoice> _inheritedOwners;
     private readonly ScenarioCatalog _scenarios;
     private readonly IDialogService _dialogs;
     private Dictionary<int, bool> _overrides = [];
@@ -61,6 +62,11 @@ public sealed partial class PlannerViewModel : ObservableObject
         _characterGains = characterGains;
         _supports = supports;
         _characters = characters;
+        _inheritedOwners = characters.All
+            .SelectMany(c => c.Card.UniqueSkillIds.Select(id => (Choice: c, skills.Get(id).InheritedSkillId)))
+            .Where(x => x.InheritedSkillId is not null)
+            .DistinctBy(x => x.InheritedSkillId)
+            .ToDictionary(x => x.InheritedSkillId!.Value, x => x.Choice);
         _scenarios = scenarios;
         _dialogs = dialogs;
         Condition = new(courses, events);
@@ -144,11 +150,15 @@ public sealed partial class PlannerViewModel : ObservableObject
     [ObservableProperty]
     public partial bool OnlyScenario { get; set; }
 
+    /// <summary>継承固有と、その進化だけを出すか。シナリオスキルとは、どちらかに当たるものを出す。</summary>
+    [ObservableProperty]
+    public partial bool OnlyInherited { get; set; }
+
     /// <summary>本育成で取得できるスキルも出すか。</summary>
     [ObservableProperty]
     public partial bool ShowObtainable { get; set; }
 
-    /// <summary>継承固有も出すか。</summary>
+    /// <summary>継承固有と、その進化も出すか。</summary>
     [ObservableProperty]
     public partial bool ShowInherited { get; set; }
 
@@ -445,6 +455,8 @@ public sealed partial class PlannerViewModel : ObservableObject
 
     partial void OnOnlyScenarioChanged(bool value) => Filter();
 
+    partial void OnOnlyInheritedChanged(bool value) => Filter();
+
     partial void OnShowObtainableChanged(bool value) => Filter();
 
     partial void OnShowInheritedChanged(bool value) => Filter();
@@ -521,7 +533,7 @@ public sealed partial class PlannerViewModel : ObservableObject
     {
         var evaluator = new SkillEvaluator(plan.CreateContext(_courses));
         return [.. _skills.Skills
-            .Where(s => s.Form is SkillForm.Common or SkillForm.Rare or SkillForm.InheritedUnique)
+            .Where(s => s.Form is SkillForm.Common or SkillForm.Rare || s.IsInherited)
             .AsParallel().AsOrdered().WithDegreeOfParallelism(Math.Max(1, Environment.ProcessorCount - 2))
             .Select(s => cancellationToken.IsCancellationRequested ? null : evaluator.Evaluate(s))
             .OfType<SkillEvaluation>()
@@ -677,6 +689,7 @@ public sealed partial class PlannerViewModel : ObservableObject
                 row = new(
                     gain, main, farm,
                     string.Join("、", _analyzer.FindScenarios(gain.Skill.Id).Select(s => s.Scenario.Name).Distinct()),
+                    _inheritedOwners.GetValueOrDefault(GetInheritedId(gain.Skill)),
                     OnToggled);
             }
 
@@ -688,6 +701,10 @@ public sealed partial class PlannerViewModel : ObservableObject
         Filter();
     }
 
+    /// <summary>継承固有の ID。その進化なら、進化元のもの。</summary>
+    private static int GetInheritedId(Skill skill) =>
+        skill.Form == SkillForm.InheritedEvolved ? skill.InheritedSkillId ?? skill.Id : skill.Id;
+
     private void Filter()
     {
         var text = SearchText.Trim();
@@ -695,15 +712,17 @@ public sealed partial class PlannerViewModel : ObservableObject
         SkillRowViewModel[] rows = [.. _rows.Where(r =>
             r.Skill.Form switch
             {
-                SkillForm.InheritedUnique => ShowInherited,
+                SkillForm.InheritedUnique or SkillForm.InheritedEvolved => ShowInherited || OnlyInherited,
                 SkillForm.Rare => ShowRare,
                 _ => r.CanTarget,
             }
             && (ShowObtainable || r.MainKind != AvailabilityKind.Certain || r.IsTarget || r.IsOverridden)
-            && (!OnlyScenario || r.Skill.IsScenario)
+            && ((!OnlyScenario && !OnlyInherited) || (OnlyScenario && r.Skill.IsScenario)
+                || (OnlyInherited && r.Skill.IsInherited))
             && (groups == SkillEffectGroups.None || (r.EffectGroups & groups) != 0)
             && (!HideUncertain || r.Gain.Evaluation.Assumptions.Count == 0)
-            && (text.Length == 0 || r.Name.Contains(text, StringComparison.OrdinalIgnoreCase)))];
+            && (text.Length == 0 || r.Name.Contains(text, StringComparison.OrdinalIgnoreCase)
+                || r.Owner?.Name.Contains(text, StringComparison.OrdinalIgnoreCase) == true))];
         if (!Rows.TrySync(rows, 80))
         {
             Rows = [.. rows];

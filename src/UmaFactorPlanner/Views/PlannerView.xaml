@@ -127,7 +127,7 @@
                     <Button Margin="8,0,0,0" Padding="8,0" Content="手の指定を戻す" ToolTip="手で付けたり外したりしたチェックを、すべて戻します" Command="{Binding ResetOverridesCommand}" />
                 </WrapPanel>
                 <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
-                    <TextBox Width="130" Margin="0,0,8,0" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" ToolTip="スキル名で絞り込み" />
+                    <TextBox Width="130" Margin="0,0,8,0" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" ToolTip="スキル名と、継承固有のウマ娘の名前で絞り込み" />
                     <ItemsControl ItemsSource="{Binding EffectGroups}" Margin="0,0,6,0" Focusable="False">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
@@ -141,15 +141,17 @@
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
-                    <ToggleButton Margin="0,0,8,0" Padding="4,1" VerticalAlignment="Center" Content="シナリオ" IsChecked="{Binding OnlyScenario}"
+                    <ToggleButton Margin="0,0,2,0" Padding="4,1" VerticalAlignment="Center" Content="シナリオ" IsChecked="{Binding OnlyScenario}"
                                   ToolTip="育成シナリオ独自のスキルだけにします。効果と重ねて絞り込めます" />
+                    <ToggleButton Margin="0,0,8,0" Padding="4,1" VerticalAlignment="Center" Content="継承固有" IsChecked="{Binding OnlyInherited}"
+                                  ToolTip="継承固有と、その進化だけにします。効果と重ねて絞り込めます。シナリオと両方押すと、どちらかに当たるものを出します" />
                     <CheckBox Margin="0,3,8,3" VerticalAlignment="Center" Content="本育成で取れるものも" IsChecked="{Binding ShowObtainable}" />
-                    <CheckBox Margin="0,3,8,3" VerticalAlignment="Center" Content="継承固有" IsChecked="{Binding ShowInherited}" />
-                    <CheckBox Margin="0,3,8,3" VerticalAlignment="Center" Content="レア" IsChecked="{Binding ShowRare}" />
+                    <CheckBox Margin="0,3,8,3" VerticalAlignment="Center" Content="継承固有も" IsChecked="{Binding ShowInherited}" />
+                    <CheckBox Margin="0,3,8,3" VerticalAlignment="Center" Content="レアも" IsChecked="{Binding ShowRare}" />
                     <CheckBox Margin="0,3" VerticalAlignment="Center" Content="展開に左右されるものを隠す" IsChecked="{Binding HideUncertain}" />
                 </WrapPanel>
                 <TextBlock DockPanel.Dock="Bottom" Foreground="Gray" FontSize="10.25pt" TextWrapping="Wrap" Margin="0,2,0,0"
-                           Text="印: ラ=区間のどこかで発動、展=順位など展開に左右される(満たす前提)、他=バ身に入らない効果、推=条件が推定。時間は 1000m あたりの秒数で、→ は続けて働く効果" />
+                           Text="印: ラ=区間のどこかで発動、展=順位など展開に左右される(満たす前提)、他=バ身に入らない効果、推=条件が推定。時間は 1000m あたりの秒数で、→ は続けて働く効果や条件。順位は、チャンミが 9 人、LOH が 12 人で発動できる順位(空欄は問わない、維持は保ち続ける必要がある)" />
                 <!-- スキルからの逆引き -->
                 <Border DockPanel.Dock="Bottom" Height="280" Margin="0,6,0,0" Padding="6,4" Background="#F7F7F7" CornerRadius="4"
                         Visibility="{Binding LookupSkill, Converter={StaticResource HideEmpty}}">
@@ -242,7 +244,28 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
-                        <DataGridTextColumn Header="スキル" Width="*" MinWidth="160" Binding="{Binding Name, Mode=OneWay}" IsReadOnly="True" />
+                        <DataGridTemplateColumn Header="スキル" Width="*" MinWidth="250" SortMemberPath="Name" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="2,0">
+                                        <!-- 継承固有の持ち主 -->
+                                        <Image DockPanel.Dock="Left" Width="36" Height="36" Margin="0,0,4,0" views:AsyncImage.Path="{Binding Owner.ImagePath}"
+                                               RenderOptions.BitmapScalingMode="HighQuality" Visibility="{Binding Owner, Converter={StaticResource HideEmpty}}" />
+                                        <StackPanel VerticalAlignment="Center">
+                                            <DockPanel>
+                                                <Border DockPanel.Dock="Left" Margin="0,0,4,0" Padding="4,0" CornerRadius="6" Background="#7A4FB0"
+                                                        Visibility="{Binding EvolvedMark, Converter={StaticResource HideEmpty}}">
+                                                    <TextBlock FontSize="9.5pt" FontWeight="Bold" Foreground="White" Text="{Binding EvolvedMark, Mode=OneWay}" />
+                                                </Border>
+                                                <TextBlock TextTrimming="CharacterEllipsis" Text="{Binding Name, Mode=OneWay}" />
+                                            </DockPanel>
+                                            <TextBlock FontSize="9.5pt" Foreground="Gray" TextTrimming="CharacterEllipsis" Text="{Binding Owner.Name, Mode=OneWay}"
+                                                       Visibility="{Binding Owner, Converter={StaticResource HideEmpty}}" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
                         <DataGridTextColumn Header="SP" MinWidth="44" Binding="{Binding SkillPoint, Mode=OneWay}" ElementStyle="{StaticResource Number}" IsReadOnly="True" />
                         <DataGridTextColumn Header="目標&#10;速度" MinWidth="50" SortMemberPath="TargetSpeed.Value" Binding="{Binding TargetSpeed.ValueText, Mode=OneWay}" ElementStyle="{StaticResource Number}" IsReadOnly="True" />
                         <DataGridTextColumn Header="目標&#10;時間" MinWidth="50" SortMemberPath="TargetSpeed.Duration" Binding="{Binding TargetSpeed.DurationText, Mode=OneWay}" ElementStyle="{StaticResource Number}" IsReadOnly="True" />
@@ -250,11 +273,13 @@
                         <DataGridTextColumn Header="現在&#10;時間" MinWidth="50" SortMemberPath="CurrentSpeed.Duration" Binding="{Binding CurrentSpeed.DurationText, Mode=OneWay}" ElementStyle="{StaticResource Number}" IsReadOnly="True" />
                         <DataGridTextColumn Header="加速&#10;量" MinWidth="50" SortMemberPath="Acceleration.Value" Binding="{Binding Acceleration.ValueText, Mode=OneWay}" ElementStyle="{StaticResource Number}" IsReadOnly="True" />
                         <DataGridTextColumn Header="加速&#10;時間" MinWidth="50" SortMemberPath="Acceleration.Duration" Binding="{Binding Acceleration.DurationText, Mode=OneWay}" ElementStyle="{StaticResource Number}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="チャンミ&#10;順位" MinWidth="76" SortMemberPath="ChampionsMeetingRank.SortKey" Binding="{Binding ChampionsMeetingRank.Text, Mode=OneWay}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="LOH&#10;順位" MinWidth="62" SortMemberPath="LeagueOfHeroesRank.SortKey" Binding="{Binding LeagueOfHeroesRank.Text, Mode=OneWay}" IsReadOnly="True" />
                         <DataGridTextColumn Header="SP&#10;効率" MinWidth="50" Binding="{Binding PerSkillPoint, Mode=OneWay, StringFormat=F2}" ElementStyle="{StaticResource Number}" IsReadOnly="True" />
                         <DataGridTextColumn Header="バ身" MinWidth="50" SortDirection="Descending" Binding="{Binding Average, Mode=OneWay, StringFormat=F2}" ElementStyle="{StaticResource Number}" IsReadOnly="True" />
                         <DataGridTextColumn Header="印" MinWidth="50" Binding="{Binding Marks, Mode=OneWay}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="本育成" Width="110" MinWidth="110" Binding="{Binding MainText, Mode=OneWay}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="因子周回" Width="110" MinWidth="110" Binding="{Binding FarmText, Mode=OneWay}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="本育成" Width="90" MinWidth="90" Binding="{Binding MainText, Mode=OneWay}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="因子周回" Width="90" MinWidth="90" Binding="{Binding FarmText, Mode=OneWay}" IsReadOnly="True" />
                     </DataGrid.Columns>
                 </DataGrid>
             </DockPanel>

@@ -25,6 +25,12 @@ public sealed record RaceContext
 public sealed record ActivationRange(
     ActivationZone Zone, bool IsRandom, IReadOnlyList<string> Assumptions, bool FollowsOther)
 {
+    /// <summary>コースで満たしうる前提条件。</summary>
+    public IReadOnlyList<IReadOnlyList<ConditionTerm>> Preconditions { get; init; } = [];
+
+    /// <summary>コースで満たしうる条件。</summary>
+    public IReadOnlyList<IReadOnlyList<ConditionTerm>> Conditions { get; init; } = [];
+
     public bool CanActivate => !Zone.IsEmpty;
 
     /// <summary>位置が 1 つに決まらないか。</summary>
@@ -57,7 +63,11 @@ public sealed class ActivationResolver(RaceContext context)
             zone,
             condition.IsRandom,
             [.. condition.Assumptions.Concat(precondition.Assumptions).Distinct()],
-            condition.FollowsOther);
+            condition.FollowsOther)
+        {
+            Preconditions = precondition.Conditions,
+            Conditions = condition.Conditions,
+        };
     }
 
     private ActivationRange Resolve(SkillCondition condition)
@@ -69,6 +79,7 @@ public sealed class ActivationResolver(RaceContext context)
         }
 
         var segments = new List<Segment>();
+        var groups = new List<IReadOnlyList<ConditionTerm>>();
         var assumptions = new HashSet<string>();
         bool random = false, follows = false;
         foreach (var group in condition.Groups)
@@ -98,12 +109,13 @@ public sealed class ActivationResolver(RaceContext context)
             }
 
             segments.AddRange(zone.Segments);
+            groups.Add(group);
             assumptions.UnionWith(groupAssumptions);
             random |= groupRandom;
             follows |= groupFollows;
         }
 
-        return new(ActivationZone.Of(Merge(segments)), random, [.. assumptions], follows);
+        return new(ActivationZone.Of(Merge(segments)), random, [.. assumptions], follows) { Conditions = groups };
     }
 
     private TermResult Evaluate(ConditionTerm term)

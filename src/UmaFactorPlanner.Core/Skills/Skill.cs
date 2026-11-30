@@ -173,6 +173,10 @@ public sealed record Skill
     [JsonIgnore]
     public bool IsScenario => Tags.Any(t => t is > 800 and < 900);
 
+    /// <summary>継承した固有か。その進化も含む。</summary>
+    [JsonIgnore]
+    public bool IsInherited => Form is SkillForm.InheritedUnique or SkillForm.InheritedEvolved;
+
     /// <summary>賢さによる発動判定の有無を表す値。</summary>
     public required int ActivateLot { get; init; }
 

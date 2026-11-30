@@ -657,6 +657,88 @@ public sealed class ViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task スキルを継承固有で絞り込む()
+    {
+        var planner = CreatePlanner(CreateStore(), 0);
+        planner.Condition.Course = Courses.Get("東京", Surface.Turf, 2400);
+        await planner.EvaluateAsync();
+        Assert.DoesNotContain(planner.Rows, r => r.Skill.IsInherited);
+
+        // 「継承固有も」にチェックしていなくても出る。
+        planner.OnlyInherited = true;
+        Assert.NotEmpty(planner.Rows);
+        Assert.All(planner.Rows, r => Assert.True(r.Skill.IsInherited));
+        var count = planner.Rows.Count;
+
+        // 効果と重ねる。
+        planner.EffectGroups.Single(o => o.Value == SkillEffectGroups.Acceleration).IsOn = true;
+        Assert.InRange(planner.Rows.Count, 1, count - 1);
+        Assert.All(planner.Rows, r => Assert.True(r.EffectGroups.HasFlag(SkillEffectGroups.Acceleration)));
+        planner.EffectGroups.Single(o => o.Value == SkillEffectGroups.Acceleration).IsOn = false;
+
+        // シナリオスキルとは、どちらかに当たるもの。
+        planner.OnlyScenario = true;
+        Assert.Contains(planner.Rows, r => r.Skill.IsScenario);
+        Assert.Equal(count, planner.Rows.Count(r => r.Skill.IsInherited));
+        planner.OnlyScenario = planner.OnlyInherited = false;
+        Assert.DoesNotContain(planner.Rows, r => r.Skill.IsInherited);
+    }
+
+    [Fact]
+    public async Task 継承固有の持ち主を出す()
+    {
+        var planner = CreatePlanner(CreateStore(), 0);
+        planner.Condition.Course = Courses.Get("東京", Surface.Turf, 2400);
+        planner.ShowInherited = true;
+        await planner.EvaluateAsync();
+
+        Assert.All(planner.Rows, r => Assert.Equal(r.Skill.IsInherited, r.Owner is not null));
+        var row = planner.Rows.Single(r => r.Name == "セイリオス");
+        Assert.Equal("シリウスシンボリ [Féroce]", row.Owner!.Name);
+        Assert.StartsWith("シリウスシンボリ [Féroce] の継承固有", row.ToolTip);
+
+        // 特別な固有を持つウマ娘も、カードから引く。
+        Assert.Equal(101401, planner.Rows.Single(r => r.Name == "プランチャ☆ガナドール").Owner!.Card.Id);
+
+        // 進化は、進化元と同じ名前で、印が付く。
+        var evolved = planner.Rows.Single(r => r is { EvolvedMark: "進化", Name: "光れ！弾けろ！超新星爆発！" });
+        var original = planner.Rows.Single(r => r.Name == evolved.Name && r.Skill.Form == SkillForm.InheritedUnique);
+        Assert.Equal(("光れ！弾けろ！超新星爆発！", "進化", ""), (evolved.Name, evolved.EvolvedMark, original.EvolvedMark));
+        Assert.Equal(original.Owner, evolved.Owner);
+        Assert.StartsWith("エピファネイア [Fate's Chosen Star] の継承固有の進化", evolved.ToolTip);
+        Assert.True(evolved.Average > original.Average);
+        Assert.False(evolved.CanTarget);
+
+        // ウマ娘の名前でも絞り込める。
+        planner.SearchText = "シリウスシンボリ";
+        Assert.NotEmpty(planner.Rows);
+        Assert.All(planner.Rows, r => Assert.Equal("シリウスシンボリ", r.Owner!.Card.CharacterName));
+    }
+
+    [Fact]
+    public async Task チャンミとLOHで発動できる順位を出す()
+    {
+        var planner = CreatePlanner(CreateStore(), 0);
+        planner.Condition.Course = Courses.Get("東京", Surface.Turf, 2400);
+        planner.Condition.Strategy = Strategy.LateSurger;
+        planner.ShowInherited = true;
+        await planner.EvaluateAsync();
+        (string, string) Ranks(string name)
+        {
+            var row = planner.Rows.Single(r => r.Name == name);
+            return (row.ChampionsMeetingRank.Text, row.LeagueOfHeroesRank.Text);
+        }
+
+        Assert.Equal(("1～5", "1～6"), Ranks("主導権"));
+        Assert.Equal(("4～9", "5～12"), Ranks("静寂を裂いて"));
+        Assert.Equal(("", ""), Ranks("コーナー巧者○"));
+
+        // 前提条件と条件のどちらにも順位がある。
+        Assert.Equal(("4～7→2～5", "5～10→2～6"), Ranks("不凋なるCattleya"));
+        Assert.Equal(("1～5維持", "1～6維持"), Ranks("ケ・ピアチェーヴォレ！"));
+    }
+
+    [Fact]
     public async Task 本育成のウマ娘を脚質と切れ族で絞り込む()
     {
         var planner = CreatePlanner(CreateStore(), 0);

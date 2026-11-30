@@ -26,6 +26,9 @@ public sealed record SkillEvaluation
     /// <summary>このコースで働くパターン。発動する順。</summary>
     public IReadOnlyList<SkillPattern> Patterns { get; init; } = [];
 
+    /// <summary>順位の条件。前提条件、条件の順に、働くパターンの順に並べる。</summary>
+    public IReadOnlyList<RankCondition> RankConditions { get; init; } = [];
+
     /// <summary>発動しうる区間(最初の効果)。</summary>
     public IReadOnlyList<Segment> Zone { get; init; } = [];
 
@@ -102,6 +105,7 @@ public sealed class SkillEvaluator
             Skill = skill,
             CanActivate = true,
             Patterns = [.. chain.Select(c => c.Pattern)],
+            RankConditions = [.. chain.SelectMany(c => new RankCondition[] { new(c.Range.Preconditions), new(c.Range.Conditions) })],
             Zone = chain[0].Range.Zone.Segments,
             IsRandom = chain[0].Range.IsRandom,
             Assumptions = [.. chain.SelectMany(c => c.Range.Assumptions).Distinct()],

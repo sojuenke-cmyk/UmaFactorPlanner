@@ -8,7 +8,7 @@
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
         Title="{Binding Title}" FontFamily="BIZ UDPGothic, Meiryo" FontSize="11pt"
-        Width="1720" Height="1000">
+        Width="1720" Height="1000" views:FitToScreen.IsEnabled="True">
     <DockPanel Margin="8">
         <DockPanel DockPanel.Dock="Bottom" DataContext="{Binding ImageUpdate}">
             <Button DockPanel.Dock="Right" Margin="8,0,0,0" Padding="12,4"
