@@ -198,7 +198,13 @@ public sealed partial class PlannerViewModel : ObservableObject
 
     /// <summary>逆引きしているスキル。無ければ null。</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(LookupDetail))]
     public partial Skill? LookupSkill { get; private set; }
+
+    /// <summary>逆引きしているスキルの説明と評価。一覧の説明と同じもの。無ければ空。</summary>
+    public string LookupDetail => LookupSkill is not { } skill ? ""
+        : _rowById.TryGetValue(skill.Id, out var row) ? row.ToolTip
+        : $"{skill.Description}\nこの条件では発動しません";
 
     /// <summary>逆引きの絞り込み。</summary>
     public SupportFilter LookupFilter { get; } = new();
@@ -699,6 +705,7 @@ public sealed partial class PlannerViewModel : ObservableObject
 
         _rows = rows;
         _rowById = rows.ToDictionary(r => r.Skill.Id);
+        OnPropertyChanged(nameof(LookupDetail));
         Filter();
     }
 

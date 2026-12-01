@@ -169,6 +169,8 @@ public sealed class ViewModelTests : IDisposable
         var row = planner.Rows.First(r => Cards.Supports.Any(c => c.HintSkillIds.Contains(r.Skill.Id)));
         planner.SelectedRow = row;
         Assert.Equal(row.Skill, planner.LookupSkill);
+        Assert.Equal(row.ToolTip, planner.LookupDetail);
+        Assert.Contains(row.Skill.Description, planner.LookupDetail);
         Assert.All(
             Cards.Supports.Where(c => c.HintSkillIds.Contains(row.Skill.Id)),
             c => Assert.Contains(planner.SkillSupports, s => s.Choice.Card == c && s.SourceText == "ヒント"));
@@ -197,6 +199,7 @@ public sealed class ViewModelTests : IDisposable
 
         planner.CloseLookupCommand.Execute(null);
         Assert.Null(planner.LookupSkill);
+        Assert.Empty(planner.LookupDetail);
         Assert.Empty(planner.SkillSupports);
     }
 

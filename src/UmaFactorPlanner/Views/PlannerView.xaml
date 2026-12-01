@@ -113,58 +113,72 @@
                                 <Run Text="{Binding LookupSkill.Name, Mode=OneWay}" /><Run Text=" を持つサポカ " /><Run Text="{Binding SkillSupports.Count, Mode=OneWay}" /><Run Text=" 枚" />
                             </TextBlock>
                         </DockPanel>
-                        <views:SupportFilterView DockPanel.Dock="Top" Margin="0,0,0,4" DataContext="{Binding LookupFilter}" />
-                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,4" Visibility="{Binding SkillScenarios.Count, Converter={StaticResource HideEmpty}}">
-                            <TextBlock Margin="0,0,6,0" VerticalAlignment="Center" Foreground="Gray" Text="取れるシナリオ" />
-                            <ItemsControl ItemsSource="{Binding SkillScenarios}" Focusable="False">
-                                <ItemsControl.ItemsPanel>
-                                    <ItemsPanelTemplate>
-                                        <WrapPanel />
-                                    </ItemsPanelTemplate>
-                                </ItemsControl.ItemsPanel>
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border Margin="0,0,4,0" Padding="6,0" CornerRadius="8" Background="#E2E8F5" ToolTip="{Binding ToolTip}">
-                                            <TextBlock Text="{Binding Name}" />
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </DockPanel>
-                        <ItemsControl Style="{StaticResource VirtualGrid}" ItemsSource="{Binding SkillSupports}">
-                            <ItemsControl.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <views:VirtualizingWrapPanel ItemWidth="94" ItemHeight="136" />
-                                </ItemsPanelTemplate>
-                            </ItemsControl.ItemsPanel>
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <Border Background="Transparent">
-                                        <Border.InputBindings>
-                                            <MouseBinding MouseAction="LeftDoubleClick" CommandParameter="{Binding Choice}"
-                                                          Command="{Binding DataContext.AddToFarmCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
-                                        </Border.InputBindings>
-                                        <Border.ToolTip>
-                                            <StackPanel>
-                                                <TextBlock Text="{Binding ToolTip}" />
-                                                <TextBlock Foreground="Gray" Text="ダブルクリックで因子周回に入れます" />
-                                            </StackPanel>
-                                        </Border.ToolTip>
-                                        <StackPanel>
-                                            <Grid>
-                                                <Image Height="84" views:AsyncImage.Path="{Binding Choice.ImagePath}" RenderOptions.BitmapScalingMode="HighQuality" />
-                                                <Border VerticalAlignment="Bottom" HorizontalAlignment="Center" Padding="6,0" CornerRadius="8" Background="#D02E8B30"
-                                                        Visibility="{Binding DeckText, Converter={StaticResource HideEmpty}}">
-                                                    <TextBlock FontSize="9.5pt" Foreground="White" Text="{Binding DeckText}" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="3*" />
+                                <ColumnDefinition Width="2*" />
+                            </Grid.ColumnDefinitions>
+                            <DockPanel>
+                                <views:SupportFilterView DockPanel.Dock="Top" Margin="0,0,0,4" DataContext="{Binding LookupFilter}" />
+                                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,4" Visibility="{Binding SkillScenarios.Count, Converter={StaticResource HideEmpty}}">
+                                    <TextBlock Margin="0,0,6,0" VerticalAlignment="Center" Foreground="Gray" Text="取れるシナリオ" />
+                                    <ItemsControl ItemsSource="{Binding SkillScenarios}" Focusable="False">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Margin="0,0,4,0" Padding="6,0" CornerRadius="8" Background="#E2E8F5" ToolTip="{Binding ToolTip}">
+                                                    <TextBlock Text="{Binding Name}" />
                                                 </Border>
-                                            </Grid>
-                                            <TextBlock FontSize="9.5pt" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Choice.Card.Name}" />
-                                            <TextBlock FontSize="9.5pt" HorizontalAlignment="Center" Foreground="Gray" TextTrimming="CharacterEllipsis" Text="{Binding SourceText}" />
-                                        </StackPanel>
-                                    </Border>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </DockPanel>
+                                <ItemsControl Style="{StaticResource VirtualGrid}" ItemsSource="{Binding SkillSupports}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <views:VirtualizingWrapPanel ItemWidth="94" ItemHeight="136" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="Transparent">
+                                                <Border.InputBindings>
+                                                    <MouseBinding MouseAction="LeftDoubleClick" CommandParameter="{Binding Choice}"
+                                                                  Command="{Binding DataContext.AddToFarmCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                                                </Border.InputBindings>
+                                                <Border.ToolTip>
+                                                    <StackPanel>
+                                                        <TextBlock Text="{Binding ToolTip}" />
+                                                        <TextBlock Foreground="Gray" Text="ダブルクリックで因子周回に入れます" />
+                                                    </StackPanel>
+                                                </Border.ToolTip>
+                                                <StackPanel>
+                                                    <Grid>
+                                                        <Image Height="84" views:AsyncImage.Path="{Binding Choice.ImagePath}" RenderOptions.BitmapScalingMode="HighQuality" />
+                                                        <Border VerticalAlignment="Bottom" HorizontalAlignment="Center" Padding="6,0" CornerRadius="8" Background="#D02E8B30"
+                                                                Visibility="{Binding DeckText, Converter={StaticResource HideEmpty}}">
+                                                            <TextBlock FontSize="9.5pt" Foreground="White" Text="{Binding DeckText}" />
+                                                        </Border>
+                                                    </Grid>
+                                                    <TextBlock FontSize="9.5pt" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Choice.Card.Name}" />
+                                                    <TextBlock FontSize="9.5pt" HorizontalAlignment="Center" Foreground="Gray" TextTrimming="CharacterEllipsis" Text="{Binding SourceText}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </DockPanel>
+                            <!-- スキルの説明と評価 -->
+                            <Border Grid.Column="1" Margin="8,0,0,0" Padding="8,4" Background="White" BorderBrush="#E4E4E4" BorderThickness="1" CornerRadius="4">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                                    <TextBlock TextWrapping="Wrap" Text="{Binding LookupDetail, Mode=OneWay}" />
+                                </ScrollViewer>
+                            </Border>
+                        </Grid>
                     </DockPanel>
                 </Border>
                 <DataGrid ItemsSource="{Binding Rows}" SelectedItem="{Binding SelectedRow}" SelectionMode="Single" IsReadOnly="True" AutoGenerateColumns="False" HeadersVisibility="Column" CanUserAddRows="False" CanUserDeleteRows="False"
