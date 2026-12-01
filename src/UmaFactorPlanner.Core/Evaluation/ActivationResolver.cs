@@ -40,6 +40,9 @@ public sealed record ActivationRange(
 /// <summary>コースで決まる条件を調べ、スキルが発動しうる区間を求める。</summary>
 public sealed class ActivationResolver(RaceContext context)
 {
+    /// <summary>全開スパートの条件の名前。</summary>
+    private const string FullSpeedTerm = "is_run_at_full_speed";
+
     private readonly RaceCourse _course = context.Course;
     private readonly Lazy<RaceResult> _baseline =
         new(() => RaceSimulator.Run(context.Profile, options: new() { TimeStep = 0.01, SampleInterval = 0.1 }));
@@ -63,12 +66,16 @@ public sealed class ActivationResolver(RaceContext context)
             zone,
             condition.IsRandom,
             [.. condition.Assumptions.Concat(precondition.Assumptions).Distinct()],
-            condition.FollowsOther)
+            condition.FollowsOther || precondition.FollowsOther)
         {
             Preconditions = precondition.Conditions,
             Conditions = condition.Conditions,
         };
     }
+
+    /// <summary>全開スパートが始まるのを待つか。始まるのは終盤の後なので、ほかのパターンが先に発動する。</summary>
+    internal static bool WaitsForFullSpeed(SkillPattern pattern) =>
+        pattern.ParsedCondition.Groups.Any(g => g.Any(t => t.Name == FullSpeedTerm));
 
     private ActivationRange Resolve(SkillCondition condition)
     {
@@ -194,6 +201,11 @@ public sealed class ActivationResolver(RaceContext context)
             "run_at_full_speed_random" => _baseline.Value.SpurtReachedPosition is { } reached
                 ? new([new(reached, course.Distance)], IsRandom: true)
                 : new([]),
+
+            // 全開スパートが始まったとき。スピードが足りなければ、始まらない。
+            FullSpeedTerm => profile.FullThrottleAcceleration > 0 && _baseline.Value.FullSpeedPosition is { } full
+                ? Flag([new(full, course.Distance)])
+                : Flag([]),
 
             // 同じスキルの別の効果に続くもの。順序は評価の側で扱う。
             "is_activate_other_skill_detail" => TermResult.Always,

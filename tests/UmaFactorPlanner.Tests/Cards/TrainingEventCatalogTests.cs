@@ -88,16 +88,18 @@ public class TrainingEventCatalogTests
     [Fact]
     public void 切れ者を取れるキャラの数()
     {
-        Assert.Equal(83, Catalog.GetFastLearners().Count());
+        Assert.Equal(85, Catalog.GetFastLearners().Count());
     }
 
     [Fact]
-    public void 覚醒Lv7の切れ者は覚醒Lv7のあるカードだけ()
+    public void 覚醒Lv7のあるカードは全員が覚醒Lv7で切れ者を取れる()
     {
-        var cards = CardCatalog.LoadDefault();
-        var events = Catalog.Cards.Where(c => c.FastLearner.Any(e => e.Section == TrainingEventSection.Awakening));
+        var awakened = CardCatalog.LoadDefault().Characters.Where(c => c.AwakeningSkills.Any(a => a.Level == 7)).ToArray();
+        var events = Catalog.Cards.Where(c => c.FastLearner.Any(e => e.Section == TrainingEventSection.Awakening)).ToArray();
 
-        Assert.All(events, c => Assert.Contains(cards.GetCharacter(c.CardId).AwakeningSkills, a => a.Level == 7));
+        Assert.NotEmpty(awakened);
+        Assert.Equal(awakened.Select(c => c.Id).Order(), events.Select(c => c.CardId).Order());
+        Assert.All(events, c => Assert.Equal(FastLearnerChance.Conditional, c.FastLearnerChance));
     }
 
     [Fact]

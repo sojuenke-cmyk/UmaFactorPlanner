@@ -74,6 +74,38 @@ public class SkillEvaluatorTests
     }
 
     [Fact]
+    public void 前提条件で別の効果に続くものも続けて発動する()
+    {
+        // 暮れに刻む誉れ。中山芝 2500m で能力が上がり、その後に加速する。
+        var course = Courses.Get("中山", Surface.Turf, 2500);
+        var profile = RunnerProfile.Create(
+            new() { Stats = new(1600, 1200, 1200, 1200, 1200), Strategy = Strategy.EndCloser }, course, GroundCondition.Firm);
+        var placement = SkillPlacement.Create(Skills.Get(111901121), new(new() { Profile = profile }))!;
+
+        Assert.Equal(2, placement.Links.Count);
+        Assert.Equal(60, placement.Passives.Power);
+        Assert.Equal(course.FinalStart, placement.GetPositions(_ => 0)[1], 6);
+    }
+
+    [Theory]
+    [InlineData(1600, 1)]
+    [InlineData(2200, 2)]
+    public void 全開スパートはスピードが足りるときだけ発動しうる(double speed, int count)
+    {
+        var course = Courses.Get("中山", Surface.Turf, 1600);
+        var profile = RunnerProfile.Create(
+            new() { Stats = new(speed, 1200, 1200, 1200, 1200), Strategy = Strategy.EndCloser }, course, GroundCondition.Firm);
+        var resolver = new ActivationResolver(new() { Profile = profile });
+        var skill = Skills.Get(112102111);
+
+        Assert.Equal(count, skill.Patterns.Count(p => resolver.Resolve(p).CanActivate));
+
+        // どちらか一方だけが発動する。終盤のどこかでの加速の方が先になる。
+        var link = Assert.Single(SkillPlacement.Create(skill, resolver)!.Links);
+        Assert.Equal("phase_random==2", link.Pattern.Condition);
+    }
+
+    [Fact]
     public void 直線だけのコースではコーナーの条件を満たさない()
     {
         var resolver = new ActivationResolver(CreateContext(Courses.Get("新潟", Surface.Turf, 1000)));

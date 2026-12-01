@@ -110,7 +110,7 @@ public sealed class CharacterGainTests
         Assert.All(front.Values, gains => Assert.Equal(gains.OrderByDescending(g => g.Total), gains));
 
         // 全員に固有と進化がある。
-        Assert.Equal(641, front.Values.SelectMany(g => g[0].Groups).SelectMany(g => g.All).Count(s => s.Skill.Form == SkillForm.Evolved));
+        Assert.Equal(647, front.Values.SelectMany(g => g[0].Groups).SelectMany(g => g.All).Count(s => s.Skill.Form == SkillForm.Evolved));
         Assert.All(front.Values, g => Assert.Single(g[0].Groups, x => x.Adopted.Skill.Form == SkillForm.Unique));
     }
 }

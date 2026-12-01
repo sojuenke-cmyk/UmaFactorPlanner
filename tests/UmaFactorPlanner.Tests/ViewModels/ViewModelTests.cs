@@ -774,7 +774,7 @@ public sealed class ViewModelTests : IDisposable
         picker.OnlyFastLearner = true;
         Assert.All(picker.Items, i => Assert.True(i.Choice.IsFastLearner));
         late.IsOn = end.IsOn = false;
-        Assert.Equal(83, picker.Items.Count);
+        Assert.Equal(85, picker.Items.Count);
         picker.OnlyFastLearner = false;
         Assert.Equal(Cards.Characters.Count, picker.Items.Count);
         Assert.Equal(both.Gain.Text, picker.Detail!.Gain!.Text);
@@ -784,7 +784,7 @@ public sealed class ViewModelTests : IDisposable
     public void 本育成のウマ娘が切れ族か分かる()
     {
         var picker = new CharacterPickerViewModel(Characters, hasGain: true);
-        Assert.Equal(83, picker.Items.Count(i => i.FastLearnerMark.Length > 0));
+        Assert.Equal(85, picker.Items.Count(i => i.FastLearnerMark.Length > 0));
         Assert.Equal(4, picker.Items.Count(i => i.FastLearnerMark == "切れ レース後"));
 
         // 覚醒 Lv7 のイベントで取れる。

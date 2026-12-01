@@ -35,7 +35,7 @@ public sealed class SkillPlacement
     public static SkillPlacement? Create(Skill skill, ActivationResolver resolver)
     {
         var links = new List<SkillLink>();
-        foreach (var pattern in skill.Patterns)
+        foreach (var pattern in skill.Patterns.OrderBy(ActivationResolver.WaitsForFullSpeed))
         {
             var range = resolver.Resolve(pattern);
             if (range.CanActivate && range.FollowsOther == links.Count > 0)

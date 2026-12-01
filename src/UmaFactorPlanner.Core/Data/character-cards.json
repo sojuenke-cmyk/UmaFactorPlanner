@@ -5260,6 +5260,14 @@
       {
         "level": 5,
         "skillId": 200711
+      },
+      {
+        "level": 6,
+        "skillId": 204262
+      },
+      {
+        "level": 7,
+        "skillId": 202391
       }
     ]
   },
@@ -18688,6 +18696,82 @@
     ]
   },
   {
+    "id": 111102,
+    "characterId": 1111,
+    "characterName": "エアメサイア",
+    "title": "[ソアー・ウィズ・ドリームズ]",
+    "commonName": "クリメサイア",
+    "dressId": 111146,
+    "rarity": 3,
+    "publishedAt": "2026-11-30T03:00:00.000Z",
+    "limited": false,
+    "growth": {
+      "speed": 0,
+      "stamina": 8,
+      "power": 0,
+      "guts": 8,
+      "wisdom": 14
+    },
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "short": "C",
+      "mile": "B",
+      "middle": "A",
+      "long": "G",
+      "runner": "G",
+      "leader": "B",
+      "betweener": "A",
+      "chaser": "E"
+    },
+    "baseStats": [
+      {
+        "star": 3,
+        "speed": 96,
+        "stamina": 78,
+        "power": 99,
+        "guts": 78,
+        "wisdom": 99
+      },
+      {
+        "star": 4,
+        "speed": 107,
+        "stamina": 87,
+        "power": 110,
+        "guts": 87,
+        "wisdom": 109
+      },
+      {
+        "star": 5,
+        "speed": 118,
+        "stamina": 95,
+        "power": 121,
+        "guts": 95,
+        "wisdom": 121
+      }
+    ],
+    "uniqueSkillIds": [111111],
+    "initialSkillIds": [204943, 204922, 203812],
+    "awakeningSkills": [
+      {
+        "level": 2,
+        "skillId": 201702
+      },
+      {
+        "level": 3,
+        "skillId": 204921
+      },
+      {
+        "level": 4,
+        "skillId": 202092
+      },
+      {
+        "level": 5,
+        "skillId": 204941
+      }
+    ]
+  },
+  {
     "id": 111201,
     "characterId": 1112,
     "characterName": "デアリングハート",
@@ -19668,6 +19752,82 @@
       {
         "level": 4,
         "skillId": 202932
+      },
+      {
+        "level": 5,
+        "skillId": 202401
+      }
+    ]
+  },
+  {
+    "id": 112102,
+    "characterId": 1121,
+    "characterName": "デュランダル",
+    "title": "[Décoration sacrée]",
+    "commonName": "クリデュラン",
+    "dressId": 112146,
+    "rarity": 3,
+    "publishedAt": "2026-11-30T03:00:00.000Z",
+    "limited": false,
+    "growth": {
+      "speed": 10,
+      "stamina": 0,
+      "power": 10,
+      "guts": 10,
+      "wisdom": 0
+    },
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "short": "A",
+      "mile": "A",
+      "middle": "F",
+      "long": "G",
+      "runner": "G",
+      "leader": "G",
+      "betweener": "C",
+      "chaser": "A"
+    },
+    "baseStats": [
+      {
+        "star": 3,
+        "speed": 94,
+        "stamina": 76,
+        "power": 102,
+        "guts": 97,
+        "wisdom": 81
+      },
+      {
+        "star": 4,
+        "speed": 105,
+        "stamina": 85,
+        "power": 113,
+        "guts": 107,
+        "wisdom": 90
+      },
+      {
+        "star": 5,
+        "speed": 115,
+        "stamina": 93,
+        "power": 124,
+        "guts": 118,
+        "wisdom": 100
+      }
+    ],
+    "uniqueSkillIds": [111211],
+    "initialSkillIds": [200652, 203942, 202402],
+    "awakeningSkills": [
+      {
+        "level": 2,
+        "skillId": 202902
+      },
+      {
+        "level": 3,
+        "skillId": 200651
+      },
+      {
+        "level": 4,
+        "skillId": 204802
       },
       {
         "level": 5,

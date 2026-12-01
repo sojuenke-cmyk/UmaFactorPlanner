@@ -74,7 +74,7 @@
         "event": "",
         "choice": "覚醒 Lv7",
         "isChance": false,
-        "detail": "覚醒 Lv7 で起きる専用イベント。イベント名は未確認",
+        "detail": "覚醒 Lv7 で起きるランダムイベント。イベント名は未確認",
         "sources": ["Kamigame"]
       }
     ]
@@ -305,7 +305,7 @@
         "event": "",
         "choice": "覚醒 Lv7",
         "isChance": false,
-        "detail": "覚醒 Lv7 で起きる専用イベント。イベント名は未確認",
+        "detail": "覚醒 Lv7 で起きるランダムイベント。イベント名は未確認",
         "sources": ["Kamigame"]
       }
     ]
@@ -424,7 +424,7 @@
         "event": "",
         "choice": "覚醒 Lv7",
         "isChance": false,
-        "detail": "覚醒 Lv7 で起きる専用イベント。イベント名は未確認",
+        "detail": "覚醒 Lv7 で起きるランダムイベント。イベント名は未確認",
         "sources": ["Kamigame"]
       }
     ]
@@ -2062,7 +2062,7 @@
         "event": "",
         "choice": "覚醒 Lv7",
         "isChance": false,
-        "detail": "覚醒 Lv7 で起きる専用イベント。イベント名は未確認",
+        "detail": "覚醒 Lv7 で起きるランダムイベント。イベント名は未確認",
         "sources": ["Kamigame"]
       }
     ]
@@ -2196,7 +2196,7 @@
         "event": "",
         "choice": "覚醒 Lv7",
         "isChance": false,
-        "detail": "覚醒 Lv7 で起きる専用イベント。イベント名は未確認",
+        "detail": "覚醒 Lv7 で起きるランダムイベント。イベント名は未確認",
         "sources": ["Kamigame"]
       }
     ]
@@ -4429,7 +4429,16 @@
         "detail": "目標達成ボーナス 根性＋25（レスボ対象）\n直線加速Lv2"
       }
     ],
-    "fastLearner": []
+    "fastLearner": [
+      {
+        "section": "Awakening",
+        "event": "",
+        "choice": "覚醒 Lv7",
+        "isChance": false,
+        "detail": "覚醒 Lv7 で起きるランダムイベント。イベント名は未確認",
+        "sources": ["User"]
+      }
+    ]
   },
   {
     "cardId": 102602,
@@ -8546,7 +8555,7 @@
         "event": "",
         "choice": "覚醒 Lv7",
         "isChance": false,
-        "detail": "覚醒 Lv7 で起きる専用イベント。イベント名は未確認",
+        "detail": "覚醒 Lv7 で起きるランダムイベント。イベント名は未確認",
         "sources": ["Kamigame"]
       }
     ]
@@ -17010,6 +17019,69 @@
     "fastLearner": []
   },
   {
+    "cardId": 111102,
+    "status": "Filled",
+    "skills": [
+      {
+        "section": "Random",
+        "event": "神様！仏様！メサイア神☆",
+        "choice": "スキルだけでも知っておきたいな！",
+        "skillId": 202082,
+        "hintLevel": 1,
+        "detail": "ワンチャンスLv1"
+      },
+      {
+        "section": "GoalRace",
+        "event": "秋華賞の後に・救済、それから",
+        "choice": "秋華賞で1着",
+        "skillId": 201382,
+        "hintLevel": 1,
+        "detail": "通常のGⅠ目標レース報酬＋差し直線Lv1"
+      },
+      {
+        "section": "OtherRace",
+        "event": "NHKマイルCの後に・畏怖",
+        "choice": "NHKマイルC勝利",
+        "skillId": 202622,
+        "hintLevel": 3,
+        "detail": "体力-15 スピード+10 パワー+10 根性+10 スキルPt+75 進出開始Lv3（レスボ対象）"
+      },
+      {
+        "section": "Special",
+        "event": "それが糸だった（シニア級12月後半・行動終了後）",
+        "choice": "トリプルティアラ達成？",
+        "skillId": 202452,
+        "hintLevel": 2,
+        "detail": "スピード+15 キレる脚Lv2（レスボ対象）"
+      },
+      {
+        "section": "Outfit",
+        "event": "メリー・突き抜け・クリスマス",
+        "choice": "上",
+        "skillId": 204052,
+        "hintLevel": 1,
+        "detail": "灯を胸にLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "メリー・突き抜け・クリスマス",
+        "choice": "下",
+        "skillId": 204052,
+        "hintLevel": 1,
+        "detail": "灯を胸にLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "名コンビ？のクリスマス",
+        "choice": "下",
+        "skillId": 204042,
+        "hintLevel": 1,
+        "detail": "華麗な足取りLv1"
+      }
+    ],
+    "fastLearner": []
+  },
+  {
     "cardId": 111201,
     "status": "Filled",
     "skills": [
@@ -17935,6 +18007,86 @@
         "isChance": false,
         "detail": "成功：「切れ者」獲得",
         "sources": ["Wiki", "Kamigame"]
+      }
+    ]
+  },
+  {
+    "cardId": 112102,
+    "status": "Filled",
+    "skills": [
+      {
+        "section": "Random",
+        "event": "料理はトータル！",
+        "choice": "すごいの作ったな……新境地が開けそうだ",
+        "skillId": 200632,
+        "hintLevel": 1,
+        "detail": "仕掛け抜群Lv1"
+      },
+      {
+        "section": "Random",
+        "event": "騎士デュランダル卿の詩",
+        "choice": "『この一撃に全てをかける！』",
+        "skillId": 200642,
+        "hintLevel": 2,
+        "detail": "直線一気Lv2"
+      },
+      {
+        "section": "GoalRace",
+        "event": "マイルCSの後に・永遠を護る剣",
+        "choice": "マイルCS(シニア級)で勝利",
+        "skillId": 202882,
+        "hintLevel": 1,
+        "detail": "目標レース報酬 たぎる血潮Lv1"
+      },
+      {
+        "section": "Special",
+        "event": "穢れなき聖騎士（シニア級12月後半・行動終了後）",
+        "choice": "安田記念、スプリンターズS、マイルCSをクラシック級・シニア級で連覇",
+        "skillId": 202492,
+        "hintLevel": 1,
+        "detail": "スピード+20 パワー+20 切れ味Lv1 追込直線Lv1"
+      },
+      {
+        "section": "Special",
+        "event": "穢れなき聖騎士（シニア級12月後半・行動終了後）",
+        "choice": "安田記念、スプリンターズS、マイルCSをクラシック級・シニア級で連覇",
+        "skillId": 201452,
+        "hintLevel": 1,
+        "detail": "スピード+20 パワー+20 切れ味Lv1 追込直線Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "幸福に満ちし円卓",
+        "choice": "上",
+        "skillId": 202922,
+        "hintLevel": 1,
+        "detail": "惜しみなしLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "幸福に満ちし円卓",
+        "choice": "下",
+        "skillId": 202922,
+        "hintLevel": 1,
+        "detail": "惜しみなしLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "白銀のクリスマスナイト",
+        "choice": "上",
+        "skillId": 203042,
+        "hintLevel": 1,
+        "detail": "胸の高鳴りLv1"
+      }
+    ],
+    "fastLearner": [
+      {
+        "section": "Random",
+        "event": "騎士デュランダル卿の詩",
+        "choice": "『究極最強無敵の超斬撃』",
+        "isChance": false,
+        "detail": "成功：「切れ者」獲得",
+        "sources": ["Kamigame"]
       }
     ]
   },

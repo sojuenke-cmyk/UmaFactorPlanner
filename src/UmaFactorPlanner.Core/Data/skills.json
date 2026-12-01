@@ -1937,7 +1937,7 @@
     "id": 100261,
     "name": "G00 1st.F∞;",
     "kana": "ゴー ファースト フォーエバー",
-    "description": "出遅れていない場合最終直線で\n3番手以内だと速度が上がる\n先団をキープしていた場合は\nすごく上がる",
+    "description": "最終直線で3番手以内だと速度が上がる\n前方をキープしていた場合は\nすごく上がる",
     "kind": "Unique",
     "rarity": 5,
     "groupId": 10026,
@@ -1956,7 +1956,7 @@
     "patterns": [
       {
         "precondition": "",
-        "condition": "is_badstart==0&order<=3&is_last_straight==1&order_rate_in20_continue==1",
+        "condition": "order<=3&is_last_straight==1&order_rate_in50_continue==1",
         "duration": 50000,
         "cooldown": 5000000,
         "effects": [
@@ -1970,7 +1970,7 @@
       },
       {
         "precondition": "",
-        "condition": "is_badstart==0&order<=3&is_last_straight==1",
+        "condition": "order<=3&is_last_straight==1",
         "duration": 50000,
         "cooldown": 5000000,
         "effects": [
@@ -11913,6 +11913,57 @@
     ]
   },
   {
+    "id": 111111,
+    "name": "夜空結ぶribbon",
+    "kana": "ヨゾラムスブリボン",
+    "description": "中盤に追い抜かれて中団以降にいると\nレース後半にわずかに前に出続ける\n中距離ならその後終盤以降に\n追い抜くと短い間すごく前に出る",
+    "kind": "Unique",
+    "rarity": 5,
+    "groupId": 11111,
+    "groupRate": 1,
+    "gradeValue": 340,
+    "category": 5,
+    "tags": [403],
+    "activateLot": 0,
+    "iconId": 20013,
+    "needSkillPoint": null,
+    "characterCardId": 111102,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "inheritedSkillId": 911111,
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "phase==1&change_order_onetime>0&order_rate>=40",
+        "condition": "distance_rate>=50",
+        "duration": 60000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
+            "value": 1500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      },
+      {
+        "precondition": "",
+        "condition": "is_activate_other_skill_detail==1&distance_type==3&change_order_up_end_after>=1",
+        "duration": 30000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
+            "value": 4500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": 111131,
     "name": "渚のヴィーナスタイム♡",
     "kana": "ナギサノヴィーナスタイム♡",
@@ -12064,6 +12115,63 @@
           {
             "type": 27,
             "value": 3500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 111211,
+    "name": "届くは天使のオベーション",
+    "kana": "トドクハテンシノオベーション",
+    "description": "レース後半に中団以降だと短い間\n前に出る、短距離かマイルレースなら\nその後追い抜こうとすると持久力を少し\n使って短い間前に出る＜追込・芝＞",
+    "kind": "Unique",
+    "rarity": 5,
+    "groupId": 11121,
+    "groupRate": 1,
+    "gradeValue": 340,
+    "category": 5,
+    "tags": [104, 403, 501],
+    "activateLot": 0,
+    "iconId": 20013,
+    "needSkillPoint": null,
+    "characterCardId": 112102,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "inheritedSkillId": 911211,
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "running_style==4&distance_rate>=50&order_rate>=40&ground_type==1",
+        "duration": 30000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
+            "value": 3500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      },
+      {
+        "precondition": "",
+        "condition": "is_activate_other_skill_detail==1&is_overtake==1&distance_type==1@is_activate_other_skill_detail==1&is_overtake==1&distance_type==2",
+        "duration": 30000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
+            "value": 3500,
+            "target": 1,
+            "targetValue": 0
+          },
+          {
+            "type": 9,
+            "value": -200,
             "target": 1,
             "targetValue": 0
           }
@@ -17627,8 +17735,8 @@
     "needSkillPoint": 180,
     "characterCardIds": [100601, 101802, 102902, 106103, 106901, 107201, 107801],
     "supportCardIds": [
-      10005, 10047, 10078, 10086, 10118, 10123, 20019, 20026, 20048, 20060, 20084, 20089, 30024, 30054, 30097, 30126,
-      30179, 30205, 30216, 30284
+      10005, 10047, 10078, 10086, 10118, 10123, 10150, 20019, 20026, 20048, 20060, 20084, 20089, 30024, 30054, 30097,
+      30126, 30179, 30205, 30216, 30284, 30327
     ],
     "conditionSource": "Master",
     "patterns": [
@@ -19800,7 +19908,7 @@
     "activateLot": 1,
     "iconId": 20042,
     "needSkillPoint": 160,
-    "characterCardIds": [103802, 104101, 105302],
+    "characterCardIds": [103802, 104101, 105302, 112102],
     "supportCardIds": [],
     "conditionSource": "Master",
     "patterns": [
@@ -19835,10 +19943,10 @@
     "activateLot": 1,
     "iconId": 20041,
     "needSkillPoint": 160,
-    "characterCardIds": [103802, 104101, 105101, 105201, 105302, 105401],
+    "characterCardIds": [103802, 104101, 105101, 105201, 105302, 105401, 112102],
     "supportCardIds": [
-      10018, 10061, 10073, 10135, 20029, 20042, 20044, 20060, 20090, 30015, 30068, 30083, 30095, 30132, 30149, 30170,
-      30195, 30236, 30237, 30267, 30315
+      10018, 10061, 10073, 10135, 10150, 20029, 20042, 20044, 20060, 20090, 30015, 30068, 30083, 30095, 30132, 30149,
+      30170, 30195, 30236, 30237, 30267, 30315, 30327
     ],
     "conditionSource": "Master",
     "patterns": [
@@ -21483,8 +21591,8 @@
     "needSkillPoint": 100,
     "characterCardIds": [104102, 104201, 112001],
     "supportCardIds": [
-      10018, 10061, 10073, 10087, 10135, 20029, 20042, 20044, 20055, 30015, 30068, 30083, 30149, 30170, 30195, 30236,
-      30237, 30267, 30270, 30296, 30315
+      10018, 10061, 10073, 10087, 10135, 10150, 20029, 20042, 20044, 20055, 30015, 30068, 30083, 30149, 30170, 30195,
+      30236, 30237, 30267, 30270, 30296, 30315, 30327
     ],
     "conditionSource": "Master",
     "patterns": [
@@ -21768,7 +21876,7 @@
     "iconId": 20041,
     "needSkillPoint": 160,
     "characterCardIds": [104101, 109301],
-    "supportCardIds": [10018, 10064, 10080, 20042, 20051, 20060, 30015, 30040, 30083, 30130, 30133, 30184, 30195],
+    "supportCardIds": [10018, 10064, 10080, 10150, 20042, 20051, 20060, 30015, 30040, 30083, 30130, 30133, 30184, 30195, 30327],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -23258,7 +23366,7 @@
     "characterCardIds": [100103, 100902, 102303, 103002, 103003, 104503, 104701, 106402, 106801, 107701],
     "supportCardIds": [
       10031, 10072, 10077, 10082, 10105, 10131, 20008, 20058, 30044, 30069, 30075, 30086, 30105, 30110, 30118, 30123,
-      30131, 30139, 30152, 30154, 30157, 30193, 30244, 30261, 30281, 30286, 30302
+      30131, 30139, 30152, 30154, 30157, 30193, 30244, 30261, 30281, 30286, 30302, 30326
     ],
     "conditionSource": "Master",
     "patterns": [
@@ -23366,7 +23474,7 @@
     "characterCardIds": [100103, 100902, 101301, 107602],
     "supportCardIds": [
       10010, 10012, 10055, 10085, 10105, 10139, 20054, 20058, 20097, 30028, 30110, 30125, 30129, 30139, 30152, 30154,
-      30193, 30220, 30226, 30260, 30278, 30279, 30302
+      30193, 30220, 30226, 30260, 30278, 30279, 30302, 30326
     ],
     "conditionSource": "Master",
     "patterns": [
@@ -24412,7 +24520,7 @@
     "characterCardIds": [100303, 101401, 101502, 101702, 102302, 102802, 104101, 104702, 107301, 109301, 110901, 113301],
     "supportCardIds": [
       10011, 10012, 10070, 10080, 10105, 10116, 10146, 20033, 20035, 20043, 20051, 30007, 30084, 30102, 30109, 30113,
-      30130, 30146, 30151, 30172, 30193, 30196, 30209, 30224, 30231, 30232, 30254, 30275, 30311, 30319
+      30130, 30146, 30151, 30172, 30193, 30196, 30209, 30224, 30231, 30232, 30254, 30275, 30311, 30319, 30325
     ],
     "conditionSource": "Master",
     "patterns": [
@@ -24523,7 +24631,7 @@
     ],
     "supportCardIds": [
       10041, 10069, 10129, 10146, 20027, 20034, 30018, 30082, 30093, 30100, 30101, 30109, 30111, 30119, 30146, 30159,
-      30161, 30219, 30224, 30234, 30259, 30275, 30299, 30311, 30319
+      30161, 30219, 30224, 30234, 30259, 30275, 30299, 30311, 30319, 30325
     ],
     "conditionSource": "Master",
     "patterns": [
@@ -27332,7 +27440,7 @@
     "iconId": 20021,
     "needSkillPoint": 180,
     "characterCardIds": [104002, 106202, 106701, 108301],
-    "supportCardIds": [10099, 20068, 20069, 30088, 30091, 30099, 30106, 30124, 30177, 30239, 30244, 30273, 30281],
+    "supportCardIds": [10099, 20068, 20069, 30088, 30091, 30099, 30106, 30124, 30177, 30239, 30244, 30273, 30281, 30326],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -27401,7 +27509,10 @@
     "activateLot": 1,
     "iconId": 20011,
     "needSkillPoint": 160,
-    "characterCardIds": [103202, 103502, 104801, 104901, 105501, 106301, 107001, 107101, 108302, 109601, 110501, 111001, 111002, 113601],
+    "characterCardIds": [
+      103202, 103502, 104801, 104901, 105501, 106301, 107001, 107101, 108302, 109601, 110501, 111001, 111002, 111102,
+      113601
+    ],
     "supportCardIds": [
       10067, 10077, 10088, 10106, 10108, 10115, 20077, 20083, 30043, 30085, 30086, 30090, 30108, 30127, 30131, 30134,
       30136, 30146, 30175, 30198, 30209, 30217, 30258, 30282, 30287, 30308
@@ -28181,7 +28292,7 @@
     "activateLot": 1,
     "iconId": 20011,
     "needSkillPoint": 160,
-    "characterCardIds": [101703, 106902, 107201, 108302, 109402, 109601],
+    "characterCardIds": [101703, 106902, 107201, 108302, 109402, 109601, 111102],
     "supportCardIds": [
       10081, 10108, 10115, 10117, 20052, 20074, 20077, 20083, 20094, 30037, 30127, 30136, 30176, 30179, 30200, 30217,
       30282, 30300, 30306
@@ -30612,7 +30723,7 @@
     "activateLot": 1,
     "iconId": 20012,
     "needSkillPoint": 180,
-    "characterCardIds": [106601, 110702],
+    "characterCardIds": [102601, 106601, 110702],
     "supportCardIds": [],
     "conditionSource": "Master",
     "patterns": [
@@ -30694,7 +30805,7 @@
     "activateLot": 1,
     "iconId": 20042,
     "needSkillPoint": 180,
-    "characterCardIds": [108501, 108502, 112101],
+    "characterCardIds": [108501, 108502, 112101, 112102],
     "supportCardIds": [],
     "conditionSource": "Master",
     "patterns": [
@@ -30729,7 +30840,7 @@
     "activateLot": 1,
     "iconId": 20041,
     "needSkillPoint": 180,
-    "characterCardIds": [108501, 108502, 112101, 113101],
+    "characterCardIds": [108501, 108502, 112101, 112102, 113101],
     "supportCardIds": [10136, 20090, 30132, 30153, 30174, 30202, 30229, 30236, 30253, 30268, 30270, 30285, 30301, 30315],
     "conditionSource": "Master",
     "patterns": [
@@ -30876,7 +30987,7 @@
     "iconId": 20041,
     "needSkillPoint": 180,
     "characterCardIds": [105501, 106702, 108301],
-    "supportCardIds": [10082, 10085, 20058, 20080, 30118, 30125, 30131, 30157, 30244, 30281],
+    "supportCardIds": [10082, 10085, 20058, 20080, 30118, 30125, 30131, 30157, 30244, 30281, 30326],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -31960,7 +32071,7 @@
     "iconId": 20011,
     "needSkillPoint": 160,
     "characterCardIds": [102502, 107403, 108301],
-    "supportCardIds": [10107, 30152, 30157, 30199, 30244, 30247, 30278, 30302],
+    "supportCardIds": [10107, 30152, 30157, 30199, 30244, 30247, 30278, 30302, 30326],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -32147,7 +32258,7 @@
     "iconId": 20011,
     "needSkillPoint": 160,
     "characterCardIds": [107403, 107601],
-    "supportCardIds": [10107, 30142, 30157, 30199, 30228, 30244, 30281],
+    "supportCardIds": [10107, 30142, 30157, 30199, 30228, 30244, 30281, 30326],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -33547,7 +33658,10 @@
     "iconId": 20011,
     "needSkillPoint": 160,
     "characterCardIds": [],
-    "supportCardIds": [10098, 10108, 10143, 20036, 20073, 20075, 20077, 20078, 20101, 30173, 30191, 30220, 30291, 30299, 30303],
+    "supportCardIds": [
+      10098, 10108, 10143, 10150, 20036, 20073, 20075, 20077, 20078, 20101, 30173, 30191, 30220, 30291, 30299, 30303,
+      30327
+    ],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -33617,7 +33731,7 @@
     "iconId": 20011,
     "needSkillPoint": 160,
     "characterCardIds": [110901, 112401],
-    "supportCardIds": [10098, 10111, 20082, 30173, 30184, 30195, 30206, 30208, 30227, 30233, 30294, 30298],
+    "supportCardIds": [10098, 10111, 10150, 20082, 30173, 30184, 30195, 30206, 30208, 30227, 30233, 30294, 30298, 30327],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -34350,7 +34464,7 @@
     "activateLot": 1,
     "iconId": 20011,
     "needSkillPoint": 180,
-    "characterCardIds": [105003, 111701],
+    "characterCardIds": [105003, 111701, 112102],
     "supportCardIds": [10119, 30201, 30246, 30280],
     "conditionSource": "Master",
     "patterns": [
@@ -35116,7 +35230,7 @@
     "iconId": 20011,
     "needSkillPoint": 140,
     "characterCardIds": [],
-    "supportCardIds": [20090, 20100, 30236, 30237, 30296, 30315],
+    "supportCardIds": [10150, 20090, 20100, 30236, 30237, 30296, 30315, 30327],
     "conditionSource": "Matched",
     "patterns": [
       {
@@ -35256,7 +35370,7 @@
     "iconId": 20011,
     "needSkillPoint": 180,
     "characterCardIds": [102203, 110902],
-    "supportCardIds": [10135, 20101, 30208, 30234, 30235, 30252, 30253, 30267, 30274, 30283, 30294, 30298],
+    "supportCardIds": [10135, 20101, 30208, 30234, 30235, 30252, 30253, 30267, 30274, 30283, 30294, 30298, 30325],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -36593,7 +36707,7 @@
     "iconId": 20011,
     "needSkillPoint": 160,
     "characterCardIds": [102203, 106302, 107702, 108602, 109302, 113001],
-    "supportCardIds": [20092, 30224, 30283, 30284],
+    "supportCardIds": [20092, 30224, 30283, 30284, 30325],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -36669,7 +36783,7 @@
     "iconId": 20011,
     "needSkillPoint": 180,
     "characterCardIds": [104302, 112402],
-    "supportCardIds": [10134, 30224, 30234, 30266, 30271, 30275],
+    "supportCardIds": [10134, 30224, 30234, 30266, 30271, 30275, 30325],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -37440,7 +37554,7 @@
     "iconId": 20011,
     "needSkillPoint": 180,
     "characterCardIds": [],
-    "supportCardIds": [10124, 10132, 30230, 30243, 30256, 30264, 30285, 30293],
+    "supportCardIds": [10124, 10132, 30230, 30243, 30256, 30264, 30285, 30293, 30326],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -37860,7 +37974,7 @@
     "iconId": 20011,
     "needSkillPoint": 180,
     "characterCardIds": [108602, 111002],
-    "supportCardIds": [10116, 20092, 30232, 30254, 30275],
+    "supportCardIds": [10116, 20092, 30232, 30254, 30275, 30325],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -38175,7 +38289,7 @@
     "iconId": 20011,
     "needSkillPoint": 180,
     "characterCardIds": [107901, 109201],
-    "supportCardIds": [10148, 30253, 30286, 30298, 30316],
+    "supportCardIds": [10148, 30253, 30286, 30298, 30316, 30325],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -38712,7 +38826,7 @@
     "iconId": 20011,
     "needSkillPoint": 170,
     "characterCardIds": [],
-    "supportCardIds": [10131, 30244, 30261, 30302],
+    "supportCardIds": [10131, 30244, 30261, 30302, 30326],
     "conditionSource": "Matched",
     "patterns": [
       {
@@ -40345,7 +40459,7 @@
     "activateLot": 0,
     "iconId": 10011,
     "needSkillPoint": 120,
-    "characterCardIds": [109701, 111801, 114301],
+    "characterCardIds": [109701, 111102, 111801, 114301],
     "supportCardIds": [30306],
     "conditionSource": "Master",
     "patterns": [
@@ -41004,7 +41118,7 @@
     "iconId": 20011,
     "needSkillPoint": 160,
     "characterCardIds": [],
-    "supportCardIds": [30270, 30315],
+    "supportCardIds": [10150, 30270, 30315, 30327],
     "conditionSource": "Restored",
     "patterns": [
       {
@@ -41143,7 +41257,7 @@
     "activateLot": 1,
     "iconId": 20011,
     "needSkillPoint": 180,
-    "characterCardIds": [102802, 104103],
+    "characterCardIds": [102802, 104103, 112102],
     "supportCardIds": [20100, 30301],
     "conditionSource": "Master",
     "patterns": [
@@ -42108,7 +42222,7 @@
     "iconId": 20011,
     "needSkillPoint": 120,
     "characterCardIds": [100603, 107703, 110301, 112702, 114401],
-    "supportCardIds": [30283, 30286, 30299, 30300, 30309, 30319],
+    "supportCardIds": [30283, 30286, 30299, 30300, 30309, 30319, 30325],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -42283,7 +42397,7 @@
     "iconId": 20011,
     "needSkillPoint": 180,
     "characterCardIds": [101803, 110002, 113001],
-    "supportCardIds": [30282, 30297, 30303, 30319, 30324],
+    "supportCardIds": [30282, 30297, 30303, 30319, 30324, 30326],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -42451,7 +42565,7 @@
     "iconId": 20011,
     "needSkillPoint": 180,
     "characterCardIds": [109402, 114301],
-    "supportCardIds": [30285, 30297, 30303, 30324],
+    "supportCardIds": [30285, 30297, 30303, 30324, 30326],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -42667,7 +42781,7 @@
     "iconId": 20041,
     "needSkillPoint": 180,
     "characterCardIds": [101003, 104103, 112402],
-    "supportCardIds": [20096, 30283, 30296],
+    "supportCardIds": [20096, 30283, 30296, 30325],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -43303,7 +43417,7 @@
     "iconId": 2010011,
     "needSkillPoint": 200,
     "noFactor": true,
-    "characterCardIds": [100101, 100201, 100301, 101301, 101401, 104901],
+    "characterCardIds": [100101, 100201, 100301, 101301, 101401, 102601, 104901],
     "supportCardIds": [],
     "conditionSource": "Master",
     "patterns": [
@@ -43491,7 +43605,7 @@
     "iconId": 20021,
     "needSkillPoint": 160,
     "characterCardIds": [],
-    "supportCardIds": [30302],
+    "supportCardIds": [30302, 30326],
     "conditionSource": "Restored",
     "patterns": [
       {
@@ -43890,7 +44004,7 @@
     "iconId": 20011,
     "needSkillPoint": 180,
     "characterCardIds": [114901],
-    "supportCardIds": [20102, 30297, 30319],
+    "supportCardIds": [20102, 30297, 30319, 30325],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -44153,7 +44267,7 @@
     "iconId": 20011,
     "needSkillPoint": 160,
     "characterCardIds": [111201, 111302, 114101],
-    "supportCardIds": [],
+    "supportCardIds": [30325],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -44258,7 +44372,7 @@
     "iconId": 20041,
     "needSkillPoint": 180,
     "characterCardIds": [102503],
-    "supportCardIds": [30317],
+    "supportCardIds": [30317, 30326],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -45625,7 +45739,7 @@
     "iconId": 20011,
     "needSkillPoint": 180,
     "characterCardIds": [102903, 114901],
-    "supportCardIds": [],
+    "supportCardIds": [30325],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -46170,6 +46284,76 @@
     ]
   },
   {
+    "id": 204781,
+    "name": "最適解",
+    "kana": "サイテキカイ",
+    "description": "レース中盤のどこかで中団以降だと\n速度が上がる＜差し・長距離＞",
+    "kind": "Rare",
+    "rarity": 2,
+    "groupId": 20478,
+    "groupRate": 2,
+    "gradeValue": 508,
+    "category": 2,
+    "tags": [103, 204, 302, 401],
+    "activateLot": 1,
+    "iconId": 20012,
+    "needSkillPoint": 170,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "conditionSource": "Restored",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "phase_random==1&running_style==3&distance_type==4&order_rate>=40",
+        "duration": 30000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 27,
+            "value": 3500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 204782,
+    "name": "勝利の糸口",
+    "kana": "ショウリノイトグチ",
+    "description": "レース中盤のどこかで中団以降だと\n速度がわずかに上がる＜差し・長距離＞",
+    "kind": "Common",
+    "rarity": 1,
+    "groupId": 20478,
+    "groupRate": 1,
+    "gradeValue": 217,
+    "category": 2,
+    "tags": [103, 204, 302, 401],
+    "activateLot": 1,
+    "iconId": 20011,
+    "needSkillPoint": 170,
+    "characterCardIds": [],
+    "supportCardIds": [30326],
+    "conditionSource": "Restored",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "phase_random==1&running_style==3&distance_type==4&order_rate>=40",
+        "duration": 30000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 27,
+            "value": 1500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": 204792,
     "name": "遊び心",
     "kana": "アソビゴコロ",
@@ -46268,7 +46452,7 @@
     "activateLot": 1,
     "iconId": 20011,
     "needSkillPoint": 190,
-    "characterCardIds": [110802],
+    "characterCardIds": [110802, 112102],
     "supportCardIds": [],
     "conditionSource": "Master",
     "patterns": [
@@ -46350,6 +46534,76 @@
         "effects": [
           {
             "type": 27,
+            "value": 1500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 204821,
+    "name": "好循環",
+    "kana": "コウジュンカン",
+    "description": "いずれかのコーナーのどこかで前方だと\n前に出る＜作戦・先行＞",
+    "kind": "Rare",
+    "rarity": 2,
+    "groupId": 20482,
+    "groupRate": 2,
+    "gradeValue": 508,
+    "category": 4,
+    "tags": [102, 403],
+    "activateLot": 1,
+    "iconId": 20012,
+    "needSkillPoint": 180,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "conditionSource": "Restored",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "running_style==2&all_corner_random==1&order_rate<=50",
+        "duration": 24000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
+            "value": 3500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 204822,
+    "name": "軌道に乗って",
+    "kana": "キドウニノッテ",
+    "description": "いずれかのコーナーのどこかで前方だと\nわずかに前に出る＜作戦・先行＞",
+    "kind": "Common",
+    "rarity": 1,
+    "groupId": 20482,
+    "groupRate": 1,
+    "gradeValue": 217,
+    "category": 4,
+    "tags": [102, 403],
+    "activateLot": 1,
+    "iconId": 20011,
+    "needSkillPoint": 180,
+    "characterCardIds": [],
+    "supportCardIds": [30325],
+    "conditionSource": "Restored",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "running_style==2&all_corner_random==1&order_rate<=50",
+        "duration": 24000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
             "value": 1500,
             "target": 1,
             "targetValue": 0
@@ -46470,6 +46724,181 @@
           {
             "type": 27,
             "value": 500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 204921,
+    "name": "面壁九年",
+    "kana": "メンペキクネン",
+    "description": "レース後半のどこかで前に出る\n＜作戦・差し＞",
+    "kind": "Rare",
+    "rarity": 2,
+    "groupId": 20492,
+    "groupRate": 2,
+    "gradeValue": 508,
+    "category": 4,
+    "tags": [103, 403],
+    "activateLot": 1,
+    "iconId": 20012,
+    "needSkillPoint": 180,
+    "characterCardIds": [111102],
+    "supportCardIds": [],
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "running_style==3&distance_rate_after_random==50",
+        "duration": 30000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
+            "value": 3500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 204922,
+    "name": "誠実な一歩",
+    "kana": "セイジツナイッポ",
+    "description": "レース後半のどこかでわずかに前に出る\n＜作戦・差し＞",
+    "kind": "Common",
+    "rarity": 1,
+    "groupId": 20492,
+    "groupRate": 1,
+    "gradeValue": 217,
+    "category": 4,
+    "tags": [103, 403],
+    "activateLot": 1,
+    "iconId": 20011,
+    "needSkillPoint": 180,
+    "characterCardIds": [111102],
+    "supportCardIds": [],
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "running_style==3&distance_rate_after_random==50",
+        "duration": 30000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
+            "value": 1500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 204941,
+    "name": "閃脚気鋭・急",
+    "kana": "センキャクキエイ・キュウ",
+    "description": "ラストスパートの最中なら\n加速力がわずかに上がる\n＜差し・中距離＞",
+    "kind": "Rare",
+    "rarity": 2,
+    "groupId": 20494,
+    "groupRate": 3,
+    "gradeValue": 508,
+    "category": 3,
+    "tags": [103, 203, 303, 403],
+    "activateLot": 1,
+    "iconId": 20042,
+    "needSkillPoint": 150,
+    "characterCardIds": [111102],
+    "supportCardIds": [],
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "running_style==3&distance_type==3&is_lastspurt==1",
+        "duration": 18000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 31,
+            "value": 2000,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 204942,
+    "name": "閃脚気鋭・破",
+    "kana": "センキャクキエイ・ハ",
+    "description": "レース終盤始めの早めのどこかで\n加速力がわずかに上がる\n＜差し・中距離＞",
+    "kind": "Common",
+    "rarity": 1,
+    "groupId": 20494,
+    "groupRate": 2,
+    "gradeValue": 262,
+    "category": 3,
+    "tags": [103, 203, 303, 403],
+    "activateLot": 1,
+    "iconId": 20041,
+    "needSkillPoint": 110,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "conditionSource": "Restored",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "running_style==3&distance_type==3&phase_firstquarter_random==2",
+        "duration": 18000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 31,
+            "value": 2000,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 204943,
+    "name": "閃脚気鋭・序",
+    "kana": "センキャクキエイ・ジョ",
+    "description": "レース終盤始めのどこかで\n加速力がわずかに上がる\n＜差し・中距離＞",
+    "kind": "Common",
+    "rarity": 1,
+    "groupId": 20494,
+    "groupRate": 1,
+    "gradeValue": 217,
+    "category": 3,
+    "tags": [103, 203, 303, 403],
+    "activateLot": 1,
+    "iconId": 20041,
+    "needSkillPoint": 100,
+    "characterCardIds": [111102],
+    "supportCardIds": [],
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "running_style==3&distance_type==3&phase_firsthalf_random==2",
+        "duration": 18000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 31,
+            "value": 2000,
             "target": 1,
             "targetValue": 0
           }
@@ -51945,7 +52374,7 @@
     "id": 900261,
     "name": "G00 1st.F∞;",
     "kana": "ゴー ファースト フォーエバー",
-    "description": "出遅れていない場合最終直線で\n3番手以内だと速度がわずかに上がる\n先団をキープしていた場合は少し上がる",
+    "description": "最終直線で3番手以内だと\n速度がわずかに上がる\n前方をキープしていた場合は少し上がる",
     "kind": "InheritedUnique",
     "rarity": 1,
     "groupId": 90026,
@@ -51963,7 +52392,7 @@
     "patterns": [
       {
         "precondition": "",
-        "condition": "is_badstart==0&order<=3&is_last_straight==1&order_rate_in20_continue==1",
+        "condition": "order<=3&is_last_straight==1&order_rate_in50_continue==1",
         "duration": 30000,
         "cooldown": 5000000,
         "effects": [
@@ -51977,7 +52406,7 @@
       },
       {
         "precondition": "",
-        "condition": "is_badstart==0&order<=3&is_last_straight==1",
+        "condition": "order<=3&is_last_straight==1",
         "duration": 30000,
         "cooldown": 5000000,
         "effects": [
@@ -61090,6 +61519,56 @@
     ]
   },
   {
+    "id": 911111,
+    "name": "夜空結ぶribbon",
+    "kana": "ヨゾラムスブリボン",
+    "description": "中盤に追い抜かれて中団以降にいると\nレース後半にほんのわずかに前に\n出続ける、中距離ならその後終盤以降に\n追い抜くと短い間少し前に出る",
+    "kind": "InheritedUnique",
+    "rarity": 1,
+    "groupId": 91111,
+    "groupRate": 2,
+    "gradeValue": 180,
+    "category": 5,
+    "tags": [403],
+    "activateLot": 1,
+    "iconId": 20011,
+    "needSkillPoint": 200,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "originalSkillId": 111111,
+    "conditionSource": "Matched",
+    "patterns": [
+      {
+        "precondition": "phase==1&order_rate>=40&change_order_onetime>0",
+        "condition": "distance_rate>=50",
+        "duration": 36000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
+            "value": 350,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      },
+      {
+        "precondition": "",
+        "condition": "is_activate_other_skill_detail==1&distance_type==3&change_order_up_end_after>=1",
+        "duration": 18000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
+            "value": 2500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": 911131,
     "name": "渚のヴィーナスタイム♡",
     "kana": "ナギサノヴィーナスタイム♡",
@@ -61217,6 +61696,42 @@
         "effects": [
           {
             "type": 27,
+            "value": 1500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 911211,
+    "name": "届くは天使のオベーション",
+    "kana": "トドクハテンシノオベーション",
+    "description": "レース後半に中団以降だと\n短い間わずかに前に出る＜追込・芝＞",
+    "kind": "InheritedUnique",
+    "rarity": 1,
+    "groupId": 91121,
+    "groupRate": 2,
+    "gradeValue": 180,
+    "category": 5,
+    "tags": [104, 403, 501],
+    "activateLot": 1,
+    "iconId": 20011,
+    "needSkillPoint": 200,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "originalSkillId": 111211,
+    "conditionSource": "Matched",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "running_style==4&distance_rate>=50&order_rate>=40&ground_type==1",
+        "duration": 18000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
             "value": 1500,
             "target": 1,
             "targetValue": 0
@@ -73793,7 +74308,7 @@
     "id": 102601111,
     "name": "クロックアップ",
     "kana": null,
-    "description": "スタート時に加速力がすごく上がる\n＜作戦・逃げ＞",
+    "description": "スタート時に加速力がすごく上がる\n東京レース場の2400mのレースなら\nものすごく上がる＜作戦・逃げ＞",
     "kind": "Evolved",
     "rarity": 6,
     "groupId": 10260111,
@@ -73829,8 +74344,22 @@
         ]
       ]
     },
-    "conditionSource": "Matched",
+    "conditionSource": "Restored",
     "patterns": [
+      {
+        "precondition": "",
+        "condition": "running_style==1&always==1&track_id==10006&course_distance==2400",
+        "duration": 12000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 31,
+            "value": 6000,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      },
       {
         "precondition": "",
         "condition": "running_style==1&always==1",
@@ -73851,14 +74380,14 @@
     "id": 102601211,
     "name": "困難を乗り越える者",
     "kana": "コンナンヲノリコエルモノ",
-    "description": "レース中盤のどこかで3番手以内だと\n持久力を回復し速度がわずかに上がる\n＜中距離＞",
+    "description": "中盤突入時に持久力を回復する\nその後中盤のどこかで前方だと\n速度がわずかに上がる＜中距離＞",
     "kind": "Evolved",
     "rarity": 6,
     "groupId": 10260121,
     "groupRate": 1,
     "gradeValue": 633,
-    "category": 2,
-    "tags": [203, 302, 401, 402],
+    "category": 1,
+    "tags": [203, 301, 302, 401, 402],
     "activateLot": 1,
     "iconId": 20026,
     "needSkillPoint": null,
@@ -73887,12 +74416,12 @@
         ]
       ]
     },
-    "conditionSource": "Matched",
+    "conditionSource": "Restored",
     "patterns": [
       {
         "precondition": "",
-        "condition": "distance_type==3&phase_random==1&order<=3",
-        "duration": 30000,
+        "condition": "distance_type==3&distance_rate>=16&distance_rate<=18",
+        "duration": 0,
         "cooldown": 5000000,
         "effects": [
           {
@@ -73900,10 +74429,92 @@
             "value": 550,
             "target": 1,
             "targetValue": 0
-          },
+          }
+        ]
+      },
+      {
+        "precondition": "",
+        "condition": "is_activate_other_skill_detail==1&phase_random==1&order_rate<=50",
+        "duration": 30000,
+        "cooldown": 5000000,
+        "effects": [
           {
             "type": 27,
             "value": 1500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 102601311,
+    "name": "“常識”を超えて",
+    "kana": "ジョウシキヲコエテ",
+    "description": "中盤始めのどこかで持久力をすごく使っ\nて速度がすごく上がる、東京レース場の\n2400mのレースならその後終盤に\n加速力がわずかに上がる＜作戦・逃げ＞",
+    "kind": "Evolved",
+    "rarity": 6,
+    "groupId": 10260131,
+    "groupRate": 1,
+    "gradeValue": 633,
+    "category": 2,
+    "tags": [101, 302, 303, 401, 403],
+    "activateLot": 1,
+    "iconId": 20016,
+    "needSkillPoint": null,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "evolution": {
+      "characterCardId": 102601,
+      "rank": 7,
+      "baseSkillId": 202391,
+      "conditionGroups": [
+        [
+          {
+            "id": 1026010711,
+            "text": "基礎能力[パワー]が800以上になる"
+          }
+        ],
+        [
+          {
+            "id": 1026010821,
+            "text": "＜逃げ＞のスキルを2個以上所持する"
+          }
+        ]
+      ]
+    },
+    "conditionSource": "Restored",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "phase_firsthalf_random==1&running_style==1",
+        "duration": 27000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 27,
+            "value": 4500,
+            "target": 1,
+            "targetValue": 0
+          },
+          {
+            "type": 9,
+            "value": -400,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      },
+      {
+        "precondition": "",
+        "condition": "is_activate_other_skill_detail==1&track_id==10006&course_distance==2400&phase==2",
+        "duration": 9000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 31,
+            "value": 2000,
             "target": 1,
             "targetValue": 0
           }
@@ -99978,6 +100589,138 @@
     ]
   },
   {
+    "id": 111102111,
+    "name": "百研一踏",
+    "kana": "ヒャッケンイットウ",
+    "description": "レース後半のどこかですごく前に出る\n＜作戦・差し＞",
+    "kind": "Evolved",
+    "rarity": 6,
+    "groupId": 11110211,
+    "groupRate": 1,
+    "gradeValue": 633,
+    "category": 4,
+    "tags": [103, 403],
+    "activateLot": 1,
+    "iconId": 20016,
+    "needSkillPoint": null,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "evolution": {
+      "characterCardId": 111102,
+      "rank": 3,
+      "baseSkillId": 204921,
+      "conditionGroups": [
+        [
+          {
+            "id": 1111020111,
+            "text": "基礎能力[賢さ]が800以上になる"
+          }
+        ],
+        [
+          {
+            "id": 1111020221,
+            "text": "＜差し＞のスキルを2個以上所持する"
+          }
+        ]
+      ]
+    },
+    "conditionSource": "Matched",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "running_style==3&distance_rate_after_random==50",
+        "duration": 30000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
+            "value": 4500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 111102211,
+    "name": "Sparkling Steps",
+    "kana": "スパークリングステップス",
+    "description": "ラストスパートの最中なら\n加速力がわずかに上がる\nさらに芝のレースなら少し前に出る\n＜差し・中距離＞",
+    "kind": "Evolved",
+    "rarity": 6,
+    "groupId": 11110221,
+    "groupRate": 1,
+    "gradeValue": 633,
+    "category": 3,
+    "tags": [103, 203, 303, 403, 501],
+    "activateLot": 1,
+    "iconId": 20046,
+    "needSkillPoint": null,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "evolution": {
+      "characterCardId": 111102,
+      "rank": 5,
+      "baseSkillId": 204941,
+      "conditionGroups": [
+        [
+          {
+            "id": 1111020311,
+            "text": "中距離のGⅠを3勝以上する"
+          },
+          {
+            "id": 1111020412,
+            "text": "加速力が上がるスキルを2個以上所持する"
+          }
+        ],
+        [
+          {
+            "id": 1111020521,
+            "text": "基礎能力[根性]が600以上になる"
+          }
+        ]
+      ]
+    },
+    "conditionSource": "Restored",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "running_style==3&distance_type==3&is_lastspurt==1&ground_type==1",
+        "duration": 18000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 31,
+            "value": 2000,
+            "target": 1,
+            "targetValue": 0
+          },
+          {
+            "type": 22,
+            "value": 2500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      },
+      {
+        "precondition": "",
+        "condition": "running_style==3&distance_type==3&is_lastspurt==1",
+        "duration": 18000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 31,
+            "value": 2000,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": 111201111,
     "name": "Rush to Catch Me!",
     "kana": "ラッシュトゥーキャッチミー",
@@ -101482,6 +102225,80 @@
     ]
   },
   {
+    "id": 111901121,
+    "name": "暮れに刻む誉れ",
+    "kana": "クレニキザムホマレ",
+    "description": "中山の2500mならスピードとパワーが\n上がる、その後残り1000mまで後方を\nキープするとラストスパートの最中なら\n加速力がわずかに上がる＜作戦・追込＞",
+    "kind": "Evolved",
+    "rarity": 6,
+    "groupId": 11190112,
+    "groupRate": 1,
+    "gradeValue": 508,
+    "category": 0,
+    "tags": [104, 303, 401, 403, 604],
+    "activateLot": 0,
+    "iconId": 10016,
+    "needSkillPoint": null,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "evolution": {
+      "characterCardId": 111901,
+      "rank": 3,
+      "baseSkillId": 200014,
+      "conditionGroups": [
+        [
+          {
+            "id": 1119010611,
+            "text": "基礎能力[スタミナ]が600以上になる"
+          }
+        ],
+        [
+          {
+            "id": 1119010721,
+            "text": "＜追込＞のスキルを2個以上所持する"
+          }
+        ]
+      ]
+    },
+    "conditionSource": "Restored",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "track_id==10005&course_distance==2500&running_style==4",
+        "duration": -1,
+        "cooldown": 0,
+        "effects": [
+          {
+            "type": 1,
+            "value": 600000,
+            "target": 1,
+            "targetValue": 0
+          },
+          {
+            "type": 3,
+            "value": 600000,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      },
+      {
+        "precondition": "is_activate_other_skill_detail==1&remain_distance<=1000&order_rate_out50_continue==1",
+        "condition": "is_lastspurt==1",
+        "duration": 9000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 31,
+            "value": 2000,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": 111901211,
     "name": "夢見心地",
     "kana": "ユメミゴコチ",
@@ -102016,6 +102833,150 @@
           {
             "type": 31,
             "value": 4000,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 112102111,
+    "name": "エクラドレの剣閃",
+    "kana": "エクラドレノケン閃",
+    "description": "レース終盤のどこかで\n加速力がすごく上がる、または\n全開スパート発動時にしばらくの間\n前に出る＜短距離/マイル＞",
+    "kind": "Evolved",
+    "rarity": 6,
+    "groupId": 11210211,
+    "groupRate": 1,
+    "gradeValue": 633,
+    "category": 3,
+    "tags": [201, 202, 303, 403],
+    "activateLot": 1,
+    "iconId": 20016,
+    "needSkillPoint": null,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "evolution": {
+      "characterCardId": 112102,
+      "rank": 3,
+      "baseSkillId": 200651,
+      "conditionGroups": [
+        [
+          {
+            "id": 1121020111,
+            "text": "GⅠを4勝以上する"
+          },
+          {
+            "id": 1121020212,
+            "text": "加速力が上がるスキルを2個以上所持する"
+          }
+        ],
+        [
+          {
+            "id": 1121020321,
+            "text": "基礎能力[スピード]が800以上になる"
+          }
+        ]
+      ]
+    },
+    "conditionSource": "Restored",
+    "patterns": [
+      {
+        "precondition": "distance_type==1@distance_type==2",
+        "condition": "is_run_at_full_speed==1",
+        "duration": 40000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
+            "value": 3500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      },
+      {
+        "precondition": "distance_type==1@distance_type==2",
+        "condition": "phase_random==2",
+        "duration": 30000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 31,
+            "value": 5000,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 112102211,
+    "name": "聖なるサーベラージュ",
+    "kana": "セイナルサーベラージュ",
+    "description": "レース終盤以降に追い抜こうとすると\n加速力がすごく上がる、または\n全開スパート発動時にしばらくの間\n前に出る＜短距離/マイル＞",
+    "kind": "Evolved",
+    "rarity": 6,
+    "groupId": 11210221,
+    "groupRate": 1,
+    "gradeValue": 633,
+    "category": 3,
+    "tags": [201, 202, 303, 403],
+    "activateLot": 1,
+    "iconId": 20016,
+    "needSkillPoint": null,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "evolution": {
+      "characterCardId": 112102,
+      "rank": 5,
+      "baseSkillId": 202401,
+      "conditionGroups": [
+        [
+          {
+            "id": 1121020411,
+            "text": "基礎能力[根性]が600以上になる"
+          }
+        ],
+        [
+          {
+            "id": 1121020521,
+            "text": "＜短距離＞のスキルを2個以上所持する"
+          },
+          {
+            "id": 1121020622,
+            "text": "＜マイル＞のスキルを2個以上所持する"
+          }
+        ]
+      ]
+    },
+    "conditionSource": "Restored",
+    "patterns": [
+      {
+        "precondition": "distance_type==1@distance_type==2",
+        "condition": "is_run_at_full_speed==1",
+        "duration": 40000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
+            "value": 3500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      },
+      {
+        "precondition": "distance_type==1@distance_type==2",
+        "condition": "phase>=2&is_overtake==1",
+        "duration": 20000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 31,
+            "value": 5000,
             "target": 1,
             "targetValue": 0
           }

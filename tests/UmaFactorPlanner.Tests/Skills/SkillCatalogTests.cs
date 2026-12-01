@@ -8,11 +8,11 @@ public class SkillCatalogTests
     private static readonly SkillCatalog Catalog = SkillCatalog.LoadDefault();
 
     [Theory]
-    [InlineData(SkillForm.Common, 603)]
-    [InlineData(SkillForm.Rare, 355)]
-    [InlineData(SkillForm.Unique, 300)]
-    [InlineData(SkillForm.InheritedUnique, 274)]
-    [InlineData(SkillForm.Evolved, 641)]
+    [InlineData(SkillForm.Common, 608)]
+    [InlineData(SkillForm.Rare, 359)]
+    [InlineData(SkillForm.Unique, 302)]
+    [InlineData(SkillForm.InheritedUnique, 276)]
+    [InlineData(SkillForm.Evolved, 647)]
     [InlineData(SkillForm.ScenarioEvolved, 53)]
     [InlineData(SkillForm.InheritedEvolved, 3)]
     public void 区分ごとの件数(SkillForm form, int count)
@@ -152,6 +152,8 @@ public class SkillCatalogTests
     [InlineData("逃げためらい", true)]
     [InlineData("アオハル点火・力", true)]
     [InlineData("中距離レースへの想い", false)]
+    [InlineData("閃脚気鋭・序", true)]
+    [InlineData("閃脚気鋭・破", false)]
     [InlineData("星の煌き", false)]
     [InlineData("聖女の挑戦", false)]
     [InlineData("ハヤテ一文字", false)]
@@ -165,7 +167,7 @@ public class SkillCatalogTests
     [Fact]
     public void 白因子のあるスキルの数()
     {
-        Assert.Equal(453, SkillCatalog.LoadDefault().Skills.Count(s => s.HasFactor));
+        Assert.Equal(457, SkillCatalog.LoadDefault().Skills.Count(s => s.HasFactor));
     }
 
     [Theory]
