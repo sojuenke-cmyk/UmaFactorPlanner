@@ -48,7 +48,7 @@ public sealed record AccelerationSource
         : [];
 
     /// <summary>区間の中のどこかで発動するものを、等分した位置に置く。位置が決まっていれば空。</summary>
-    internal IReadOnlyList<AccelerationSource> GetSamples() => Placement?.Links[0].Range.IsRandom != true ? [] :
+    internal IReadOnlyList<AccelerationSource> GetSamples() => Placement?.IsRandom != true ? [] :
         [.. Enumerable.Range(0, SampleCount).Select(i => (i + 0.5) / SampleCount).Select(x => this with { Positions = Placement.GetPositions(r => r.IsRandom ? x : 0) })];
 }
 

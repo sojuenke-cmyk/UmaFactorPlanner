@@ -102,7 +102,7 @@
                     <CheckBox Margin="0,3" VerticalAlignment="Center" Content="展開に左右されるものを隠す" IsChecked="{Binding HideUncertain}" />
                 </WrapPanel>
                 <TextBlock DockPanel.Dock="Bottom" Foreground="Gray" FontSize="10.25pt" TextWrapping="Wrap" Margin="0,2,0,0"
-                           Text="印: ラ=区間のどこかで発動、展=順位など展開に左右される(満たす前提)、他=バ身に入らない効果、推=条件が推定。時間は 1000m あたりの秒数で、→ は続けて働く効果や条件。順位は、チャンミが 9 人、LOH が 12 人で発動できる順位(空欄は問わない、維持は保ち続ける必要がある)" />
+                           Text="印: ラ=区間のどこかで発動、展=順位など展開に左右される(満たす前提。順位などを満たしていれば区間の始まりで発動する加速は、その位置で計算)、他=バ身に入らない効果、推=条件が推定。時間は 1000m あたりの秒数で、→ は続けて働く効果や条件。順位は、チャンミが 9 人、LOH が 12 人で発動できる順位(空欄は問わない、維持は保ち続ける必要がある)" />
                 <!-- スキルからの逆引き -->
                 <Border DockPanel.Dock="Bottom" Height="280" Margin="0,6,0,0" Padding="6,4" Background="#F7F7F7" CornerRadius="4"
                         Visibility="{Binding LookupSkill, Converter={StaticResource HideEmpty}}">

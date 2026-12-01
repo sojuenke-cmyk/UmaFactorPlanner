@@ -65,6 +65,67 @@ public class SkillEvaluatorTests
         Assert.True(range.IsRandom);
     }
 
+    [Theory]
+    [InlineData("phase_firstquarter==2&order==1@phase_firstquarter_random==2", false, 1600, 1600)]
+    [InlineData("phase_firstquarter==2&is_overtake==1@phase_firstquarter_random==2", true, 1600, 1650)]
+    [InlineData("phase_random==2&order_rate<=50", true, 1600, 1800)]
+    [InlineData("phase_firstquarter==2&corner==0@phase_firstquarter_random==2", true, 1600, 1617)]
+    [InlineData("phase==2&order_rate<=50", false, 1600, 1600)]
+    public void すぐに発動する条件を満たせば区間のどこかでは発動しない(string condition, bool isRandom, double earliest, double middle)
+    {
+        var range = Resolve(condition);
+
+        Assert.Equal(isRandom, range.IsRandom);
+        Assert.Equal(earliest, range.GetPosition(0)!.Value, 6);
+        Assert.Equal(middle, range.GetPosition(isRandom ? 0.5 : 0)!.Value, 6);
+    }
+
+    [Fact]
+    public void 加速は位置が決まらないときだけ平均で評価する()
+    {
+        var evaluator = CreateEvaluator(Longchamp);
+        // いつ起きるか分からないことを待つものは、平均のままにする。
+        var waiting = evaluator.Evaluate(Skills.Get(200492)).Bashin;
+        Assert.True(waiting.Average < waiting.Earliest);
+
+        // 続く効果だけが、区間のどこかで発動する。
+        SkillPattern Acceleration(string condition) => CreatePattern(condition) with { Effects = [new(SkillEffect.Types.Acceleration, 4000, 1, 0)] };
+        var chain = evaluator.Evaluate(CreateSkill(Acceleration("phase==2&order_rate<=50"), CreatePattern("is_activate_other_skill_detail==1&phase_random==3")));
+        Assert.True(chain.IsRandom);
+        Assert.NotEqual(chain.Bashin.Earliest, chain.Bashin.Average);
+
+        var random = evaluator.Evaluate(CreateSkill(Acceleration("phase_random==2&order_rate<=50"))).Bashin;
+        Assert.True(random.Average < random.Earliest);
+
+        // 加速のほかは、展開に左右される位置の平均のままにする。
+        var speed = evaluator.Evaluate(CreateSkill(CreatePattern("phase==1&order_rate<=50"))).Bashin;
+        Assert.NotEqual(speed.Earliest, speed.Average);
+    }
+
+    [Theory]
+    [InlineData("", "phase==2&order_rate<=50", false)]
+    [InlineData("", "phase==2&infront_near_lane_time>=1", true)]
+    [InlineData("", "phase==2&order==1@phase==2&is_overtake==1", false)]
+    [InlineData("phase==1&distance_diff_top<=10", "phase==2", false)]
+    [InlineData("phase==1&blocked_side_continuetime>=2", "phase==2", false)]
+    [InlineData("blocked_side_continuetime>=2", "phase==2", true)]
+    public void いつ起きるか分からない条件を区別する(string precondition, string condition, bool expected)
+    {
+        var range = new ActivationResolver(CreateContext(Longchamp)).Resolve(CreatePattern(condition) with { Precondition = precondition });
+
+        Assert.Equal(expected, range.IsUncertain);
+    }
+
+    [Fact]
+    public void 本領発揮は有馬記念の終盤開始で発動するものとして評価する()
+    {
+        var evaluation = CreateEvaluator(Courses.Get("中山", Surface.Turf, 2500)).Evaluate(Skills.Get(202482));
+
+        Assert.Equal(evaluation.Bashin.Earliest, evaluation.Bashin.Average);
+        Assert.True(evaluation.Bashin.Average > 1);
+        Assert.Equal(["distance_diff_top"], evaluation.Assumptions);
+    }
+
     [Fact]
     public void 前提条件より前では発動しない()
     {

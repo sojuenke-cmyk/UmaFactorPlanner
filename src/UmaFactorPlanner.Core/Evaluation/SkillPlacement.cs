@@ -20,6 +20,13 @@ public sealed class SkillPlacement
     /// <summary>働くパターン。発動する順。</summary>
     public IReadOnlyList<SkillLink> Links { get; }
 
+    /// <summary>区間の中のどこかで発動するパターンがあるか。</summary>
+    public bool IsRandom => Links.Any(l => l.Range.IsRandom);
+
+    /// <summary>自分の加速を上げるか。</summary>
+    internal bool HasAcceleration => Links.Any(l => l.Pattern.DurationSeconds is not null
+        && l.Pattern.Effects.Any(e => e is { IsSelf: true, Type: SkillEffect.Types.Acceleration }));
+
     /// <summary>常時働く、自分の能力の上昇。</summary>
     public RunnerStats Passives => new(
         SumPassives(SkillEffect.Types.Speed),
@@ -54,8 +61,7 @@ public sealed class SkillPlacement
         var result = new List<double>();
         foreach (var (_, range) in Links)
         {
-            var zone = result.Count == 0 ? range.Zone : range.Zone.From(result[^1]);
-            if (zone.At(getRatio(range)) is not { } position)
+            if (range.GetPosition(getRatio(range), result.Count == 0 ? 0 : result[^1]) is not { } position)
             {
                 break;
             }

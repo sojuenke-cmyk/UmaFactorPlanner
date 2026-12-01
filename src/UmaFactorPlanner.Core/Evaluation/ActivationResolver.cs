@@ -19,12 +19,16 @@ public sealed record RaceContext
 
 /// <summary>1 つのパターンが発動しうる範囲。</summary>
 /// <param name="Zone">発動しうる区間。空なら発動しない。</param>
-/// <param name="IsRandom">区間の中のどこかで発動するか。</param>
+/// <param name="RandomZone">中のどこかで発動する区間。無ければ空。</param>
+/// <param name="ImmediateZone">条件を満たしていれば、始まるとすぐに発動する区間。無ければ空。</param>
 /// <param name="Assumptions">満たすものとして扱った条件の名前。</param>
 /// <param name="FollowsOther">同じスキルの別の効果が発動した後に発動するか。</param>
 public sealed record ActivationRange(
-    ActivationZone Zone, bool IsRandom, IReadOnlyList<string> Assumptions, bool FollowsOther)
+    ActivationZone Zone, ActivationZone RandomZone, ActivationZone ImmediateZone, IReadOnlyList<string> Assumptions, bool FollowsOther)
 {
+    /// <summary>区間の中のどこかで発動するか。すぐに発動する条件が先に満たされるなら、どこかでは発動しない。</summary>
+    public bool IsRandom => RandomZone.At(0) is { } random && (ImmediateZone.At(0) is not { } immediate || random < immediate);
+
     /// <summary>コースで満たしうる前提条件。</summary>
     public IReadOnlyList<IReadOnlyList<ConditionTerm>> Preconditions { get; init; } = [];
 
@@ -33,8 +37,30 @@ public sealed record ActivationRange(
 
     public bool CanActivate => !Zone.IsEmpty;
 
+    /// <summary>追い抜きなど、区間の中のいつ起きるか分からないことを待つか。</summary>
+    public bool WaitsForEvent { get; init; }
+
+    /// <summary>条件を満たしていても、発動する位置が決まらないか。</summary>
+    public bool IsUncertain => IsRandom || WaitsForEvent;
+
     /// <summary>位置が 1 つに決まらないか。</summary>
     public bool HasVariation => IsRandom || Assumptions.Count > 0;
+
+    /// <summary>発動する位置。指定の位置以降に発動できなければ null。</summary>
+    /// <param name="ratio">区間の中の位置。0 が最速、1 が最遅。</param>
+    /// <param name="from">この位置以降で発動する。</param>
+    public double? GetPosition(double ratio, double from = 0)
+    {
+        if (!IsRandom)
+        {
+            return Zone.From(from).At(ratio);
+        }
+
+        // どこかで発動する前に、すぐに発動する条件が満たされれば、そこで発動する。
+        var random = RandomZone.From(from).At(ratio);
+        var immediate = ImmediateZone.From(from).At(0);
+        return random is null || immediate < random ? immediate ?? random : random;
+    }
 }
 
 /// <summary>コースで決まる条件を調べ、スキルが発動しうる区間を求める。</summary>
@@ -51,23 +77,21 @@ public sealed class ActivationResolver(RaceContext context)
     {
         var condition = Resolve(pattern.ParsedCondition);
         var precondition = Resolve(pattern.ParsedPrecondition);
-        var zone = condition.Zone;
-        if (precondition.Zone.IsEmpty)
-        {
-            zone = ActivationZone.Of([]);
-        }
-        else if (!zone.IsEmpty)
-        {
-            // 前提条件を満たした後でだけ発動する。
-            zone = zone.From(precondition.Zone.Segments[0].Start);
-        }
+
+        // 前提条件を満たした後でだけ発動する。
+        ActivationZone Limit(ActivationZone zone) =>
+            precondition.Zone.At(0) is { } start ? zone.From(start) : ActivationZone.Of([]);
 
         return new(
-            zone,
-            condition.IsRandom,
+            Limit(condition.Zone),
+            Limit(condition.RandomZone),
+            Limit(condition.ImmediateZone),
             [.. condition.Assumptions.Concat(precondition.Assumptions).Distinct()],
             condition.FollowsOther || precondition.FollowsOther)
         {
+            // 前提条件が区間の始まる前に終わっていれば、始まるとすぐに発動する。
+            WaitsForEvent = condition.WaitsForEvent
+                || (precondition.WaitsForEvent && precondition.Zone.Segments is [.., var last] && last.End > condition.Zone.At(0)),
             Preconditions = precondition.Conditions,
             Conditions = condition.Conditions,
         };
@@ -77,18 +101,28 @@ public sealed class ActivationResolver(RaceContext context)
     internal static bool WaitsForFullSpeed(SkillPattern pattern) =>
         pattern.ParsedCondition.Groups.Any(g => g.Any(t => t.Name == FullSpeedTerm));
 
+    /// <summary>
+    /// 満たすものとして扱う条件のうち、順位や差のように続く状態か。区間の始まりで満たしていれば、すぐに発動する。
+    /// 追い抜き・ブロックなどは、区間の中のいつ起きるか分からない。
+    /// </summary>
+    private static bool IsState(string name) =>
+        name is "order" or "hp_per" or "lastspurt" or "season" or "weather" or "is_tight_track" or "is_badstart" or "is_goodstart"
+            or "temptation_count" or "popularity" or "post_number" or "grade" or "is_dirtgrade" or "time" or "fan_count"
+            or "same_skill_horse_count" or "succession_skill_count"
+        || new[] { "order_rate", "distance_diff_", "running_style_", "random_lot", "is_exist_" }.Any(name.StartsWith);
+
     private ActivationRange Resolve(SkillCondition condition)
     {
         var whole = ActivationZone.Of([new(0, _course.Distance)]);
         if (condition.Groups.Count == 0)
         {
-            return new(whole, false, [], false);
+            return new(whole, ActivationZone.Of([]), whole, [], false);
         }
 
-        var segments = new List<Segment>();
+        List<Segment> randoms = [], events = [], immediates = [];
         var groups = new List<IReadOnlyList<ConditionTerm>>();
         var assumptions = new HashSet<string>();
-        bool random = false, follows = false;
+        var follows = false;
         foreach (var group in condition.Groups)
         {
             var zone = whole;
@@ -115,14 +149,25 @@ public sealed class ActivationResolver(RaceContext context)
                 continue;
             }
 
-            segments.AddRange(zone.Segments);
+            (groupRandom ? randoms : groupAssumptions.All(IsState) ? immediates : events).AddRange(zone.Segments);
             groups.Add(group);
             assumptions.UnionWith(groupAssumptions);
-            random |= groupRandom;
             follows |= groupFollows;
         }
 
-        return new(ActivationZone.Of(Merge(segments)), random, [.. assumptions], follows) { Conditions = groups };
+        // どこかで発動する条件もあれば、いつ起きるか分からないことも合わせて、どこかで発動するものとする。
+        var immediate = ActivationZone.Of(Merge(immediates));
+        var unknown = ActivationZone.Of(Merge(randoms.Concat(events)));
+        return new(
+            ActivationZone.Of(Merge(randoms.Concat(events).Concat(immediates))),
+            randoms.Count > 0 ? unknown : ActivationZone.Of([]),
+            immediate,
+            [.. assumptions],
+            follows)
+        {
+            WaitsForEvent = randoms.Count == 0 && unknown.At(0) is { } start && !(immediate.At(0) <= start),
+            Conditions = groups,
+        };
     }
 
     private TermResult Evaluate(ConditionTerm term)

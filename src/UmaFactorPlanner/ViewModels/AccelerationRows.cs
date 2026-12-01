@@ -290,7 +290,7 @@ public sealed record AccelerationCandidate(Skill Skill, SkillPlacement Placement
 
     public string Detail => Owner is null ? Form : $"{Form} {Owner.Name}";
 
-    public bool IsRandom => Placement.Links[0].Range.IsRandom;
+    public bool IsRandom => Placement.IsRandom;
 
     /// <summary>注意の印。</summary>
     public string Marks => (IsRandom ? "ラ" : "") + (Placement.Links.Any(l => l.Range.Assumptions.Count > 0) ? "展" : "");

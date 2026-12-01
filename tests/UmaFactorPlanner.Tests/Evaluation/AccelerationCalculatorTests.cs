@@ -94,6 +94,17 @@ public class AccelerationCalculatorTests
     }
 
     [Fact]
+    public void すぐに発動する条件を満たすものは期待値を出さない()
+    {
+        var placement = Place(SkillEffect.Types.Acceleration, 4000, "phase_firstquarter==2&order==1@phase_firstquarter_random==2")!;
+        var gain = new AccelerationCalculator(_context).Calculate(
+            [AccelerationSource.Skill(placement, AccelerationSource.GetDefaultPositions(placement))]).Gains[0];
+
+        Assert.Null(gain.Expected);
+        Assert.Equal([1600], AccelerationSource.GetDefaultPositions(placement));
+    }
+
+    [Fact]
     public void パワーの緑スキルは加速の収益に数えスピードは数えない()
     {
         var power = Passive(SkillEffect.Types.Power);
