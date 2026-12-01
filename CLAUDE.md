@@ -58,7 +58,6 @@ dotnet run --project src/UmaFactorPlanner
 
 - 版は `src/UmaFactorPlanner/UmaFactorPlanner.csproj` の `Version`。README の zip の名前も合わせる
 - win-x64 の自己完結で発行し(単一ファイルにすると、WPF の DirectWriteForwarder を読み込めず起動しない)、`LICENSE` と同梱ライブラリのライセンス表記を入れた zip にする。zip を展開して起動を確かめ、SHA-256 をリリースに書く
-- 新しい版をリリースして確認したら、古いリリースとタグを削除する(2026-12-01 ユーザー指示)
 
 ## README と LICENSE
 
