@@ -91,11 +91,13 @@ public sealed partial class CharacterPickerViewModel : ObservableObject
     private IReadOnlyDictionary<int, CharacterGainViewModel> _gains = new Dictionary<int, CharacterGainViewModel>();
 
     /// <param name="choices">選択肢。</param>
-    /// <param name="hasGain">収益と、切れ族かを出すか。出さなければ、相性を出す。</param>
-    public CharacterPickerViewModel(CharacterChoices choices, bool hasGain = false)
+    /// <param name="hasGain">収益と、絞り込みを出すか。出さなければ、相性を出す。</param>
+    /// <param name="hasFilter">収益を出さなくても、脚質と切れ族の絞り込みを出すか。</param>
+    public CharacterPickerViewModel(CharacterChoices choices, bool hasGain = false, bool hasFilter = false)
     {
         _choices = choices;
         HasGain = hasGain;
+        HasFilter = hasGain || hasFilter;
         Sorts = hasGain
             ? [new(CharacterSort.Name, "五十音"), new(CharacterSort.Gain, "バ身の合計")]
             : [new(CharacterSort.Name, "五十音"), new(CharacterSort.Affinity, "相性"), new(CharacterSort.TotalAffinity, "相性の合計")];
@@ -114,8 +116,15 @@ public sealed partial class CharacterPickerViewModel : ObservableObject
     /// <summary>並べ方。</summary>
     public IReadOnlyList<Choice<CharacterSort>> Sorts { get; }
 
-    /// <summary>収益と、切れ族かを出すか。それらの絞り込みも出す。</summary>
+    /// <summary>収益を出すか。</summary>
     public bool HasGain { get; }
+
+    /// <summary>切れ族かと、脚質・切れ族の絞り込みを出すか。</summary>
+    public bool HasFilter { get; }
+
+    /// <summary>脚質の絞り込みの説明。</summary>
+    public string StrategyToolTip => "適性が A 以上のウマ娘に絞り込み"
+        + (HasGain ? "、その脚質で計算した収益を出します" : "ます") + "。複数選べます";
 
     public static IReadOnlyList<int> UniqueLevels { get; } = [.. Enumerable.Range(1, FactorPlan.MaxUniqueLevel)];
 
@@ -257,7 +266,7 @@ public sealed partial class CharacterPickerViewModel : ObservableObject
     }
 
     private CharacterItem CreateItem(CharacterChoice choice) =>
-        new(choice, GetScore(choice), _gains.GetValueOrDefault(choice.Card.Id), HasGain);
+        new(choice, GetScore(choice), _gains.GetValueOrDefault(choice.Card.Id), HasFilter);
 
     /// <summary>脚質を絞り込んでいれば、その中で収益の最も大きいものを採用する。</summary>
     private CharacterItem CreateFilteredItem(CharacterChoice choice)

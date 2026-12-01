@@ -26,6 +26,9 @@
             <TabItem Header="因子周回" Padding="16,4">
                 <views:PlannerView DataContext="{Binding Planner}" />
             </TabItem>
+            <TabItem Header="終盤の加速" Padding="16,4" IsSelected="{Binding Acceleration.IsActive}">
+                <views:AccelerationView DataContext="{Binding DataContext.Acceleration, RelativeSource={RelativeSource AncestorType=Window}}" />
+            </TabItem>
             <TabItem Header="因子設計図" Padding="16,4">
                 <views:BlueprintView DataContext="{Binding Blueprint}" />
             </TabItem>

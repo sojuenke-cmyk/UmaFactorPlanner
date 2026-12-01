@@ -24,6 +24,12 @@ public sealed record SimulationOptions
     /// <summary>全開スパートの速度上昇の上限(m/s)。</summary>
     public double FullThrottleLimit { get; init; } = 1;
 
+    /// <summary>
+    /// 終盤以降、効果による速度の上昇を数えないか。速度は、効果の無いときの目標速度まで上がる。
+    /// 終盤開始までの速度の上昇と、加速の効果だけを調べるときに使う。
+    /// </summary>
+    public bool IgnoreFinalSpeedBonus { get; init; }
+
     public RushInterval? Rush { get; init; }
 
     /// <summary>助走の時間を含めるか。</summary>
@@ -39,12 +45,18 @@ public sealed record SimulationOptions
 public readonly record struct RaceSample(double Time, double Position, double Speed, double Hp);
 
 /// <summary>効果が働いた区間。</summary>
-public sealed record EffectActivation(string Name, double StartPosition, double? EndPosition);
+public sealed record EffectActivation(RaceEffect Effect, double StartPosition, double? EndPosition)
+{
+    public string Name => Effect.Name;
+}
 
 public sealed record RaceResult
 {
     /// <summary>走破タイム(秒)。</summary>
     public required double Time { get; init; }
+
+    /// <summary>終盤開始からゴールまでの時間(秒)。</summary>
+    public required double FinalTime { get; init; }
 
     public required double FinalHp { get; init; }
 
@@ -56,6 +68,12 @@ public sealed record RaceResult
 
     /// <summary>終盤開始からスパート目標速度に届くまでの時間(秒)。</summary>
     public double? SpurtAccelerationTime { get; init; }
+
+    /// <summary>坂による低下を含む、その場のスパート目標速度に、初めて届いた位置。</summary>
+    public double? FullSpeedPosition { get; init; }
+
+    /// <summary>終盤開始から、その場のスパート目標速度に初めて届くまでの時間(秒)。</summary>
+    public double? FullSpeedTime { get; init; }
 
     public required IReadOnlyList<EffectActivation> Activations { get; init; }
 
@@ -92,7 +110,8 @@ public static class RaceSimulator
         var rushStart = o.Rush is { } rush ? (rush.StartSection - 1) * course.SectionLength : double.PositiveInfinity;
 
         double time = 0, position = -course.RunUp, speed = StartSpeed, extraSpeed = 0, hp = profile.InitialHp;
-        double? gateTime = null, finalTime = null, spurtPosition = null, spurtTime = null, depleted = null, rushEnd = null;
+        var finalPassed = 0.0;
+        double? gateTime = null, finalTime = null, spurtPosition = null, spurtTime = null, fullPosition = null, fullTime = null, depleted = null, rushEnd = null;
         var dashing = true;
         var battling = false;
         var fullThrottle = false;
@@ -115,6 +134,7 @@ public static class RaceSimulator
 
             double targetBonus = 0, accelerationBonus = 0, currentBonus = 0, debuff = 0, throttleBonus = 0;
             var leadCompetition = false;
+            var arrivedSpeed = speed;
             foreach (var state in states)
             {
                 state.Update(time, position, ref speed);
@@ -131,6 +151,12 @@ public static class RaceSimulator
                 leadCompetition |= state.Effect.IsLeadCompetition;
             }
 
+            var ignoresBonus = isFinal && o.IgnoreFinalSpeedBonus;
+            if (ignoresBonus)
+            {
+                targetBonus = currentBonus = throttleBonus = 0;
+            }
+
             var isPaceDown = paceDown && position < course.SectionLength;
             var penalty = RaceFormulas.UphillPenalty(course.GetUphillGrade(position), profile.Adjusted.Power);
 
@@ -143,12 +169,21 @@ public static class RaceSimulator
                     spurtTime ??= time;
                 }
 
-                fullThrottle |= canFullThrottle && speed >= profile.SpurtSpeed - penalty;
+                if (speed >= profile.SpurtSpeed - penalty)
+                {
+                    fullThrottle = canFullThrottle;
+                    fullPosition ??= position;
+                    fullTime ??= time;
+                }
             }
 
             var target = (isFinal ? profile.SpurtSpeed : profile.TargetSpeeds[section] * (isPaceDown ? PaceDownRate : 1))
                 - penalty + targetBonus + (battling ? staminaBattleSpeed : 0);
             target = Math.Max(target, profile.MinimumSpeed) + currentBonus;
+            if (ignoresBonus)
+            {
+                speed = Math.Min(speed, Math.Max(arrivedSpeed, target));
+            }
 
             var acceleration = profile.Accelerations[section] * (penalty > 0 ? UphillAccelerationRate : 1) + accelerationBonus;
             if (isFinal && o.ConservedPower && time - finalTime < o.ConservedPowerDuration)
@@ -209,8 +244,17 @@ public static class RaceSimulator
                 depleted ??= position;
             }
 
+            var nextPosition = step < o.TimeStep ? course.Distance : position + movingSpeed * step;
+            if (!isFinal && nextPosition >= course.FinalStart)
+            {
+                // 終盤開始を通過した時刻は、刻みの途中まで求める。終盤だけを比べるときは、刻みもそこで切る。
+                var reach = (course.FinalStart - position) / movingSpeed;
+                finalPassed = time + reach;
+                (step, nextPosition) = o.IgnoreFinalSpeedBonus ? (reach, course.FinalStart) : (step, nextPosition);
+            }
+
             time += step;
-            position = step < o.TimeStep ? course.Distance : position + movingSpeed * step;
+            position = nextPosition;
             speed = nextSpeed;
             extraSpeed = nextExtra;
         }
@@ -218,12 +262,15 @@ public static class RaceSimulator
         return new()
         {
             Time = o.IncludeRunUp ? time : time - (gateTime ?? 0),
+            FinalTime = time - finalPassed,
             FinalHp = hp,
             HpDepletedPosition = depleted,
             SpurtReachedPosition = spurtPosition,
             SpurtAccelerationTime = spurtTime - finalTime,
+            FullSpeedPosition = fullPosition,
+            FullSpeedTime = fullTime - finalTime,
             Activations = [.. states.Where(s => s.StartPosition is not null)
-                .Select(s => new EffectActivation(s.Effect.Name, s.StartPosition!.Value, s.EndPosition))],
+                .Select(s => new EffectActivation(s.Effect, s.StartPosition!.Value, s.EndPosition))],
             Samples = samples,
         };
     }

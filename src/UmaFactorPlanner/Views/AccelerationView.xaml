@@ -1,0 +1,269 @@
+<UserControl x:Class="UmaFactorPlanner.Views.AccelerationView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:views="clr-namespace:UmaFactorPlanner.Views"
+             xmlns:vm="clr-namespace:UmaFactorPlanner.ViewModels"
+             mc:Ignorable="d" d:DataContext="{d:DesignInstance Type=vm:AccelerationViewModel}">
+    <DockPanel Margin="8">
+        <!-- 条件 -->
+        <StackPanel DockPanel.Dock="Top">
+            <WrapPanel Margin="0,0,0,4">
+                <Button Style="{StaticResource CommandButton}" Content="因子周回の条件を写す" Command="{Binding ImportCommand}"
+                        ToolTip="因子周回のタブの、レースの条件と本育成のウマ娘を写します" />
+                <views:EventButtons DataContext="{Binding Condition}" />
+                <TextBlock VerticalAlignment="Center" Foreground="#B00020" Text="{Binding Message}" />
+            </WrapPanel>
+            <views:ConditionView DataContext="{Binding Condition}" Margin="0,0,0,4" />
+            <DockPanel Margin="0,0,0,8">
+                <views:CharacterPickerView DockPanel.Dock="Left" DataContext="{Binding Character}" Margin="0,0,12,0" />
+                <StackPanel DockPanel.Dock="Left" Margin="0,0,24,0" VerticalAlignment="Center">
+                    <TextBlock FontWeight="Bold" Text="{Binding Character.Selected.Name, FallbackValue=ウマ娘を選ぶと、固有・覚醒・進化スキルが入ります}" />
+                    <WrapPanel Margin="0,4,0,0">
+                        <TextBlock Style="{StaticResource Label}" Margin="0,0,4,0" Text="固有 Lv" />
+                        <ComboBox Width="54" ItemsSource="{x:Static vm:CharacterPickerViewModel.UniqueLevels}" SelectedItem="{Binding UniqueLevel}" />
+                        <TextBlock Style="{StaticResource Label}" Text="脚色十分" />
+                        <TextBox Width="44" VerticalContentAlignment="Center" Text="{Binding ConservedPowerDuration, Delay=300, UpdateSourceTrigger=PropertyChanged}"
+                                 ToolTip="脚色十分の続く時間(秒)" />
+                        <TextBlock Style="{StaticResource Label}" Margin="2,0,0,0" Text="秒" />
+                    </WrapPanel>
+                    <WrapPanel Margin="0,4,0,0">
+                        <CheckBox Margin="0,0,12,0" Content="スタミナ勝負" IsChecked="{Binding StaminaBattle}"
+                                  ToolTip="スパート目標速度に届いた後の速度の上昇。早く届くほど、収益が増えます" />
+                        <CheckBox Content="全開スパート" IsChecked="{Binding FullThrottle}"
+                                  ToolTip="スパート目標速度に届いた後の速度の上昇。早く届くほど、収益が増えます" />
+                    </WrapPanel>
+                </StackPanel>
+                <Border VerticalAlignment="Center" Padding="14,8" Background="#F3F8FC" CornerRadius="4">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Left" Margin="0,0,20,0">
+                            <TextBlock Foreground="Gray" Text="加速による収益" />
+                            <TextBlock FontSize="20pt" FontWeight="Bold" Text="{Binding TotalText}" />
+                        </StackPanel>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock TextWrapping="Wrap" Text="{Binding OverlapText}" ToolTip="上限は、終盤開始と同時にスパート目標速度に届いたときの収益です" />
+                            <TextBlock Margin="0,4,0,0" TextWrapping="Wrap" Text="{Binding TimeText}" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+            </DockPanel>
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Bottom" Foreground="Gray" FontSize="10.25pt" TextWrapping="Wrap" Margin="0,4,0,0"
+                   Text="収益は、終盤開始からゴールまでの時間の差です。終盤の速度の上昇は数えません。中盤の速度は、終盤開始のときに残っていることによる、加速の短縮だけを数えます。緑は、パワーだけを数えます。他のウマ娘、下り坂加速モードなどは扱いません。印: ラ=区間のどこかで発動(候補の数値は平均)、展=展開に左右される(最も早い位置)" />
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="370" MinWidth="260" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="*" MinWidth="480" />
+            </Grid.ColumnDefinitions>
+            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Background="Transparent" />
+
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" MinHeight="120" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="*" MinHeight="120" />
+                </Grid.RowDefinitions>
+                <GridSplitter Grid.Row="1" HorizontalAlignment="Stretch" Background="Transparent" />
+
+                <!-- 発動するもの -->
+                <DockPanel>
+                    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
+                        <TextBlock Style="{StaticResource Head}" Margin="0,0,12,0" Text="発動するもの" />
+                        <Button Style="{StaticResource CommandButton}" Padding="8,0" Content="追加したスキルをすべて外す" Command="{Binding ClearAddedCommand}" />
+                    </WrapPanel>
+                    <DataGrid ItemsSource="{Binding Rows}" SelectedItem="{Binding SelectedRow}" AutoGenerateColumns="False" CanUserAddRows="False"
+                              CanUserDeleteRows="False" CanUserReorderColumns="False" HeadersVisibility="Column" SelectionMode="Single"
+                              GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E0E0E0" VerticalScrollBarVisibility="Auto">
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow">
+                                <Setter Property="ToolTip" Value="{Binding ToolTip}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding CanActivate}" Value="False">
+                                        <Setter Property="Foreground" Value="Gray" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsEnabled}" Value="False">
+                                        <Setter Property="Foreground" Value="Gray" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.RowStyle>
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="有効" SortMemberPath="IsEnabled">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" IsEnabled="{Binding CanActivate}"
+                                                  IsChecked="{Binding IsEnabled, UpdateSourceTrigger=PropertyChanged}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="種類" MinWidth="80" IsReadOnly="True" Binding="{Binding Source, Mode=OneWay}">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="VerticalAlignment" Value="Center" />
+                                        <Setter Property="Margin" Value="4,0" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTemplateColumn Header="スキル" Width="*" MinWidth="170" SortMemberPath="Name">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Grid VerticalAlignment="Center">
+                                            <ComboBox ItemsSource="{Binding Options}" SelectedItem="{Binding Option, UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="Text"
+                                                      ToolTip="進化先と進化元を選べます" Visibility="{Binding HasOptions, Converter={StaticResource HideEmpty}}" />
+                                            <TextBlock Margin="6,2" TextTrimming="CharacterEllipsis" Text="{Binding Name}">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding HasOptions}" Value="True">
+                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Grid>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="発動する位置(m)" Width="270">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <ItemsControl ItemsSource="{Binding Links}" VerticalAlignment="Center" Focusable="False">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <DockPanel Margin="4,1" ToolTip="{Binding ToolTip}">
+                                                        <TextBlock Width="18" VerticalAlignment="Center" Text="{Binding Label}" />
+                                                        <TextBox Width="56" Margin="0,0,6,0" TextAlignment="Right" IsEnabled="{Binding IsAdjustable}"
+                                                                 Text="{Binding Position, StringFormat=F0, UpdateSourceTrigger=LostFocus}" />
+                                                        <Slider VerticalAlignment="Center" Minimum="{Binding Minimum, Mode=OneWay}" Maximum="{Binding Maximum, Mode=OneWay}"
+                                                                Value="{Binding Position}" SmallChange="1" LargeChange="10" IsMoveToPointEnabled="True"
+                                                                Visibility="{Binding IsAdjustable, Converter={StaticResource HideEmpty}}" />
+                                                    </DockPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="働く区間" MinWidth="128" IsReadOnly="True" Binding="{Binding RangeText, Mode=OneWay}">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="VerticalAlignment" Value="Center" />
+                                        <Setter Property="Margin" Value="4,0" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="単体" MinWidth="58" IsReadOnly="True" Binding="{Binding Alone, Mode=OneWay, StringFormat=F2}"
+                                                ElementStyle="{StaticResource CenteredNumber}">
+                                <DataGridTextColumn.HeaderStyle>
+                                    <Style TargetType="DataGridColumnHeader">
+                                        <Setter Property="ToolTip" Value="ほかに何も働いていないときのバ身" />
+                                    </Style>
+                                </DataGridTextColumn.HeaderStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="重なり込み" MinWidth="80" IsReadOnly="True" Binding="{Binding Combined, Mode=OneWay, StringFormat=F2}"
+                                                ElementStyle="{StaticResource CenteredNumber}" FontWeight="Bold">
+                                <DataGridTextColumn.HeaderStyle>
+                                    <Style TargetType="DataGridColumnHeader">
+                                        <Setter Property="ToolTip" Value="有効なほかのものと同時に働くときのバ身。除くとこれだけ減ります。無効のものは、加えたときに増えるバ身" />
+                                    </Style>
+                                </DataGridTextColumn.HeaderStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="変化" MinWidth="58" IsReadOnly="True" Binding="{Binding LossText, Mode=OneWay}"
+                                                SortMemberPath="LossText" ElementStyle="{StaticResource CenteredNumber}">
+                                <DataGridTextColumn.HeaderStyle>
+                                    <Style TargetType="DataGridColumnHeader">
+                                        <Setter Property="ToolTip" Value="単体から重なり込みへの変化" />
+                                    </Style>
+                                </DataGridTextColumn.HeaderStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="期待値" MinWidth="62" IsReadOnly="True" Binding="{Binding Expected, Mode=OneWay, StringFormat=F2}"
+                                                ElementStyle="{StaticResource CenteredNumber}">
+                                <DataGridTextColumn.HeaderStyle>
+                                    <Style TargetType="DataGridColumnHeader">
+                                        <Setter Property="ToolTip" Value="位置がランダムなものの、重なり込みのバ身の平均" />
+                                    </Style>
+                                </DataGridTextColumn.HeaderStyle>
+                            </DataGridTextColumn>
+                            <DataGridTemplateColumn MinWidth="58">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Margin="4,1" Padding="6,0" VerticalAlignment="Center" Content="外す" CommandParameter="{Binding}"
+                                                Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                Visibility="{Binding CanRemove, Converter={StaticResource HideEmpty}}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+
+                <!-- 現在速度の推移 -->
+                <DockPanel Grid.Row="2">
+                    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
+                        <TextBlock Style="{StaticResource Head}" Margin="0,0,12,0" Text="現在速度の推移" />
+                        <CheckBox Margin="0,0,12,0" VerticalAlignment="Center" Content="コース全体" IsChecked="{Binding ShowWholeCourse}" />
+                        <Button Style="{StaticResource CommandButton}" Padding="8,0" Content="比較をやめる" Command="{Binding ClearSelectionCommand}"
+                                ToolTip="上の一覧で行を選ぶと、それが無いとき(無効のものは、あるとき)の走行を比べます" />
+                        <TextBlock VerticalAlignment="Center" Foreground="Gray" Text="行を選ぶと、それが無いとき(無効のものは、あるとき)と比べます" />
+                    </WrapPanel>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                        <views:RaceChart Data="{Binding Chart}" />
+                    </ScrollViewer>
+                </DockPanel>
+            </Grid>
+
+            <!-- 候補 -->
+            <DockPanel>
+                <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
+                    <TextBlock Style="{StaticResource Head}" Margin="0,0,8,0" Text="スキルを追加" />
+                    <TextBox Width="110" Margin="0,0,8,0" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="スキル名と、継承固有のウマ娘の名前で絞り込み。入力すると、収益の無いスキルも出ます" />
+                    <ItemsControl ItemsSource="{Binding EffectGroups}" Focusable="False">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <ToggleButton MinWidth="30" Margin="0,0,2,0" Padding="4,1" Content="{Binding Name}" IsChecked="{Binding IsOn}"
+                                              ToolTip="効果で絞り込み。複数選べます。何も選ばなければすべて" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </WrapPanel>
+                <Button DockPanel.Dock="Bottom" Margin="0,4,0,0" Padding="8,2" Content="選んだスキルを追加"
+                        Command="{Binding AddCommand}" CommandParameter="{Binding SelectedCandidate}" />
+                <DataGrid ItemsSource="{Binding Candidates}" SelectedItem="{Binding SelectedCandidate}" AutoGenerateColumns="False" IsReadOnly="True"
+                          CanUserReorderColumns="False" HeadersVisibility="Column" SelectionMode="Single" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E0E0E0">
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Setter Property="ToolTip" Value="{Binding ToolTip}" />
+                        </Style>
+                    </DataGrid.RowStyle>
+                    <DataGrid.InputBindings>
+                        <MouseBinding MouseAction="LeftDoubleClick" Command="{Binding AddCommand}" CommandParameter="{Binding SelectedCandidate}" />
+                    </DataGrid.InputBindings>
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header="スキル" Width="*" MinWidth="140" SortMemberPath="Name">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="4,0" VerticalAlignment="Center">
+                                        <TextBlock TextTrimming="CharacterEllipsis" Text="{Binding Name}" />
+                                        <TextBlock FontSize="9.5pt" Foreground="Gray" TextTrimming="CharacterEllipsis" Text="{Binding Detail}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="印" Binding="{Binding Marks, Mode=OneWay}" ElementStyle="{StaticResource CenteredNumber}" />
+                        <DataGridTextColumn Header="加えると" MinWidth="70" Binding="{Binding Gain, StringFormat=+0.00;-0.00;0.00}" ElementStyle="{StaticResource CenteredNumber}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Grid>
+    </DockPanel>
+</UserControl>

@@ -50,6 +50,7 @@ public partial class App : Application
         builder.Services.AddSingleton<CharacterChoices>();
         builder.Services.AddSingleton<SupportChoices>();
         builder.Services.AddSingleton<PlannerViewModel>();
+        builder.Services.AddSingleton<AccelerationViewModel>();
         builder.Services.AddSingleton<BlueprintViewModel>();
         builder.Services.AddSingleton<MainViewModel>();
         builder.Services.AddSingleton<MainWindow>();

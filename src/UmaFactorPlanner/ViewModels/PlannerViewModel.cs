@@ -491,7 +491,8 @@ public sealed partial class PlannerViewModel : ObservableObject
     private static Scenario GetScenario(IReadOnlyList<Scenario> scenarios, int? id) =>
         scenarios.FirstOrDefault(s => s.Id == id) ?? scenarios[0];
 
-    private FactorPlan CreatePlan() => Condition.Apply(new()
+    /// <summary>今の内容の計画。</summary>
+    public FactorPlan CreatePlan() => Condition.Apply(new()
     {
         Id = _id,
         Name = string.IsNullOrWhiteSpace(Name) ? "名前なし" : Name.Trim(),
@@ -533,7 +534,7 @@ public sealed partial class PlannerViewModel : ObservableObject
     {
         var evaluator = new SkillEvaluator(plan.CreateContext(_courses));
         return [.. _skills.Skills
-            .Where(s => s.Form is SkillForm.Common or SkillForm.Rare || s.IsInherited)
+            .Where(s => (s.Form is SkillForm.Common or SkillForm.Rare || s.IsInherited) && !s.IsSpecial)
             .AsParallel().AsOrdered().WithDegreeOfParallelism(Math.Max(1, Environment.ProcessorCount - 2))
             .Select(s => cancellationToken.IsCancellationRequested ? null : evaluator.Evaluate(s))
             .OfType<SkillEvaluation>()
@@ -689,7 +690,7 @@ public sealed partial class PlannerViewModel : ObservableObject
                 row = new(
                     gain, main, farm,
                     string.Join("、", _analyzer.FindScenarios(gain.Skill.Id).Select(s => s.Scenario.Name).Distinct()),
-                    _inheritedOwners.GetValueOrDefault(GetInheritedId(gain.Skill)),
+                    GetInheritedOwner(gain.Skill),
                     OnToggled);
             }
 
@@ -700,6 +701,9 @@ public sealed partial class PlannerViewModel : ObservableObject
         _rowById = rows.ToDictionary(r => r.Skill.Id);
         Filter();
     }
+
+    /// <summary>継承固有の持ち主。継承固有でなければ null。</summary>
+    public CharacterChoice? GetInheritedOwner(Skill skill) => _inheritedOwners.GetValueOrDefault(GetInheritedId(skill));
 
     /// <summary>継承固有の ID。その進化なら、進化元のもの。</summary>
     private static int GetInheritedId(Skill skill) =>

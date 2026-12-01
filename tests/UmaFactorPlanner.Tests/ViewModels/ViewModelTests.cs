@@ -41,6 +41,9 @@ public sealed class ViewModelTests : IDisposable
         TargetCount = targetCount,
     };
 
+    private static AccelerationViewModel CreateAcceleration(PlannerViewModel planner) =>
+        new(Courses, Skills, new(Skills, Cards), Characters, RaceEventCatalog.LoadDefault(), planner);
+
     private static BlueprintViewModel CreateBlueprint(PlanStore store) => new(
         store, new(Cards, AffinityCalculator.LoadDefault(), SuccessionParameters.LoadDefault()), Characters, new YesDialogs());
 
@@ -56,6 +59,9 @@ public sealed class ViewModelTests : IDisposable
         Assert.Equal(40, planner.Rows.Count(r => r.IsTarget));
         Assert.Equal(planner.Rows.OrderByDescending(r => r.Average).Select(r => r.Skill.Id), planner.Rows.Select(r => r.Skill.Id));
         Assert.DoesNotContain(planner.Rows, r => r.Name is "逃げ直線○" or "短距離直線○");
+        planner.ShowRare = true;
+        Assert.DoesNotContain(planner.Rows, r => r.Skill.IsSpecial);
+        planner.ShowRare = false;
         Assert.NotEmpty(planner.Candidates);
 
         // 本育成のカードのヒントにあるスキルは、一覧からも狙いからも外れる。
@@ -877,6 +883,129 @@ public sealed class ViewModelTests : IDisposable
         await reopened.DeleteCommand.ExecuteAsync(null);
         Assert.Empty(reopened.Blueprints);
         Assert.Null(reopened.Generations[0][0].Character);
+    }
+
+    [Fact]
+    public async Task 終盤の加速に育成ウマ娘のスキルを入れ発動位置と有効を変える()
+    {
+        var planner = CreatePlanner(CreateStore(), 0);
+        planner.Condition.Course = Courses.Get("東京", Surface.Turf, 2400);
+        planner.Condition.Strategy = Strategy.LateSurger;
+        planner.Character.Select(100101);
+        var view = CreateAcceleration(planner);
+
+        // 開くまでは計算しない。
+        Assert.Same(Task.CompletedTask, view.Refreshing);
+
+        // 初めて開いたときに、因子周回の条件とウマ娘を写す。
+        view.IsActive = true;
+        await view.Refreshing;
+        Assert.Equal(("", Strategy.LateSurger, 100101), (view.Message, view.Condition.Strategy, view.Character.Selected?.Card.Id));
+        var card = view.Character.Selected!.Card;
+        Assert.Equal(
+            [0, .. card.AwakeningSkills.Select(s => s.Level)],
+            view.Rows.Where(r => r.Kind == AccelerationRowKind.Character).Select(r => r.Key));
+        Assert.Equal("シューティングスター", view.Rows[0].Name);
+        Assert.Contains(view.Rows, r => r is { HasOptions: true, Option.Skill.Form: SkillForm.Evolved });
+        Assert.All(view.Rows, r => Assert.Equal(r.CanActivate, r.Gain is not null));
+        Assert.NotNull(view.Chart);
+
+        // 収益は出さず、脚質と切れ族で絞り込める。
+        var picker = view.Character;
+        Assert.Equal((true, false), (picker.HasFilter, picker.HasGain));
+        picker.Strategies.Single(o => o.Value == Strategy.LateSurger).IsOn = true;
+        picker.OnlyFastLearner = true;
+        Assert.NotEmpty(picker.Items);
+        Assert.All(picker.Items, i => Assert.True(i.Choice.IsFastLearner && i.Choice.Strategies.Contains(Strategy.LateSurger)));
+        Assert.All(picker.Items, i => Assert.NotEqual("", i.FastLearnerMark));
+
+        // LOH など、特殊なスキルは、名前で探しても出さない。
+        view.SearchText = "ヒーロー";
+        Assert.DoesNotContain(view.Candidates, c => c.Name.EndsWith("ヒーロー", StringComparison.Ordinal));
+        view.SearchText = "";
+        Assert.DoesNotContain(view.Candidates, c => c.Skill.IsSpecial);
+
+        // 進化先を選び直せる。条件を変えても、選んだものを保つ。
+        var evolved = view.Rows.First(r => r.Options.Count(o => o.Placement is not null) > 1);
+        evolved.Option = evolved.Options.Last(o => o.Placement is not null);
+        var chosen = evolved.Option;
+        view.UniqueLevel = 5;
+        await view.Refreshing;
+        Assert.Equal(chosen.Skill.Id, evolved.Option!.Skill.Id);
+
+        // スキルを加えると、ほかの収益が減る。
+        var first = view.Candidates[0];
+        view.AddCommand.Execute(first);
+        await view.Refreshing;
+        var row = Assert.Single(view.Rows, r => r.CanRemove);
+        Assert.Equal((first.Name, true, row), (row.Name, row.IsEnabled, view.SelectedRow));
+        Assert.True(row.Combined > 0);
+        Assert.DoesNotContain(view.Candidates, c => c.Skill.Id == first.Skill.Id);
+        Assert.Contains(view.Chart!.Series, s => s.Role == RaceChartRole.Compared);
+        view.AddCommand.Execute(view.Candidates.First(c => c.IsRandom && c.Skill.EffectGroups.HasFlag(SkillEffectGroups.Acceleration)));
+        await view.Refreshing;
+        Assert.True(row.Combined < row.Alone);
+
+        // 位置のランダムなスキルは、区間の中で動かせる。
+        var random = view.Rows.Last(r => r.CanRemove);
+        var link = random.Links[0];
+        Assert.NotNull(random.Expected);
+        Assert.True(link is { IsAdjustable: true, IsAdjusted: false });
+        link.Position = 0;
+        await view.Refreshing;
+        Assert.Equal(link.Minimum, link.Position);
+        var earliest = random.Combined;
+        link.Position = 99999;
+        await view.Refreshing;
+        Assert.Equal(link.Maximum, link.Position);
+        Assert.True(random.Combined < earliest);
+
+        // 無効にしても、加えたときの収益を出す。
+        row.IsEnabled = false;
+        await view.Refreshing;
+        Assert.True(row is { Combined: > 0, RangeText: "" });
+        Assert.DoesNotContain(view.Chart!.Bars, b => b.Name == row.Name);
+
+        // ウマ娘を変えると、そのウマ娘のスキルに入れ替わる。手で加えたスキルは残る。
+        view.Character.Select(null);
+        await view.Refreshing;
+        Assert.DoesNotContain(view.Rows, r => r.Kind == AccelerationRowKind.Character);
+        Assert.Equal(2, view.Rows.Count(r => r.CanRemove));
+        view.RemoveCommand.Execute(row);
+        view.ClearAddedCommand.Execute(null);
+        await view.Refreshing;
+        Assert.Equal([AccelerationRowKind.ConservedPower, AccelerationRowKind.Duel], view.Rows.Select(r => r.Kind));
+    }
+
+    [Fact]
+    public async Task 終盤の加速はおかしな入力を計算しない()
+    {
+        var view = CreateAcceleration(CreatePlanner(CreateStore(), 0));
+        view.IsActive = true;
+        await view.Refreshing;
+        Assert.Equal("", view.Message);
+
+        // 続けて変えても、最後の計算だけが残る。
+        var refreshes = new List<Task>();
+        foreach (var level in new[] { 1, 2, 3, 4 })
+        {
+            view.UniqueLevel = level;
+            refreshes.Add(view.Refreshing);
+            view.Rows[^1].IsEnabled ^= true;
+            refreshes.Add(view.Refreshing);
+        }
+
+        await Task.WhenAll(refreshes);
+        Assert.Equal("", view.Message);
+
+        view.ConservedPowerDuration = -1;
+        await view.Refreshing;
+        Assert.Contains("脚色十分", view.Message);
+
+        view.ConservedPowerDuration = 3;
+        view.Condition.Speed = 0;
+        await view.Refreshing;
+        Assert.Contains("能力", view.Message);
     }
 
     private sealed class YesDialogs : IDialogService

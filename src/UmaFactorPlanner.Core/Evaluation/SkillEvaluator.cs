@@ -60,8 +60,10 @@ public sealed record SkillEvaluation
 /// <summary>スキルを、そのコースでのバ身差で評価する。順位などの条件は満たすものとして扱う。</summary>
 public sealed class SkillEvaluator
 {
-    private const int SelfTarget = 1;
     private const int SampleCount = 8;
+
+    /// <summary>区間を等分した中央の位置。0 が最速、1 が最遅。</summary>
+    private static IReadOnlyList<double> SampleRatios { get; } = [.. Enumerable.Range(0, SampleCount).Select(i => (i + 0.5) / SampleCount)];
 
     private readonly RaceContext _context;
     private readonly RunnerProfile _profile;
@@ -91,14 +93,14 @@ public sealed class SkillEvaluator
     /// <param name="uniqueLevel">固有スキルの Lv。</param>
     public SkillEvaluation Evaluate(Skill skill, int uniqueLevel = 1)
     {
-        var chain = SelectPatterns(skill);
-        if (chain.Count == 0)
+        if (SkillPlacement.Create(skill, _resolver) is not { } placement)
         {
             return new() { Skill = skill, CanActivate = false };
         }
 
-        var profile = ApplyPassives(chain);
-        var values = GetRatios(chain[0].Range).Select(r => GetBashin(skill, chain, profile, r, uniqueLevel)).ToArray();
+        var chain = placement.Links;
+        var profile = ApplyPassives(placement.Passives);
+        var values = GetRatios(chain[0].Range).Select(r => GetBashin(placement, profile, r, uniqueLevel)).ToArray();
         var effects = chain.SelectMany(c => c.Pattern.Effects).ToArray();
         return new()
         {
@@ -110,90 +112,23 @@ public sealed class SkillEvaluator
             IsRandom = chain[0].Range.IsRandom,
             Assumptions = [.. chain.SelectMany(c => c.Range.Assumptions).Distinct()],
             Bashin = new(values[0], values.Length > 2 ? values[1..^1].Average() : values[0], values[^1], values.Max()),
-            Recovery = effects.Where(e => e is { Target: SelfTarget, Type: SkillEffect.Types.Recovery }).Sum(e => e.ActualValue),
-            HasOtherEffects = effects.Any(e => e.Target != SelfTarget || !IsSupported(e.Type)),
+            Recovery = effects.Where(e => e is { IsSelf: true, Type: SkillEffect.Types.Recovery }).Sum(e => e.ActualValue),
+            HasOtherEffects = effects.Any(e => !e.IsSelf || !IsSupported(e.Type)),
         };
     }
 
-    /// <summary>
-    /// 働くパターンを選ぶ。条件の厳しいものから順に並んでいるので、最初に発動しうるものと、それに続くものを使う。
-    /// </summary>
-    private List<(SkillPattern Pattern, ActivationRange Range)> SelectPatterns(Skill skill)
-    {
-        var result = new List<(SkillPattern, ActivationRange)>();
-        foreach (var pattern in skill.Patterns)
-        {
-            var range = _resolver.Resolve(pattern);
-            if (!range.CanActivate || range.FollowsOther != result.Count > 0)
-            {
-                continue;
-            }
-
-            result.Add((pattern, range));
-        }
-
-        return result;
-    }
-
-    private static double[] GetRatios(ActivationRange range)
-    {
-        if (!range.HasVariation)
-        {
-            return [0];
-        }
-
+    private static double[] GetRatios(ActivationRange range) =>
         // 最速、区間を等分した中央、最遅の順。平均は等分した中央だけで求める。
-        return [0, .. Enumerable.Range(0, SampleCount).Select(i => (i + 0.5) / SampleCount), 1];
-    }
+        range.HasVariation ? [0, .. SampleRatios, 1] : [0];
 
-    private RunnerProfile ApplyPassives(List<(SkillPattern Pattern, ActivationRange Range)> chain)
+    private RunnerProfile ApplyPassives(RunnerStats passives) => passives == default ? _profile : RunnerProfile.Create(
+        _profile.Condition with { GreenSkillBonus = _profile.Condition.GreenSkillBonus + passives },
+        _context.Course, _profile.Ground, _profile.Parameters);
+
+    private double GetBashin(SkillPlacement placement, RunnerProfile profile, double ratio, int uniqueLevel)
     {
-        var bonus = _profile.Condition.GreenSkillBonus;
-        var passives = chain.Where(c => c.Pattern.DurationSeconds is null)
-            .SelectMany(c => c.Pattern.Effects).Where(e => e.Target == SelfTarget).ToArray();
-        if (passives.Length == 0)
-        {
-            return _profile;
-        }
-
-        double Sum(int type) => passives.Where(e => e.Type == type).Sum(e => e.ActualValue);
-        var condition = _profile.Condition with
-        {
-            GreenSkillBonus = new(
-                bonus.Speed + Sum(SkillEffect.Types.Speed),
-                bonus.Stamina + Sum(SkillEffect.Types.Stamina),
-                bonus.Power + Sum(SkillEffect.Types.Power),
-                bonus.Guts + Sum(SkillEffect.Types.Guts),
-                bonus.Wisdom + Sum(SkillEffect.Types.Wisdom)),
-        };
-        return RunnerProfile.Create(condition, _context.Course, _profile.Ground, _profile.Parameters);
-    }
-
-    private double GetBashin(
-        Skill skill,
-        List<(SkillPattern Pattern, ActivationRange Range)> chain,
-        RunnerProfile profile,
-        double ratio,
-        int uniqueLevel)
-    {
-        var effects = new List<RaceEffect>();
-        var previous = 0.0;
-        for (var i = 0; i < chain.Count; i++)
-        {
-            var (pattern, range) = chain[i];
-            var zone = i == 0 ? range.Zone : range.Zone.From(previous);
-            if (zone.At(range.HasVariation ? ratio : 0) is not { } position)
-            {
-                break;
-            }
-
-            previous = position;
-            if (pattern.DurationSeconds is { } duration && CreateEffect(skill, pattern, duration, position, uniqueLevel) is { } effect)
-            {
-                effects.Add(effect);
-            }
-        }
-
+        var positions = placement.GetPositions(r => r.HasVariation ? ratio : 0);
+        var effects = placement.CreateEffects(_profile, positions, uniqueLevel);
         if (effects.Count == 0 && ReferenceEquals(profile, _profile))
         {
             return 0;
@@ -201,31 +136,6 @@ public sealed class SkillEvaluator
 
         var time = RaceSimulator.Run(profile, [.. _preconditions, .. effects], _options).Time;
         return RaceFormulas.ToBashin(_baseTime - time, _profile.SpurtSpeed);
-    }
-
-    private RaceEffect? CreateEffect(Skill skill, SkillPattern pattern, double duration, double position, int uniqueLevel)
-    {
-        var scale = _profile.Parameters.UniqueLevel;
-        var isUnique = skill.Kind == SkillKind.Unique;
-        double Sum(int type, double[] levels) =>
-            pattern.Effects.Where(e => e.Target == SelfTarget && e.Type == type).Sum(e => e.ActualValue)
-            * (isUnique ? levels[uniqueLevel - 1] : 1);
-
-        var definition = new SkillDefinition
-        {
-            Name = skill.Name,
-            Kind = skill.Kind,
-            Level = isUnique ? uniqueLevel : 1,
-            BaseDuration = duration,
-            TargetSpeed = Sum(SkillEffect.Types.TargetSpeed, scale.TargetSpeed),
-            Acceleration = Sum(SkillEffect.Types.Acceleration, scale.Acceleration),
-            CurrentSpeed = Sum(SkillEffect.Types.CurrentSpeed, scale.CurrentSpeed),
-            FullThrottle = pattern.Effects
-                .Where(e => e is { Target: SelfTarget, Type: SkillEffect.Types.FullThrottle }).Sum(e => e.ActualValue),
-        };
-        return definition is { TargetSpeed: 0, Acceleration: 0, CurrentSpeed: 0, FullThrottle: 0 }
-            ? null
-            : definition.ToEffect(new(position), _profile);
     }
 
     private static bool IsSupported(int type) => type is

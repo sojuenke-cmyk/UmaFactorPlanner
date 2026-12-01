@@ -192,6 +192,13 @@ public sealed record Skill
     [JsonIgnore]
     public bool HasFactor => Form == SkillForm.Common && GroupRate == 1 && NeedSkillPoint > 0 && !NoFactor;
 
+    /// <summary>
+    /// リーグ オブ ヒーローズや、一部のシナリオ・イベントでだけ発動する、特殊なスキルか。
+    /// 習得の対象でなく、ID が通常の範囲(30 万未満)の外にある。
+    /// </summary>
+    [JsonIgnore]
+    public bool IsSpecial => Form is SkillForm.Common or SkillForm.Rare && NeedSkillPoint is null && Id >= 300000;
+
     /// <summary>固有スキルの持ち主の育成ウマ娘。</summary>
     public int? CharacterCardId { get; init; }
 

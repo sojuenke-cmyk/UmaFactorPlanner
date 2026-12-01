@@ -1,7 +1,11 @@
 namespace UmaFactorPlanner.Core.Racing;
 
 /// <summary>5 つの基礎能力。</summary>
-public readonly record struct RunnerStats(double Speed, double Stamina, double Power, double Guts, double Wisdom);
+public readonly record struct RunnerStats(double Speed, double Stamina, double Power, double Guts, double Wisdom)
+{
+    public static RunnerStats operator +(RunnerStats a, RunnerStats b) => new(
+        a.Speed + b.Speed, a.Stamina + b.Stamina, a.Power + b.Power, a.Guts + b.Guts, a.Wisdom + b.Wisdom);
+}
 
 /// <summary>出走するウマ娘の条件。</summary>
 public sealed record RunnerCondition

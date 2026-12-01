@@ -1,0 +1,24 @@
+<UserControl x:Class="UmaFactorPlanner.Views.EventButtons"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:UmaFactorPlanner.ViewModels"
+             mc:Ignorable="d" d:DataContext="{d:DesignInstance Type=vm:ConditionViewModel}">
+    <StackPanel Orientation="Horizontal">
+        <TextBlock Style="{StaticResource Label}" Text="対人イベント" />
+        <ItemsControl ItemsSource="{Binding Events}" Focusable="False">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Button Style="{StaticResource CommandButton}" Content="{Binding Text}" ToolTip="{Binding ToolTip}" CommandParameter="{Binding}"
+                            Command="{Binding DataContext.SetEventCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>

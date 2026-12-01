@@ -7,17 +7,6 @@
              xmlns:views="clr-namespace:UmaFactorPlanner.Views"
              xmlns:vm="clr-namespace:UmaFactorPlanner.ViewModels"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance Type=vm:PlannerViewModel}">
-    <UserControl.Resources>
-        <Style x:Key="Label" TargetType="TextBlock">
-            <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Margin" Value="8,0,4,0" />
-            <Setter Property="Foreground" Value="Gray" />
-        </Style>
-        <Style x:Key="Head" TargetType="TextBlock">
-            <Setter Property="FontWeight" Value="Bold" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-        </Style>
-    </UserControl.Resources>
     <DockPanel Margin="8">
         <!-- 条件 -->
         <StackPanel DockPanel.Dock="Top">
@@ -28,48 +17,10 @@
                 <Button Style="{StaticResource CommandButton}" Content="複製" Command="{Binding CopyCommand}" />
                 <Button Style="{StaticResource CommandButton}" Content="新しい計画" Command="{Binding NewCommand}" />
                 <Button Style="{StaticResource CommandButton}" Content="削除" Command="{Binding DeleteCommand}" />
-                <TextBlock Style="{StaticResource Label}" Text="対人イベント" />
-                <ItemsControl ItemsSource="{Binding Condition.Events}" Focusable="False">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <StackPanel Orientation="Horizontal" />
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Button Style="{StaticResource CommandButton}" Content="{Binding Text}" ToolTip="{Binding ToolTip}" CommandParameter="{Binding}"
-                                    Command="{Binding DataContext.Condition.SetEventCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                <views:EventButtons DataContext="{Binding Condition}" />
                 <TextBlock VerticalAlignment="Center" Foreground="#B00020" Text="{Binding Message}" />
             </WrapPanel>
-            <WrapPanel DataContext="{Binding Condition}" Margin="0,0,0,4">
-                <TextBlock Style="{StaticResource Label}" Margin="0,0,4,0" Text="コース" />
-                <ComboBox Width="130" ItemsSource="{Binding Tracks}" SelectedItem="{Binding Track}" MaxDropDownHeight="420" ToolTip="レース場" />
-                <ComboBox Width="140" Margin="4,0,0,0" ItemsSource="{Binding TrackCourses}" SelectedItem="{Binding SelectedCourse}" DisplayMemberPath="ShortName"
-                          MaxDropDownHeight="420" ToolTip="{Binding Note}" />
-                <TextBlock Style="{StaticResource Label}" Text="脚質" />
-                <ComboBox Width="78" ItemsSource="{x:Static vm:Labels.Strategies}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Strategy}" />
-                <TextBlock Style="{StaticResource Label}" Text="バ場" />
-                <ComboBox Width="68" ItemsSource="{x:Static vm:Labels.Grounds}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Ground}" />
-                <TextBlock Style="{StaticResource Label}" Text="季節" />
-                <ComboBox Width="98" ItemsSource="{x:Static vm:Labels.Seasons}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Season}" />
-                <TextBlock Style="{StaticResource Label}" Text="天候" />
-                <ComboBox Width="98" ItemsSource="{x:Static vm:Labels.Weathers}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Weather}" />
-                <TextBlock Style="{StaticResource Label}" Text="能力" />
-                <TextBox Width="52" Text="{Binding Speed, Delay=300, UpdateSourceTrigger=PropertyChanged}" ToolTip="スピード" />
-                <TextBox Width="52" Text="{Binding Stamina, Delay=300, UpdateSourceTrigger=PropertyChanged}" ToolTip="スタミナ" />
-                <TextBox Width="52" Text="{Binding Power, Delay=300, UpdateSourceTrigger=PropertyChanged}" ToolTip="パワー" />
-                <TextBox Width="52" Text="{Binding Guts, Delay=300, UpdateSourceTrigger=PropertyChanged}" ToolTip="根性" />
-                <TextBox Width="52" Text="{Binding Wisdom, Delay=300, UpdateSourceTrigger=PropertyChanged}" ToolTip="賢さ" />
-                <TextBlock Style="{StaticResource Label}" Text="距離" />
-                <ComboBox Width="54" ItemsSource="{x:Static vm:Labels.Aptitudes}" SelectedItem="{Binding DistanceAptitude}" />
-                <TextBlock Style="{StaticResource Label}" Text="バ場適性" />
-                <ComboBox Width="54" ItemsSource="{x:Static vm:Labels.Aptitudes}" SelectedItem="{Binding SurfaceAptitude}" />
-                <TextBlock Style="{StaticResource Label}" Text="やる気" />
-                <ComboBox Width="90" ItemsSource="{x:Static vm:Labels.Moods}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Mood}" />
-            </WrapPanel>
+            <views:ConditionView DataContext="{Binding Condition}" Margin="0,0,0,4" />
 
             <!-- 編成 -->
             <WrapPanel Margin="0,0,0,8">

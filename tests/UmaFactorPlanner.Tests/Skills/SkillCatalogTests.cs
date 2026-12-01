@@ -190,4 +190,15 @@ public class SkillCatalogTests
 
         Assert.Equal(expected, skill.EffectGroups);
     }
+
+    [Theory]
+    [InlineData("アウトサイドヒーロー", true)]
+    [InlineData("夢の走り", true)]
+    [InlineData("ダートレースへの想い", true)]
+    [InlineData("未来を拓く奇跡", false)]
+    [InlineData("アオハル燃焼・力", false)]
+    [InlineData("お待ちどおさま！", false)]
+    [InlineData("再燃焼", false)]
+    public void 特殊なスキルを見分ける(string name, bool expected) =>
+        Assert.Equal(expected, SkillCatalog.LoadDefault().Skills.Single(s => s.Name == name).IsSpecial);
 }

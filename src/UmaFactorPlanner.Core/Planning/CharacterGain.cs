@@ -79,6 +79,28 @@ public sealed class CharacterGainCalculator(SkillCatalog skills, CardCatalog car
         return [.. Strategies.Where(s => card.Aptitudes.Get(s) <= (limit > Aptitude.A ? limit : Aptitude.A))];
     }
 
+    /// <summary>
+    /// 固有スキルと、すべての覚醒スキル。覚醒スキルは、進化先と進化元を 1 つの組にする。
+    /// 発動するもののうち、バ身の最も大きい進化先、進化元の順に採用する。
+    /// </summary>
+    /// <param name="card">育成ウマ娘。</param>
+    /// <param name="evaluate">スキルの評価。発動しなければ null。</param>
+    public IReadOnlyList<CharacterSkillGroup> GetSkills(CharacterCard card, Func<Skill, SkillEvaluation?> evaluate) =>
+    [
+        new(new(GetUnique(card, skills), null, evaluate(GetUnique(card, skills))), []),
+        .. card.AwakeningSkills.Select(a =>
+        {
+            CharacterSkill Create(Skill skill) => new(skill, a.Level, evaluate(skill));
+            CharacterSkill[] options =
+            [
+                .. skills.GetEvolutions(a.SkillId, card.Id).Select(Create).OrderByDescending(s => s.Bashin),
+                Create(skills.Get(a.SkillId)),
+            ];
+            CharacterSkill[] sorted = [.. options.OrderByDescending(s => s.Evaluation is not null)];
+            return new CharacterSkillGroup(sorted[0], sorted[1..]);
+        }),
+    ];
+
     private CharacterGain Calculate(CharacterCard card, Strategy strategy, Func<Skill, SkillEvaluation?> evaluate)
     {
         CharacterSkill Create(Skill skill, int? level) => new(skill, level, evaluate(skill));
