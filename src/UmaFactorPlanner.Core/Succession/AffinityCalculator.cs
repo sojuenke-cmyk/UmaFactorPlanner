@@ -53,7 +53,7 @@ public sealed class AffinityCalculator
 
     /// <summary>同梱データを読み込む。</summary>
     public static AffinityCalculator LoadDefault() =>
-        new(CoreJson.ReadEmbedded<SuccessionRelation[]>("succession-relations.json"));
+        new(CoreJson.ReadData<SuccessionRelation[]>("succession-relations.json"));
 
     /// <summary>全員が属する関係性グループ。同じウマ娘が重なる組では成立しない。</summary>
     public IEnumerable<SuccessionRelation> GetShared(params int[] characterIds)

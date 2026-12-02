@@ -10,7 +10,7 @@ namespace UmaFactorPlanner.Core.Succession;
 public sealed record SuccessionParameters(IReadOnlyList<int> AptitudeStars, int GeneChanceStars, int GeneCertainStars)
 {
     /// <summary>同梱データを読み込む。</summary>
-    public static SuccessionParameters LoadDefault() => CoreJson.ReadEmbedded<SuccessionParameters>("succession.json");
+    public static SuccessionParameters LoadDefault() => CoreJson.ReadData<SuccessionParameters>("succession.json");
 }
 
 /// <summary>選べない組み合わせ。</summary>

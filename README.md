@@ -69,6 +69,14 @@ dotnet test UmaFactorPlanner.slnx
 
 育成ウマ娘から 4 代前までのウマ娘と赤因子を決めると、それぞれの育成開始時の適性、相性、付く見込みのある遺伝子が出ます。ウマ娘は相性の高い順のアイコンから選べます。枠をドラッグすると、継承元ごと別の枠へコピーします。共通の G1 勝利による相性のボーナスは含みません。
 
+## データの更新
+
+育成ウマ娘・サポートカード・スキルなどのデータは、アプリを入れ替えなくても更新できます。起動時(または画面下の「データを確認」)に、この GitHub の Releases に `data-` で始まるタグのデータがあるかを確かめ、手元より新しいものがあれば取得します。取得したデータは、再起動すると反映されます(画面下の「再起動して反映」)。
+
+- 取得したデータは、SHA-256 と読み込みを確かめてから `%LOCALAPPDATA%/UmaFactorPlanner/data` に置きます。確かめられないもの、アプリより新しい形式のもの、同梱のデータより古いものは使いません
+- GitHub につながらないときは、手元のデータで動きます
+- 計算の変更が要るデータの更新は、アプリのリリースで行います
+
 ## 保存するデータ
 
 計画と設計図を `%LOCALAPPDATA%/UmaFactorPlanner/plans.json` に保存します。1 つ前の内容は `plans.json.bak` に残ります。
@@ -78,7 +86,8 @@ dotnet test UmaFactorPlanner.slnx
 | パス | 内容 |
 | --- | --- |
 | `src/UmaFactorPlanner` | WPF アプリ(View・ViewModel) |
-| `src/UmaFactorPlanner.Core` | モデルとドメインロジック。`Racing` にレースの計算、`Skills` にスキル、`Evaluation` にコースでのスキル評価、`Cards` に育成ウマ娘とサポートカード、`Scenarios` に育成シナリオ、`Decks` に編成で取れるスキルとサポートカードの点数、`Planning` に計画と保存、`Succession` に設計図と相性、`Images` に画像の取得、`Data` に各データ(JSON) |
+| `src/UmaFactorPlanner.Core` | モデルとドメインロジック。`Racing` にレースの計算、`Skills` にスキル、`Evaluation` にコースでのスキル評価、`Cards` に育成ウマ娘とサポートカード、`Scenarios` に育成シナリオ、`Decks` に編成で取れるスキルとサポートカードの点数、`Planning` に計画と保存、`Succession` に設計図と相性、`Images` に画像の取得、`Updates` にデータの取得、`Data` に各データ(JSON) |
+| `tools` | データだけのリリースを作るスクリプト |
 | `tests/UmaFactorPlanner.Tests` | テスト |
 
 MVVM には [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet)、DI には Microsoft.Extensions.Hosting を使っています。

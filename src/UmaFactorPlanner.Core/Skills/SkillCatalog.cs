@@ -22,7 +22,7 @@ public sealed class SkillCatalog
     public IReadOnlyList<Skill> Skills { get; }
 
     /// <summary>同梱データを読み込む。</summary>
-    public static SkillCatalog LoadDefault() => new(CoreJson.ReadEmbedded<Skill[]>("skills.json"));
+    public static SkillCatalog LoadDefault() => new(CoreJson.ReadData<Skill[]>("skills.json"));
 
     /// <summary>差し替え用のデータを読み込む。</summary>
     public static SkillCatalog Load(Stream stream) => new(CoreJson.Read<Skill[]>(stream));

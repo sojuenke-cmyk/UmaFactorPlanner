@@ -28,5 +28,5 @@ public sealed class RaceEventCatalog(IReadOnlyList<RaceEvent> events)
     public IReadOnlyList<RaceEvent> Events { get; } = events;
 
     /// <summary>同梱データを読み込む。</summary>
-    public static RaceEventCatalog LoadDefault() => new(CoreJson.ReadEmbedded<RaceEvent[]>("race-events.json"));
+    public static RaceEventCatalog LoadDefault() => new(CoreJson.ReadData<RaceEvent[]>("race-events.json"));
 }

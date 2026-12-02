@@ -74,7 +74,7 @@ public sealed class ScenarioCatalog
     public IReadOnlyList<Scenario> Selectable { get; }
 
     /// <summary>同梱データを読み込む。</summary>
-    public static ScenarioCatalog LoadDefault() => new(CoreJson.ReadEmbedded<Scenario[]>("scenarios.json"));
+    public static ScenarioCatalog LoadDefault() => new(CoreJson.ReadData<Scenario[]>("scenarios.json"));
 
     public Scenario? Find(int id) => _byId.GetValueOrDefault(id);
 }

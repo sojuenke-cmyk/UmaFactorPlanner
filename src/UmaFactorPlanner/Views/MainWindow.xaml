@@ -10,6 +10,14 @@
         Title="{Binding Title}" FontFamily="BIZ UDPGothic, Meiryo" FontSize="11pt"
         Width="1720" Height="1000" views:FitToScreen.IsEnabled="True">
     <DockPanel Margin="8">
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,4,0,0" DataContext="{Binding DataUpdate}">
+            <Button DockPanel.Dock="Right" Margin="8,0,0,0" Padding="12,4"
+                    Content="再起動して反映" Command="{Binding RestartCommand}"
+                    Visibility="{Binding CanRestart, Converter={StaticResource HideEmpty}}" />
+            <Button DockPanel.Dock="Right" Margin="8,0,0,0" Padding="12,4"
+                    Content="データを確認" Command="{Binding UpdateCommand}" />
+            <TextBlock VerticalAlignment="Center" Text="{Binding Message}" TextTrimming="CharacterEllipsis" />
+        </DockPanel>
         <DockPanel DockPanel.Dock="Bottom" DataContext="{Binding ImageUpdate}">
             <Button DockPanel.Dock="Right" Margin="8,0,0,0" Padding="12,4"
                     Content="中断" Command="{Binding UpdateCancelCommand}" />

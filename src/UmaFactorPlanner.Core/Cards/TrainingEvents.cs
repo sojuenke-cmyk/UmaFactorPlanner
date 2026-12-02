@@ -125,7 +125,7 @@ public sealed class TrainingEventCatalog
 
     /// <summary>同梱データを読み込む。</summary>
     public static TrainingEventCatalog LoadDefault() =>
-        new(CoreJson.ReadEmbedded<CardTrainingEvents[]>("training-events.json"));
+        new(CoreJson.ReadData<CardTrainingEvents[]>("training-events.json"));
 
     public CardTrainingEvents Get(int cardId) => _byCard[cardId];
 

@@ -11,6 +11,7 @@ using UmaFactorPlanner.Core.Racing;
 using UmaFactorPlanner.Core.Scenarios;
 using UmaFactorPlanner.Core.Skills;
 using UmaFactorPlanner.Core.Succession;
+using UmaFactorPlanner.Core.Updates;
 using UmaFactorPlanner.Services;
 using UmaFactorPlanner.ViewModels;
 using UmaFactorPlanner.Views;
@@ -24,7 +25,15 @@ public partial class App : Application
 
     public App()
     {
+        // 取得済みのデータを使うかは、データを読み込む前に決める。
+        var dataStore = new DataStore(GetDataPath("data"));
+        if (dataStore.Activate() is { } dataDirectory)
+        {
+            DataPackage.Use(dataDirectory);
+        }
+
         var builder = Host.CreateApplicationBuilder();
+        builder.Services.AddSingleton(dataStore);
         builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddSingleton(_ => CardCatalog.LoadDefault());
         builder.Services.AddSingleton(_ => TrainingEventCatalog.LoadDefault());
@@ -47,6 +56,9 @@ public partial class App : Application
             GetDataPath("images"), p.GetRequiredService<CardCatalog>(), p.GetRequiredService<ImageSources>()));
         builder.Services.AddSingleton<CardImageDownloader>();
         builder.Services.AddSingleton<ImageUpdateViewModel>();
+        builder.Services.AddSingleton<DataUpdater>();
+        builder.Services.AddSingleton<IRestartService, WpfRestartService>();
+        builder.Services.AddSingleton<DataUpdateViewModel>();
         builder.Services.AddSingleton<CharacterChoices>();
         builder.Services.AddSingleton<SupportChoices>();
         builder.Services.AddSingleton<PlannerViewModel>();
@@ -63,6 +75,9 @@ public partial class App : Application
         _host.Start();
         _host.Services.GetRequiredService<MainWindow>().Show();
         _host.Services.GetRequiredService<PlannerViewModel>().LoadCommand.Execute(null);
+
+        // 新しいデータがあれば裏で取得する。反映は次の起動から。
+        _host.Services.GetRequiredService<DataUpdateViewModel>().UpdateCommand.Execute(null);
 
         // 不足している画像を裏で取得する。すべて揃っていれば通信しない。
         _host.Services.GetRequiredService<ImageUpdateViewModel>().UpdateCommand.Execute(null);

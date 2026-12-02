@@ -13,7 +13,7 @@ public sealed record UniqueLevelScale(double[] TargetSpeed, double[] Acceleratio
 public sealed record RaceParameters
 {
     private static readonly Lazy<RaceParameters> DefaultValue =
-        new(() => CoreJson.ReadEmbedded<RaceParameters>("race-parameters.json"));
+        new(() => CoreJson.ReadData<RaceParameters>("race-parameters.json"));
 
     public static RaceParameters Default => DefaultValue.Value;
 

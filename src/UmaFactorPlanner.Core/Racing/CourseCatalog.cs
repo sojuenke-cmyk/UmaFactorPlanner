@@ -8,7 +8,7 @@ public sealed class CourseCatalog
     public IReadOnlyList<RaceCourse> Courses { get; }
 
     /// <summary>同梱データを読み込む。</summary>
-    public static CourseCatalog LoadDefault() => new(CoreJson.ReadEmbedded<RaceCourse[]>("courses.json"));
+    public static CourseCatalog LoadDefault() => new(CoreJson.ReadData<RaceCourse[]>("courses.json"));
 
     /// <summary>差し替え用のデータを読み込む。</summary>
     public static CourseCatalog Load(Stream stream) => new(CoreJson.Read<RaceCourse[]>(stream));

@@ -23,8 +23,8 @@ public sealed class CardCatalog
 
     /// <summary>同梱データを読み込む。</summary>
     public static CardCatalog LoadDefault() => new(
-        CoreJson.ReadEmbedded<CharacterCard[]>("character-cards.json"),
-        CoreJson.ReadEmbedded<SupportCard[]>("support-cards.json"));
+        CoreJson.ReadData<CharacterCard[]>("character-cards.json"),
+        CoreJson.ReadData<SupportCard[]>("support-cards.json"));
 
     public CharacterCard GetCharacter(int id) => _characters[id];
 

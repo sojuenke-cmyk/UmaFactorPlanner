@@ -37,9 +37,11 @@ dotnet run --project src/UmaFactorPlanner
   - `Planning/` : 計画、狙うスキルの選び方、保存
   - `Succession/` : 設計図、適性・遺伝子・相性の計算
   - `Images/` : 不足画像の取得
+  - `Updates/` : データだけのリリースの取得と検証(`DataPackage.SupportedFormat` がアプリの読めるデータの形式)
   - `Data/` : コース・係数表・スキル・カード・シナリオ・相性・画像の取得元の JSON(埋め込みリソース)。数値の変更はここで行う
     - JSON は 2 スペースで整形する。値だけの配列は 120 桁まで 1 行にする。1 要素 1 行に詰めた形にしない
 - `tests/UmaFactorPlanner.Tests` : Core と ViewModel のテスト
+- `tools/New-DataPackage.ps1` : データだけのリリースの zip と manifest を作る
 
 ## MVVM の規約
 
@@ -58,6 +60,15 @@ dotnet run --project src/UmaFactorPlanner
 
 - 版は `src/UmaFactorPlanner/UmaFactorPlanner.csproj` の `Version`。README の zip の名前も合わせる
 - win-x64 の自己完結で発行し(単一ファイルにすると、WPF の DirectWriteForwarder を読み込めず起動しない)、`LICENSE` と同梱ライブラリのライセンス表記を入れた zip にする。zip を展開して起動を確かめ、SHA-256 をリリースに書く
+
+### データだけのリリース
+
+- コードの変更が要らないデータの更新(カード・スキル・イベントの追加など)は、アプリの版を上げずに、データだけをリリースする。アプリは起動時に GitHub の Releases を確かめて取得し、再起動で反映する
+- 手順: データを更新し、`Data/data-package.json` の `version` を上げる(日付 `yyyy-MM-dd`、同じ日の 2 回目以降は `.2` のように付ける)→ テスト → コミットとプッシュ → `./tools/New-DataPackage.ps1 -OutputDirectory <出力先>` → タグ `data-<版>` で `gh release create data-<版> <出力先>/data.zip <出力先>/data-manifest.json --latest=false` を作る(`--latest=false` を忘れると、README の最新版へのリンクがデータのリリースを指す)
+- 公開済みのアプリ(`SupportedFormat` が同じもの)で読めて、計算も正しいデータだけを出す。main にリリースしていないコードの変更があり、データがそれに頼るときは、アプリのリリースにする
+- アプリのリリースでも、データを変えたら `version` を上げる。上げないと、それより新しい版の取得済みデータを持つ人には、取得済みのほうが使われる
+- データの形(JSON の項目や意味)を変えたら `DataPackage.SupportedFormat` と `data-package.json` の `format` を両方上げる。古いアプリは新しい形式のデータを取得しない
+- データのリリースは消さない。古いアプリが、その形式で最も新しいデータを探すため
 
 ## README と LICENSE
 

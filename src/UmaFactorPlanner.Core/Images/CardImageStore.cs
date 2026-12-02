@@ -6,7 +6,7 @@ namespace UmaFactorPlanner.Core.Images;
 /// <summary>画像の取得元。</summary>
 public sealed record ImageSources(string CharacterUrl, string SupportUrl, int IntervalMilliseconds)
 {
-    public static ImageSources LoadDefault() => CoreJson.ReadEmbedded<ImageSources>("image-sources.json");
+    public static ImageSources LoadDefault() => CoreJson.ReadData<ImageSources>("image-sources.json");
 }
 
 /// <summary>1 枚の画像の保存先と取得元。</summary>
