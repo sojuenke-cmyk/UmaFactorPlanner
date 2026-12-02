@@ -15,7 +15,7 @@
 - 上の Releases からダウンロードしたものであることを確かめる。リリースに記載した SHA-256 と、次のコマンドの結果が一致すれば、公開したファイルと同じものです
 
   ```powershell
-  Get-FileHash .\UmaFactorPlanner-v1.2.1-win-x64.zip
+  Get-FileHash .\UmaFactorPlanner-v1.3.0-win-x64.zip
   ```
 
 - ウイルス対策ソフトの除外リスト(例外)に、展開したフォルダーを加える。隔離されたファイルは、ウイルス対策ソフトから復元するか、展開し直す。ウイルス対策ソフト自体は無効にしない
