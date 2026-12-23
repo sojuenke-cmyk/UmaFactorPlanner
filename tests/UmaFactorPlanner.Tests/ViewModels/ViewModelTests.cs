@@ -376,14 +376,14 @@ public sealed class ViewModelTests : IDisposable
     public void 対人イベントの条件を一度に設定する()
     {
         var condition = new ConditionViewModel(Courses, RaceEventCatalog.LoadDefault()) { Weather = 3, Ground = GroundCondition.Heavy, Strategy = Strategy.EndCloser };
-        Assert.Equal(["12/21〜 チャンミ LONG", "1月下旬 チャンミ CLASSIC", "2月中旬 LOH"], condition.Events.Select(e => e.Text));
+        Assert.Equal(["1/7〜 チャンミ CLASSIC", "1/26〜 チャンミ LONG", "2/17〜 LOH"], condition.Events.Select(e => e.Text));
 
         condition.SetEventCommand.Execute(condition.Events[0]);
-        Assert.Equal((Courses.Get("中山", Surface.Turf, 2500), 4, 1, GroundCondition.Firm), (condition.Course, condition.Season, condition.Weather, condition.Ground));
-        Assert.Contains("中山芝2500m(内) 冬 晴 良", condition.Events[0].ToolTip);
+        Assert.Equal((Courses.Get("東京", Surface.Turf, 2400), 4, 1, GroundCondition.Firm), (condition.Course, condition.Season, condition.Weather, condition.Ground));
+        Assert.Contains("東京芝2400m 冬 晴 良", condition.Events[0].ToolTip);
 
         condition.SetEventCommand.Execute(condition.Events[1]);
-        Assert.Equal((Courses.Get("東京", Surface.Turf, 2400), 4, 1, GroundCondition.Firm), (condition.Course, condition.Season, condition.Weather, condition.Ground));
+        Assert.Equal((Courses.Get("中山", Surface.Turf, 2500), 4, 1, GroundCondition.Firm), (condition.Course, condition.Season, condition.Weather, condition.Ground));
 
         // 天候とバ場状態がランダムなら、指定なしと良にする。ほかの条件は変えない。
         condition.Ground = GroundCondition.Heavy;
