@@ -1168,7 +1168,111 @@
       }
     ],
     "hintSkillIds": [200032, 200362, 200372, 200382, 200512, 200602, 200702, 201032, 201102],
-    "events": []
+    "events": [
+      {
+        "id": "801008001",
+        "title": "憧れのセリフ",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "801008001001",
+            "text": "見た目をワイルドにしてみたら？",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 103,
+                    "value": 10
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1008
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "801008001002",
+            "text": "ワイルドなポーズをとってみたら？",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 103,
+                    "value": 5
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1008
+                  },
+                  {
+                    "type": 301,
+                    "value": 15
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "801008002",
+        "title": "大通りの強敵",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "801008002001",
+            "text": "脇道を使う",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1008
+                  },
+                  {
+                    "type": 311,
+                    "value": 1,
+                    "skillId": 200492
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "801008002002",
+            "text": "全力疾走で向かう",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 103,
+                    "value": 5
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1008
+                  },
+                  {
+                    "type": 301,
+                    "value": 15
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 10008,
@@ -4624,6 +4728,11 @@
                     "type": 311,
                     "value": 3,
                     "skillId": 200941
+                  },
+                  {
+                    "type": 311,
+                    "value": 3,
+                    "skillId": 200442
                   }
                 ]
               },
@@ -4638,6 +4747,11 @@
                     "type": 311,
                     "value": 1,
                     "skillId": 200941
+                  },
+                  {
+                    "type": 311,
+                    "value": 3,
+                    "skillId": 200442
                   }
                 ]
               }
@@ -16840,7 +16954,103 @@
       }
     ],
     "hintSkillIds": [200352, 200602, 201172, 201202, 201392, 201412, 202122, 202422],
-    "events": []
+    "events": [
+      {
+        "id": "801083001",
+        "title": "仕事人の心情",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "801083001001",
+            "text": "めげないんだな",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 104,
+                    "value": 25
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1083
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "801083001002",
+            "text": "……元気出して",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 201,
+                    "value": 15
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1083
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "801083002",
+        "title": "仕事人の心得",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "801083002001",
+            "text": "……すごい体力だな",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 102,
+                    "value": 15
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1083
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "801083002002",
+            "text": "曇りの日用のシャンプーまであるのか？",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1083
+                  },
+                  {
+                    "type": 311,
+                    "value": 1,
+                    "skillId": 200222
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 10083,
@@ -26122,7 +26332,103 @@
       }
     ],
     "hintSkillIds": [200332, 200362, 200492, 201591, 201611, 202702, 202982, 203122, 203432, 203442],
-    "events": []
+    "events": [
+      {
+        "id": "801129001",
+        "title": "アーモンドアイは逸らさない",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "801129001001",
+            "text": "勉強でも、適度な休憩は大事にな",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 201,
+                    "value": 30
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1129
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "801129001002",
+            "text": "俺も負けずに勉強しないとな",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1129
+                  },
+                  {
+                    "type": 301,
+                    "value": 40
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "801129002",
+        "title": "アーモンドアイは見逃さない",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "801129002001",
+            "text": "そのメンタル、見習いたいな",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1129
+                  },
+                  {
+                    "type": 311,
+                    "value": 1,
+                    "skillId": 202742
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "801129002002",
+            "text": "隙のなさが君の速さの秘訣なのかな",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 101,
+                    "value": 20
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1129
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 10123,
@@ -32692,7 +32998,110 @@
       }
     ],
     "hintSkillIds": [],
-    "events": []
+    "events": [
+      {
+        "id": "gt10149001",
+        "title": "流れ、追い難く",
+        "kind": "Chain",
+        "choices": [
+          {
+            "id": "gt10149001001",
+            "text": "",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 311,
+                    "value": 2,
+                    "skillId": 202552
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gt10149002",
+        "title": "其は泡沫、されど――",
+        "kind": "Chain",
+        "choices": [
+          {
+            "id": "gt10149002001",
+            "text": "",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 311,
+                    "value": 3,
+                    "skillId": 202552
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gt10149003",
+        "title": "求むるは、新たな書",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "gt10149003001",
+            "text": "上",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": []
+              }
+            ]
+          },
+          {
+            "id": "gt10149003002",
+            "text": "下",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 311,
+                    "value": 5,
+                    "skillId": 204812
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gt10149004",
+        "title": "吾妻との絆・新たなる年に",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "gt10149004001",
+            "text": "",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 311,
+                    "value": 3,
+                    "skillId": 200512
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 10150,
@@ -32769,7 +33178,41 @@
       }
     ],
     "hintSkillIds": [200342, 200652, 200962, 200992, 202792, 202802, 203012, 203922],
-    "events": []
+    "events": [
+      {
+        "id": "gt10150001",
+        "title": "ある職人の憂鬱",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "gt10150001001",
+            "text": "よければ施錠の時間、ズラそうか？",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": []
+              }
+            ]
+          },
+          {
+            "id": "gt10150001002",
+            "text": "人付き合いって難しいよね",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 311,
+                    "value": 1,
+                    "skillId": 204272
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 20001,
@@ -39046,6 +39489,11 @@
                     "type": 311,
                     "value": 3,
                     "skillId": 200941
+                  },
+                  {
+                    "type": 311,
+                    "value": 3,
+                    "skillId": 200442
                   }
                 ]
               },
@@ -39060,6 +39508,11 @@
                     "type": 311,
                     "value": 1,
                     "skillId": 200941
+                  },
+                  {
+                    "type": 311,
+                    "value": 3,
+                    "skillId": 200442
                   }
                 ]
               }
@@ -44715,6 +45168,109 @@
                   {
                     "type": 101,
                     "value": 15
+                  },
+                  {
+                    "type": 301,
+                    "value": 15
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "801008001",
+        "title": "憧れのセリフ",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "801008001001",
+            "text": "見た目をワイルドにしてみたら？",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 103,
+                    "value": 10
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1008
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "801008001002",
+            "text": "ワイルドなポーズをとってみたら？",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 103,
+                    "value": 5
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1008
+                  },
+                  {
+                    "type": 301,
+                    "value": 15
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "801008002",
+        "title": "大通りの強敵",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "801008002001",
+            "text": "脇道を使う",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1008
+                  },
+                  {
+                    "type": 311,
+                    "value": 1,
+                    "skillId": 200492
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "801008002002",
+            "text": "全力疾走で向かう",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 103,
+                    "value": 5
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1008
                   },
                   {
                     "type": 301,
@@ -65328,6 +65884,109 @@
                     "type": 311,
                     "value": 2,
                     "skillId": 200381
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "801008001",
+        "title": "憧れのセリフ",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "801008001001",
+            "text": "見た目をワイルドにしてみたら？",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 103,
+                    "value": 10
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1008
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "801008001002",
+            "text": "ワイルドなポーズをとってみたら？",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 103,
+                    "value": 5
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1008
+                  },
+                  {
+                    "type": 301,
+                    "value": 15
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "801008002",
+        "title": "大通りの強敵",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "801008002001",
+            "text": "脇道を使う",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1008
+                  },
+                  {
+                    "type": 311,
+                    "value": 1,
+                    "skillId": 200492
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "801008002002",
+            "text": "全力疾走で向かう",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 103,
+                    "value": 5
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1008
+                  },
+                  {
+                    "type": 301,
+                    "value": 15
                   }
                 ]
               }
@@ -113445,6 +114104,101 @@
             ]
           }
         ]
+      },
+      {
+        "id": "801083001",
+        "title": "仕事人の心情",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "801083001001",
+            "text": "めげないんだな",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 104,
+                    "value": 25
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1083
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "801083001002",
+            "text": "……元気出して",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 201,
+                    "value": 15
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1083
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "801083002",
+        "title": "仕事人の心得",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "801083002001",
+            "text": "……すごい体力だな",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 102,
+                    "value": 15
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1083
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "801083002002",
+            "text": "曇りの日用のシャンプーまであるのか？",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1083
+                  },
+                  {
+                    "type": 311,
+                    "value": 1,
+                    "skillId": 200222
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -118994,6 +119748,109 @@
                     "type": 311,
                     "value": 1,
                     "skillId": 201411
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "801008001",
+        "title": "憧れのセリフ",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "801008001001",
+            "text": "見た目をワイルドにしてみたら？",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 103,
+                    "value": 10
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1008
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "801008001002",
+            "text": "ワイルドなポーズをとってみたら？",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 103,
+                    "value": 5
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1008
+                  },
+                  {
+                    "type": 301,
+                    "value": 15
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "801008002",
+        "title": "大通りの強敵",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "801008002001",
+            "text": "脇道を使う",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1008
+                  },
+                  {
+                    "type": 311,
+                    "value": 1,
+                    "skillId": 200492
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "801008002002",
+            "text": "全力疾走で向かう",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 103,
+                    "value": 5
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1008
+                  },
+                  {
+                    "type": 301,
+                    "value": 15
                   }
                 ]
               }
@@ -139036,6 +139893,109 @@
             ]
           }
         ]
+      },
+      {
+        "id": "801008001",
+        "title": "憧れのセリフ",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "801008001001",
+            "text": "見た目をワイルドにしてみたら？",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 103,
+                    "value": 10
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1008
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "801008001002",
+            "text": "ワイルドなポーズをとってみたら？",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 103,
+                    "value": 5
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1008
+                  },
+                  {
+                    "type": 301,
+                    "value": 15
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "801008002",
+        "title": "大通りの強敵",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "801008002001",
+            "text": "脇道を使う",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1008
+                  },
+                  {
+                    "type": 311,
+                    "value": 1,
+                    "skillId": 200492
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "801008002002",
+            "text": "全力疾走で向かう",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 103,
+                    "value": 5
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1008
+                  },
+                  {
+                    "type": 301,
+                    "value": 15
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -146056,6 +147016,101 @@
                     "type": 311,
                     "value": 1,
                     "skillId": 200751
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "801083001",
+        "title": "仕事人の心情",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "801083001001",
+            "text": "めげないんだな",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 104,
+                    "value": 25
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1083
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "801083001002",
+            "text": "……元気出して",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 201,
+                    "value": 15
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1083
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "801083002",
+        "title": "仕事人の心得",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "801083002001",
+            "text": "……すごい体力だな",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 102,
+                    "value": 15
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1083
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "801083002002",
+            "text": "曇りの日用のシャンプーまであるのか？",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1083
+                  },
+                  {
+                    "type": 311,
+                    "value": 1,
+                    "skillId": 200222
                   }
                 ]
               }
@@ -179982,410 +181037,6 @@
         ]
       },
       {
-        "id": "809001002",
-        "title": "理事長秘書のたづなさん",
-        "kind": "Random",
-        "choices": [
-          {
-            "id": "809001002001",
-            "text": "",
-            "results": [
-              {
-                "pattern": 1,
-                "effects": [
-                  {
-                    "type": 221,
-                    "value": 5,
-                    "target": 9001
-                  },
-                  {
-                    "type": 231,
-                    "value": 1
-                  },
-                  {
-                    "type": 301,
-                    "value": 15
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "809001003",
-        "title": "お疲れ様です♪",
-        "kind": "Random",
-        "choices": [
-          {
-            "id": "809001003001",
-            "text": "",
-            "results": [
-              {
-                "pattern": 1,
-                "effects": [
-                  {
-                    "type": 101,
-                    "value": 3
-                  },
-                  {
-                    "type": 221,
-                    "value": 5,
-                    "target": 9001
-                  },
-                  {
-                    "type": 231,
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "pattern": 2,
-                "effects": [
-                  {
-                    "type": 101,
-                    "value": 3
-                  },
-                  {
-                    "type": 221,
-                    "value": 5,
-                    "target": 9001
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "809001004",
-        "title": "情熱のふたり",
-        "kind": "Random",
-        "choices": [
-          {
-            "id": "809001004001",
-            "text": "お話もっと聞きたいです！",
-            "results": [
-              {
-                "pattern": 1,
-                "effects": [
-                  {
-                    "type": 105,
-                    "value": 5
-                  },
-                  {
-                    "type": 201,
-                    "value": 10
-                  },
-                  {
-                    "type": 221,
-                    "value": 5,
-                    "target": 9001
-                  },
-                  {
-                    "type": 231,
-                    "value": 1
-                  },
-                  {
-                    "type": 901,
-                    "value": 0
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "809001004002",
-            "text": "では、仕事があるのでそろそろ……",
-            "results": [
-              {
-                "pattern": 1,
-                "effects": [
-                  {
-                    "type": 221,
-                    "value": -5,
-                    "target": 9001
-                  },
-                  {
-                    "type": 231,
-                    "value": -1
-                  },
-                  {
-                    "type": 311,
-                    "value": 1,
-                    "skillId": 200692
-                  },
-                  {
-                    "type": 902,
-                    "value": 0
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "809001005",
-        "title": "牛乳ときどきリンゴ",
-        "kind": "Chain",
-        "choices": [
-          {
-            "id": "809001005001",
-            "text": "",
-            "results": [
-              {
-                "pattern": 1,
-                "effects": [
-                  {
-                    "type": 101,
-                    "value": 5
-                  },
-                  {
-                    "type": 201,
-                    "value": 25
-                  },
-                  {
-                    "type": 221,
-                    "value": 5,
-                    "target": 9001
-                  },
-                  {
-                    "type": 231,
-                    "value": 1
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "809001006",
-        "title": "驚異の逃げ脚？",
-        "kind": "Chain",
-        "choices": [
-          {
-            "id": "809001006001",
-            "text": "",
-            "results": [
-              {
-                "pattern": 1,
-                "effects": [
-                  {
-                    "type": 201,
-                    "value": 25
-                  },
-                  {
-                    "type": 212,
-                    "value": 0
-                  },
-                  {
-                    "type": 221,
-                    "value": 5,
-                    "target": 9001
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "809001007",
-        "title": "キネマの思ひ出",
-        "kind": "Chain",
-        "choices": [
-          {
-            "id": "809001007001",
-            "text": "『200億の女～キケンな専業主婦～』",
-            "results": [
-              {
-                "pattern": 1,
-                "effects": [
-                  {
-                    "type": 102,
-                    "value": 5
-                  },
-                  {
-                    "type": 201,
-                    "value": 25
-                  },
-                  {
-                    "type": 221,
-                    "value": 5,
-                    "target": 9001
-                  },
-                  {
-                    "type": 231,
-                    "value": 1
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "809001007002",
-            "text": "『白球ひと筋、空へ――熱血野球部物語！』",
-            "results": [
-              {
-                "pattern": 1,
-                "effects": [
-                  {
-                    "type": 102,
-                    "value": 10
-                  },
-                  {
-                    "type": 104,
-                    "value": 10
-                  },
-                  {
-                    "type": 221,
-                    "value": 5,
-                    "target": 9001
-                  },
-                  {
-                    "type": 231,
-                    "value": 1
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "809001008",
-        "title": "ため息と絆創膏",
-        "kind": "Chain",
-        "choices": [
-          {
-            "id": "809001008001",
-            "text": "",
-            "results": [
-              {
-                "pattern": 1,
-                "effects": [
-                  {
-                    "type": 105,
-                    "value": 5
-                  },
-                  {
-                    "type": 201,
-                    "value": 35
-                  },
-                  {
-                    "type": 212,
-                    "value": 0
-                  },
-                  {
-                    "type": 221,
-                    "value": 5,
-                    "target": 9001
-                  },
-                  {
-                    "type": 231,
-                    "value": 1
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "809001009",
-        "title": "ちょっとだけお傍で",
-        "kind": "Random",
-        "choices": [
-          {
-            "id": "809001009001",
-            "text": "",
-            "results": [
-              {
-                "pattern": 1,
-                "effects": [
-                  {
-                    "type": 112,
-                    "value": 6
-                  },
-                  {
-                    "type": 301,
-                    "value": 30
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "809001010",
-        "title": "『いつもの』ください！",
-        "kind": "Random",
-        "choices": [
-          {
-            "id": "809001010001",
-            "text": "",
-            "results": [
-              {
-                "pattern": 1,
-                "effects": [
-                  {
-                    "type": 112,
-                    "value": 5
-                  },
-                  {
-                    "type": 301,
-                    "value": 20
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "809001011",
-        "title": "たづなとの絆・憧れを託して",
-        "kind": "Random",
-        "choices": [
-          {
-            "id": "809001011001",
-            "text": "",
-            "results": [
-              {
-                "pattern": 1,
-                "effects": [
-                  {
-                    "type": 101,
-                    "value": 15
-                  },
-                  {
-                    "type": 201,
-                    "value": 10
-                  },
-                  {
-                    "type": 221,
-                    "value": 5,
-                    "target": 9001
-                  },
-                  {
-                    "type": 231,
-                    "value": 1
-                  },
-                  {
-                    "type": 311,
-                    "value": 3,
-                    "skillId": 201611
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
         "id": "809001101",
         "title": "おはようございます、たづなさん",
         "kind": "Random",
@@ -180395,7 +181046,34 @@
         "id": "809001104",
         "title": "深夜のファミレス、あとラーメン",
         "kind": "Random",
-        "choices": []
+        "choices": [
+          {
+            "id": "809001104001",
+            "text": "上",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": []
+              }
+            ]
+          },
+          {
+            "id": "809001104002",
+            "text": "下",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 311,
+                    "value": 5,
+                    "skillId": 203852
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "809001111",
@@ -180407,7 +181085,24 @@
         "id": "809001112",
         "title": "明日なんて知らない！",
         "kind": "Chain",
-        "choices": []
+        "choices": [
+          {
+            "id": "809001112001",
+            "text": "",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 311,
+                    "value": 2,
+                    "skillId": 201661
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "809001113",
@@ -180425,13 +181120,47 @@
         "id": "809001115",
         "title": "いつでも、毎秒、その時だ",
         "kind": "Chain",
-        "choices": []
+        "choices": [
+          {
+            "id": "809001115001",
+            "text": "",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 311,
+                    "value": 3,
+                    "skillId": 201662
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "809001121",
         "title": "たづなとの絆・乾杯は勝利の美酒へ",
         "kind": "Random",
-        "choices": []
+        "choices": [
+          {
+            "id": "809001121001",
+            "text": "",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 311,
+                    "value": 3,
+                    "skillId": 202792
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "809001122",
@@ -182141,7 +182870,130 @@
       ]
     },
     "hintSkillIds": [200732, 201142, 201352, 202532, 202602, 203572],
-    "events": []
+    "events": [
+      {
+        "id": "gt30310001",
+        "title": "そして、いつもへ",
+        "kind": "Chain",
+        "choices": [
+          {
+            "id": "gt30310001001",
+            "text": "",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 311,
+                    "value": 1,
+                    "skillId": 202101
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "801136001",
+        "title": "聖なる浄化の力を以て",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "801136001001",
+            "text": "いや、なんというか……すごい力だった",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 101,
+                    "value": 10
+                  },
+                  {
+                    "type": 105,
+                    "value": 10
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1136
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "801136001002",
+            "text": "だいぶ浄化されたみたいだよ",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 103,
+                    "value": 20
+                  },
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1136
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "801136002",
+        "title": "滅する破邪の力を以て",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "801136002001",
+            "text": "帰ったら、しっかり体を温めてね",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1136
+                  },
+                  {
+                    "type": 301,
+                    "value": 15
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "801136002002",
+            "text": "帰るまでの道のりが今日の試練ってことで",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 221,
+                    "value": 5,
+                    "target": 1136
+                  },
+                  {
+                    "type": 311,
+                    "value": 1,
+                    "skillId": 203672
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 30311,
@@ -187354,7 +188206,110 @@
       ]
     },
     "hintSkillIds": [],
-    "events": []
+    "events": [
+      {
+        "id": "gt30323001",
+        "title": "流れ、追い難く",
+        "kind": "Chain",
+        "choices": [
+          {
+            "id": "gt30323001001",
+            "text": "",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 311,
+                    "value": 2,
+                    "skillId": 202552
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gt30323002",
+        "title": "其は泡沫、されど――",
+        "kind": "Chain",
+        "choices": [
+          {
+            "id": "gt30323002001",
+            "text": "",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 311,
+                    "value": 3,
+                    "skillId": 202551
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gt30323003",
+        "title": "求むるは、新たな書",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "gt30323003001",
+            "text": "上",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": []
+              }
+            ]
+          },
+          {
+            "id": "gt30323003002",
+            "text": "下",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 311,
+                    "value": 5,
+                    "skillId": 204812
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gt30323004",
+        "title": "吾妻との絆・新たなる年に",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "gt30323004001",
+            "text": "",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 311,
+                    "value": 3,
+                    "skillId": 200512
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 30324,
@@ -188272,6 +189227,39 @@
                     "type": 311,
                     "value": 1,
                     "skillId": 200973
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gt30327002",
+        "title": "ある職人の憂鬱",
+        "kind": "Random",
+        "choices": [
+          {
+            "id": "gt30327002001",
+            "text": "よければ施錠の時間、ズラそうか？",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": []
+              }
+            ]
+          },
+          {
+            "id": "gt30327002002",
+            "text": "人付き合いって難しいよね",
+            "results": [
+              {
+                "pattern": 1,
+                "effects": [
+                  {
+                    "type": 311,
+                    "value": 1,
+                    "skillId": 204272
                   }
                 ]
               }

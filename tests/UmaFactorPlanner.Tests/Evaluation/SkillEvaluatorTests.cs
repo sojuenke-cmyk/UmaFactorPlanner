@@ -126,6 +126,25 @@ public class SkillEvaluatorTests
         Assert.Equal(["distance_diff_top"], evaluation.Assumptions);
     }
 
+    [Theory]
+    [InlineData(1600, false)]
+    [InlineData(2000, true)]
+    [InlineData(2400, true)]
+    public void 巧妙なるギャンビットは距離が合うコースでだけ評価する(int distance, bool expected)
+    {
+        var evaluation = CreateEvaluator(Courses.Get("東京", Surface.Turf, distance)).Evaluate(Skills.Get(114501111));
+
+        Assert.Equal(expected, evaluation.Bashin.Average > 0);
+    }
+
+    [Fact]
+    public void 灰雪の冠は3回発動する()
+    {
+        var resolver = new ActivationResolver(CreateContext(Longchamp));
+
+        Assert.All([100751, 900751], id => Assert.Equal(3, SkillPlacement.Create(Skills.Get(id), resolver)!.GetPositions(_ => 0).Count));
+    }
+
     [Fact]
     public void 前提条件より前では発動しない()
     {

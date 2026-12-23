@@ -78,6 +78,23 @@ public class DeckAnalyzerTests
         Assert.Empty(Analyzer.Analyze([]));
     }
 
+    [Theory]
+    [InlineData(10150, "急旋回")]
+    [InlineData(30327, "急旋回")]
+    [InlineData(30005, "垂れウマ回避")]
+    [InlineData(30136, "曇りの日○")]
+    [InlineData(10122, "品行方正")]
+    [InlineData(20021, "隠れ蓑")]
+    [InlineData(30310, "高揚感")]
+    [InlineData(30323, "神速")]
+    [InlineData(30305, "お先に失礼っ！")]
+    public void サポートカードのイベントのスキルを取得できる(int cardId, string skill)
+    {
+        var id = Skills.Skills.Single(s => s.Name == skill).Id;
+
+        Assert.Contains(Analyzer.Analyze([cardId])[id].Sources, s => s.Kind == SkillSourceKind.SupportEvent && s.CardId == cardId);
+    }
+
     [Fact]
     public void 全カードで択一を見分ける()
     {

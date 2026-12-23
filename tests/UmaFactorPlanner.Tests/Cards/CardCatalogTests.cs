@@ -98,6 +98,6 @@ public class CardCatalogTests
     public void イベントで得るスキルから引ける()
     {
         Assert.Contains(Catalog.GetSupportsByEventSkill(200332), s => s.Id == 30241);
-        Assert.Equal(508, Catalog.Supports.SelectMany(s => s.GetEventSkillIds()).Distinct().Count());
+        Assert.Equal(511, Catalog.Supports.SelectMany(s => s.GetEventSkillIds()).Distinct().Count());
     }
 }
