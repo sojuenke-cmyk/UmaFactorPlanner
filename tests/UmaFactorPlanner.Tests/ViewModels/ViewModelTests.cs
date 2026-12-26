@@ -376,7 +376,7 @@ public sealed class ViewModelTests : IDisposable
     public void 対人イベントの条件を一度に設定する()
     {
         var condition = new ConditionViewModel(Courses, RaceEventCatalog.LoadDefault()) { Weather = 3, Ground = GroundCondition.Heavy, Strategy = Strategy.EndCloser };
-        Assert.Equal(["1/7〜 チャンミ CLASSIC", "1/26〜 チャンミ LONG", "2/17〜 LOH"], condition.Events.Select(e => e.Text));
+        Assert.Equal(["1/7〜 チャンミ CLASSIC", "1/26〜 チャンミ LONG", "2/17〜 LOH", "3月下旬 チャンミ MILE"], condition.Events.Select(e => e.Text));
 
         condition.SetEventCommand.Execute(condition.Events[0]);
         Assert.Equal((Courses.Get("東京", Surface.Turf, 2400), 4, 1, GroundCondition.Firm), (condition.Course, condition.Season, condition.Weather, condition.Ground));
@@ -390,6 +390,10 @@ public sealed class ViewModelTests : IDisposable
         condition.SetEventCommand.Execute(condition.Events[2]);
         Assert.Equal((Courses.Get("船橋", Surface.Dirt, 2400), 4, null, GroundCondition.Firm), (condition.Course, condition.Season, condition.Weather, condition.Ground));
         Assert.Equal(Strategy.EndCloser, condition.Strategy);
+
+        condition.SetEventCommand.Execute(condition.Events[3]);
+        Assert.Equal((Courses.Get("東京", Surface.Turf, 1600), 1, 1, GroundCondition.Firm), (condition.Course, condition.Season, condition.Weather, condition.Ground));
+        Assert.Contains("デバフなし", condition.Events[3].ToolTip);
     }
 
     [Fact]

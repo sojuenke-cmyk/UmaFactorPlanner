@@ -23,5 +23,14 @@
     "period": "2/17〜",
     "courseId": 11404,
     "season": 4
+  },
+  {
+    "name": "チャンピオンズミーティング MILE(特殊ルール: デバフなし)",
+    "shortName": "チャンミ MILE",
+    "period": "3月下旬",
+    "courseId": 10602,
+    "season": 1,
+    "weather": 1,
+    "ground": "Firm"
   }
 ]
