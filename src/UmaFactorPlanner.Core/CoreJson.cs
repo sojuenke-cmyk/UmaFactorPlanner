@@ -9,6 +9,8 @@ internal static class CoreJson
 {
     private const string ResourcePrefix = "UmaFactorPlanner.Core.Data.";
 
+    private const string BuiltInPrefix = "UmaFactorPlanner.Core.BuiltIn.";
+
     private static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web)
     {
         Converters = { new JsonStringEnumConverter(), new SegmentConverter(), new SlopeConverter() },
@@ -43,6 +45,13 @@ internal static class CoreJson
         return Read<T>(stream);
     }
 
+    /// <summary>データのリリースに入らない、アプリの一部のデータを読む。取得したデータがあっても、変わらない。</summary>
+    public static T ReadBuiltIn<T>(string fileName)
+    {
+        using var stream = OpenEmbedded(fileName, BuiltInPrefix);
+        return Read<T>(stream);
+    }
+
     /// <summary>以後の読み込みに、このフォルダーのデータを使う。</summary>
     public static void UseDirectory(string directory) => s_directory = directory;
 
@@ -54,8 +63,8 @@ internal static class CoreJson
         return new Restore(() => ScopedDirectory.Value = previous);
     }
 
-    private static Stream OpenEmbedded(string fileName) =>
-        typeof(CoreJson).Assembly.GetManifestResourceStream(ResourcePrefix + fileName)
+    private static Stream OpenEmbedded(string fileName, string prefix = ResourcePrefix) =>
+        typeof(CoreJson).Assembly.GetManifestResourceStream(prefix + fileName)
             ?? throw new FileNotFoundException("同梱データがありません。", fileName);
 
     private static double[] ReadNumbers(ref Utf8JsonReader reader, JsonSerializerOptions options, int count)

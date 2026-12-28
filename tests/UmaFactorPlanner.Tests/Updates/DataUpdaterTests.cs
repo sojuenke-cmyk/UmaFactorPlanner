@@ -34,6 +34,20 @@ public sealed class DataUpdaterTests : IDisposable
         Assert.DoesNotContain("data-package.json", DataPackage.FileNames);
     }
 
+    [Fact]
+    public void 同じ形式の間はファイルの一覧を変えない()
+    {
+        // v1.3.0 は、一覧が完全に同じデータだけを取得する。ファイルを増減するなら、形式も上げる。
+        Assert.Equal(1, DataPackage.SupportedFormat);
+        Assert.Equal(
+            [
+                "character-cards.json", "courses.json", "image-sources.json", "race-events.json",
+                "race-parameters.json", "scenarios.json", "skills.json", "succession-relations.json",
+                "succession.json", "support-cards.json", "training-events.json",
+            ],
+            DataPackage.FileNames);
+    }
+
     [Theory]
     [InlineData("2026-12-03", "2026-12-03.2")]
     [InlineData("2026-12-03.2", "2026-12-03.10")]

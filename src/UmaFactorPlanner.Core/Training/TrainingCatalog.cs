@@ -1,5 +1,6 @@
 using UmaFactorPlanner.Core.Cards;
 using UmaFactorPlanner.Core.Racing;
+using UmaFactorPlanner.Core.Scenarios;
 
 namespace UmaFactorPlanner.Core.Training;
 
@@ -49,12 +50,13 @@ public sealed class TrainingCatalog
 {
     private readonly Dictionary<int, ScenarioTraining> _byId;
 
-    public TrainingCatalog(TrainingData data)
+    /// <param name="scenarios">育成シナリオ。上昇量のデータが無いものは、入れない。</param>
+    public TrainingCatalog(TrainingRuleData data, IEnumerable<Scenario> scenarios)
     {
         Rules = data.Rules;
         Festival = data.Festival;
-        _byId = data.Scenarios.ToDictionary(s => s.ScenarioId);
-        if (data.Scenarios.Any(s => s.Trainings.Count != 5 || s.Trainings.Any(t => t.Options.Count == 0 || t.Options.Any(o => o.Gains.Count != 7))))
+        _byId = scenarios.Where(s => s.Training.Count > 0).ToDictionary(s => s.Id, s => new ScenarioTraining(s.Id, s.Training));
+        if (_byId.Count == 0 || _byId.Values.Any(s => s.Trainings.DistinctBy(t => t.Type).Count() != 5 || s.Trainings.Any(t => t.Options.Count == 0 || t.Options.Any(o => o.Gains.Count != 7))))
         {
             throw new InvalidDataException("トレーニングのデータの形が違います。");
         }
@@ -65,14 +67,15 @@ public sealed class TrainingCatalog
     /// <summary>駿大祭の決まり。</summary>
     public FestivalRules Festival { get; }
 
-    /// <summary>同梱データを読み込む。</summary>
-    public static TrainingCatalog LoadDefault() => new(CoreJson.ReadData<TrainingData>("training.json"));
+    /// <summary>上昇量は育成シナリオのデータから、決まりはアプリに含むものから読み込む。</summary>
+    public static TrainingCatalog LoadDefault() =>
+        new(CoreJson.ReadBuiltIn<TrainingRuleData>("training-rules.json"), ScenarioCatalog.LoadDefault().Scenarios);
 
     public ScenarioTraining? Find(int scenarioId) => _byId.GetValueOrDefault(scenarioId);
 }
 
-/// <summary>トレーニングのデータ。</summary>
-public sealed record TrainingData(TrainingRules Rules, FestivalRules Festival, IReadOnlyList<ScenarioTraining> Scenarios);
+/// <summary>トレーニングの決まり。計算と合わせて変えるので、データのリリースには入れない。</summary>
+public sealed record TrainingRuleData(TrainingRules Rules, FestivalRules Festival);
 
 public static class TrainingTypes
 {

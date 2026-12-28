@@ -25,7 +25,7 @@ public sealed record DataManifest(int Format, string Version, IReadOnlyDictionar
 public static partial class DataPackage
 {
     /// <summary>このアプリが読めるデータの形式。データの形を変えたら上げる。</summary>
-    public const int SupportedFormat = 2;
+    public const int SupportedFormat = 1;
 
     /// <summary>データのリリースのタグの頭。</summary>
     public const string TagPrefix = "data-";
@@ -86,7 +86,11 @@ public static partial class DataPackage
     public static void Validate(string directory)
     {
         using var scope = CoreJson.UseDirectoryInScope(directory);
-        _ = CardCatalog.LoadDefault();
+        if (CardCatalog.LoadDefault().Supports.Any(c => c.UniqueEffect is { Parameters: null }))
+        {
+            throw new InvalidDataException("固有効果の計算に使う値がありません。");
+        }
+
         _ = TrainingEventCatalog.LoadDefault();
         _ = RaceEventCatalog.LoadDefault();
         _ = ScenarioCatalog.LoadDefault();

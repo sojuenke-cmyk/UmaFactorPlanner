@@ -39,7 +39,7 @@ dotnet run --project src/UmaFactorPlanner
   - `Succession/` : 設計図、適性・遺伝子・相性の計算
   - `Images/` : 不足画像の取得
   - `Updates/` : データだけのリリースの取得と検証(`DataPackage.SupportedFormat` がアプリの読めるデータの形式)
-  - `Data/` : コース・係数表・スキル・カード・シナリオ・トレーニング・相性・画像の取得元の JSON(埋め込みリソース)。数値の変更はここで行う
+  - `Data/` : コース・係数表・スキル・カード・シナリオ(トレーニングの上昇量を含む)・相性・画像の取得元の JSON(埋め込みリソース)。数値の変更はここで行う
     - JSON は 2 スペースで整形する。値だけの配列は 120 桁まで 1 行にする。1 要素 1 行に詰めた形にしない
 - `tests/UmaFactorPlanner.Tests` : Core と ViewModel のテスト
 - `tools/New-DataPackage.ps1` : データだけのリリースの zip と manifest を作る
@@ -68,7 +68,9 @@ dotnet run --project src/UmaFactorPlanner
 - 手順: データを更新し、`Data/data-package.json` の `version` を上げる(日付 `yyyy-MM-dd`、同じ日の 2 回目以降は `.2` のように付ける)→ テスト → コミットとプッシュ → `./tools/New-DataPackage.ps1 -OutputDirectory <出力先>` → タグ `data-<版>` で `gh release create data-<版> <出力先>/data.zip <出力先>/data-manifest.json --latest=false` を作る(`--latest=false` を忘れると、README の最新版へのリンクがデータのリリースを指す)
 - 公開済みのアプリ(`SupportedFormat` が同じもの)で読めて、計算も正しいデータだけを出す。main にリリースしていないコードの変更があり、データがそれに頼るときは、アプリのリリースにする
 - アプリのリリースでも、データを変えたら `version` を上げる。上げないと、それより新しい版の取得済みデータを持つ人には、取得済みのほうが使われる
-- データの形(JSON の項目や意味)を変えたら `DataPackage.SupportedFormat` と `data-package.json` の `format` を両方上げる。古いアプリは新しい形式のデータを取得しない
+- 公開済みのアプリが同じデータを使い続けられるよう、なるべく形式を上げずに済む形にする。既存の JSON への項目の追加は、古いアプリが無視するので形式を上げなくてよい。ファイルの増減は、古いアプリが受け取らなくなる(一覧が完全に同じものだけを使う)
+- 計算と合わせて変えるもの(トレーニングの決まりなど)は `Data/BuiltIn/` に置く。データのリリースには入らず、アプリのリリースで変える
+- 上のようにできず、データの形(既存の項目や意味)を変えたら `DataPackage.SupportedFormat` と `data-package.json` の `format` を両方上げる。古いアプリは新しい形式のデータを取得しない
 - データのリリースは消さない。古いアプリが、その形式で最も新しいデータを探すため
 
 ## README と LICENSE

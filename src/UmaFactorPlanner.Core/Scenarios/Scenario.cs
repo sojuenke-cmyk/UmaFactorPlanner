@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using UmaFactorPlanner.Core.Training;
 
 namespace UmaFactorPlanner.Core.Scenarios;
 
@@ -40,6 +41,9 @@ public sealed record Scenario
     public bool Selectable { get; init; }
 
     public required IReadOnlyList<ScenarioEvent> Events { get; init; }
+
+    /// <summary>トレーニングの種類ごとの、基本の上昇量。データが無ければ空。</summary>
+    public IReadOnlyList<TrainingOptions> Training { get; init; } = [];
 
     /// <summary>得られるスキル。編成や選択肢によらず、すべて。</summary>
     [JsonIgnore]
