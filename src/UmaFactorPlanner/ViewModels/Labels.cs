@@ -3,6 +3,7 @@ using UmaFactorPlanner.Core.Decks;
 using UmaFactorPlanner.Core.Evaluation;
 using UmaFactorPlanner.Core.Racing;
 using UmaFactorPlanner.Core.Skills;
+using UmaFactorPlanner.Core.Training;
 
 namespace UmaFactorPlanner.ViewModels;
 
@@ -18,11 +19,13 @@ public static class Labels
         new(GroundCondition.Soft, "重"), new(GroundCondition.Heavy, "不良"),
     ];
 
+    /// <summary>季節。指定なしは 0 で、画面で null と置き換える(値が null の項目は、ComboBox で選ばれた状態にならない)。</summary>
     public static IReadOnlyList<Choice<int?>> Seasons { get; } =
-        [new(null, "指定なし"), new(1, "春"), new(2, "夏"), new(3, "秋"), new(4, "冬"), new(5, "桜")];
+        [new(0, "指定なし"), new(1, "春"), new(2, "夏"), new(3, "秋"), new(4, "冬"), new(5, "桜")];
 
+    /// <summary>天候。指定なしは、季節と同じ。</summary>
     public static IReadOnlyList<Choice<int?>> Weathers { get; } =
-        [new(null, "指定なし"), new(1, "晴"), new(2, "曇"), new(3, "雨"), new(4, "雪")];
+        [new(0, "指定なし"), new(1, "晴"), new(2, "曇"), new(3, "雨"), new(4, "雪")];
 
     public static IReadOnlyList<Choice<Strategy>> Strategies { get; } =
     [
@@ -60,6 +63,8 @@ public static class Labels
         SupportType.Friend => "友人",
         _ => "グループ",
     };
+
+    public static string Get(TrainingType type) => Get(Enum.Parse<SupportType>(type.ToString()));
 
     /// <summary>得意トレーニングの短い名前。</summary>
     public static string GetShort(SupportType type) => type switch

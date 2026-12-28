@@ -7,6 +7,7 @@ using UmaFactorPlanner.Core.Racing;
 using UmaFactorPlanner.Core.Scenarios;
 using UmaFactorPlanner.Core.Skills;
 using UmaFactorPlanner.Core.Succession;
+using UmaFactorPlanner.Core.Training;
 using UmaFactorPlanner.Services;
 using UmaFactorPlanner.ViewModels;
 
@@ -35,7 +36,7 @@ public sealed class ViewModelTests : IDisposable
     private PlanStore CreateStore() => new(Path.Combine(_folder, "plans.json"));
 
     private static PlannerViewModel CreatePlanner(PlanStore store, int targetCount = 40) => new(
-        store, Courses, Skills, Analyzer, new(Cards, Analyzer), new TargetSelector(), new(Skills, Cards), Supports, Characters,
+        store, Courses, Skills, Analyzer, new(Cards, Analyzer), new TargetSelector(), new(Skills, Cards), new(Cards, Skills), Supports, Characters,
         ScenarioCatalog.LoadDefault(), RaceEventCatalog.LoadDefault(), new YesDialogs())
     {
         TargetCount = targetCount,
@@ -46,6 +47,12 @@ public sealed class ViewModelTests : IDisposable
 
     private static BlueprintViewModel CreateBlueprint(PlanStore store) => new(
         store, new(Cards, AffinityCalculator.LoadDefault(), SuccessionParameters.LoadDefault()), Characters, new YesDialogs());
+
+    private static TrainingViewModel CreateTraining(PlannerViewModel planner, PlanStore store)
+    {
+        var catalog = TrainingCatalog.LoadDefault();
+        return new(planner, catalog, new(catalog), ScenarioCatalog.LoadDefault(), Supports, Characters, store);
+    }
 
     private static SupportChoice Support(string title) => Supports.All.First(c => c.Card.Title == title);
 
@@ -83,6 +90,165 @@ public sealed class ViewModelTests : IDisposable
         planner.ResetOverridesCommand.Execute(null);
         await planner.Refreshing;
         Assert.False(planner.Rows.Single(r => r.Skill.Id == hint.Skill.Id).IsTarget);
+    }
+
+    [Fact]
+    public async Task サポートカードの収益と得るスキルを出す()
+    {
+        var planner = CreatePlanner(CreateStore());
+        var columns = new DeckSkillsViewModel(planner);
+        Assert.NotEqual("", columns.Message);
+        planner.Condition.Course = Courses.Get("東京", Surface.Turf, 2400);
+        await planner.EvaluateAsync();
+
+        foreach (var deck in new[] { planner.MainDeck, planner.FarmDeck })
+        {
+            deck.IsOpen = true;
+            Assert.All(deck.Items, i => Assert.NotNull(i.Gain));
+            deck.Sort = SupportSort.Gain;
+            Assert.Equal(deck.Items.OrderByDescending(i => i.Gain!.Total).Select(i => i.Choice), deck.Items.Select(i => i.Choice));
+        }
+
+        // 入れずに内訳を見られる。発動しないスキルは数えない。
+        var card = planner.MainDeck.Items[0].Choice;
+        planner.MainDeck.ShowDetailCommand.Execute(card);
+        var gain = planner.MainDeck.Detail!.Gain!;
+        Assert.Empty(planner.MainDeck.Cards);
+        Assert.Equal(gain.Total, gain.Rows.Where(r => r.IsCounted).DistinctBy(r => r.Name).Sum(r => r.Bashin), 6);
+        Assert.DoesNotContain(gain.Rows, r => r.IsCounted && !r.IsActive);
+
+        // 本育成に入れたカードだけが、入れた順に並ぶ。
+        planner.MainDeck.AddCommand.Execute(card);
+        planner.MainDeck.AddCommand.Execute(Support("[ぬくもりのノエル]"));
+        Assert.Equal(planner.MainDeck.Cards, columns.Columns.Select(c => c.Choice));
+        Assert.Equal("", columns.Message);
+
+        // 条件を変えると、発動するスキルも変わる。
+        var before = columns.Columns[0].Gain.Total;
+        planner.Condition.Course = Courses.Get("中山", Surface.Dirt, 1200);
+        await planner.EvaluateAsync();
+        Assert.NotEqual(before, columns.Columns[0].Gain.Total);
+        Assert.Same(columns.Columns[0].Gain, planner.SupportGains[card.Card.Id]);
+        Assert.Same(planner.MainDeck.Detail!.Gain, planner.SupportGains[card.Card.Id]);
+    }
+
+    [Fact]
+    public async Task トレーニングに置いて上昇量を出す()
+    {
+        var store = CreateStore();
+        await store.LoadAsync();
+        var planner = CreatePlanner(store);
+        var training = CreateTraining(planner, store);
+        Assert.True(training.IsFestival);
+        var card = Support("[迫る熱に押されて]");
+        training.Deck.AddCommand.Execute(card);
+        training.Deck.AddCommand.Execute(Support("[ぬくもりのノエル]"));
+
+        var speed = training.Columns[0];
+        int Total() => speed.Lines[0].Total;
+        var alone = Total();
+        training.PlaceSpecialtyCommand.Execute(null);
+        Assert.True(speed.IsFriendship);
+        Assert.True(Total() > alone);
+
+        // 絆が足りなければ、友情トレーニングにならない。
+        var row = training.Supports[0];
+        var friendship = Total();
+        row.Bond = 79;
+        Assert.False(speed.IsFriendship);
+        Assert.True(Total() < friendship);
+        row.Bond = 100;
+
+        // 凸数は保存され、別の画面でも使う。
+        row.Stage = 0;
+        Assert.True(Total() < friendship);
+        await training.Saving;
+        Assert.Equal(0, store.Data.SupportStages[card.Card.Id]);
+        Assert.Equal(0, CreateTraining(planner, store).Supports[0].Stage);
+
+        // 編成を変えても、残ったカードの配置と設定は変わらない。
+        training.Deck.RemoveCommand.Execute(training.Deck.Cards[1]);
+        Assert.Same(row, Assert.Single(training.Supports));
+        Assert.True(row.Cells[0].IsOn);
+
+        // 選ぶ画面には、レースの条件による収益を出さない。
+        await planner.EvaluateAsync();
+        Assert.NotEmpty(planner.SupportGains);
+        training.Deck.IsOpen = true;
+        Assert.False(training.Deck.HasGain);
+        Assert.NotEmpty(training.Deck.Items);
+        Assert.All(training.Deck.Items, i => Assert.Null(i.Gain));
+        training.Deck.SearchText = "本領発揮";
+        Assert.Empty(training.Deck.Items);
+
+        // どのシナリオでも計算でき、駿大祭のほかは上段が付かない。
+        foreach (var scenario in training.Scenarios)
+        {
+            training.Scenario = scenario;
+            Assert.True(Total() > 0);
+            Assert.True(training.IsFestival || speed.Lines.All(l => l.Detail.Length == 0));
+        }
+
+        Assert.Equal(ScenarioCatalog.LoadDefault().Scenarios.Count, training.Scenarios.Count);
+        training.ClearPlacementCommand.Execute(null);
+        Assert.False(speed.IsFriendship);
+    }
+
+    [Fact]
+    public async Task トレーニングの設定は本育成と別に保存する()
+    {
+        var store = CreateStore();
+        var planner = CreatePlanner(store);
+        var training = CreateTraining(planner, store);
+        await store.LoadAsync();
+        planner.MainDeck.AddCommand.Execute(Support("[迫る熱に押されて]"));
+        planner.Character.Select(Cards.Characters[0].Id);
+        Assert.Empty(training.Deck.Cards);
+        Assert.Null(training.Character.Selected);
+
+        // 写した後は、互いに影響しない。
+        training.CopyPlannerCommand.Execute(null);
+        Assert.Equal(planner.MainDeck.Ids, training.Deck.Ids);
+        Assert.Equal(planner.Character.Selected, training.Character.Selected);
+        planner.MainDeck.ClearCommand.Execute(null);
+        Assert.Single(training.Supports);
+        training.Deck.AddCommand.Execute(Support("[ぬくもりのノエル]"));
+        Assert.Empty(planner.MainDeck.Cards);
+        training.Scenario = training.Scenarios.Last();
+        await training.Saving;
+
+        // 次に開いたときに戻る。
+        var next = CreateStore();
+        var restored = CreateTraining(CreatePlanner(next), next);
+        await next.LoadAsync();
+        Assert.Equal(training.Deck.Ids, restored.Deck.Ids);
+        Assert.Equal(training.Scenario.Id, restored.Scenario.Id);
+        Assert.Equal(training.Character.Selected!.Card.Id, restored.Character.Selected!.Card.Id);
+        Assert.Equal(2, restored.Supports.Count);
+    }
+
+    [Fact]
+    public void サポートカードの性能を比べる()
+    {
+        var store = CreateStore();
+        var planner = CreatePlanner(store);
+        var training = CreateTraining(planner, store);
+        Assert.Empty(training.Comparison);
+        training.IsComparing = true;
+        Assert.Equal(Supports.All.Count, training.Comparison.Count);
+
+        var card = Support("[迫る熱に押されて]");
+        SupportPerformanceRow Row() => training.Comparison.Single(r => r.Choice == card);
+        var full = Row();
+        training.ComparisonStage = 0;
+        Assert.True(Row().StatGain < full.StatGain);
+        Assert.True(Row().Specialty < full.Specialty);
+
+        Row().IsChecked = true;
+        training.OnlyChecked = true;
+        Assert.Equal(card, Assert.Single(training.Comparison).Choice);
+        training.ClearCheckedCommand.Execute(null);
+        Assert.Equal(Supports.All.Count, training.Comparison.Count);
     }
 
     [Fact]
@@ -361,7 +527,7 @@ public sealed class ViewModelTests : IDisposable
 
         Assert.Equal(
             Supports.All.Where(c => (c.Card.Type is SupportType.Power or SupportType.Friend) && c.Card.Rarity == SupportRarity.SR),
-            deck.Items);
+            deck.Items.Select(i => i.Choice));
 
         foreach (var option in deck.Filter.Types)
         {
@@ -527,17 +693,17 @@ public sealed class ViewModelTests : IDisposable
         }
 
         Assert.Single(deck.Cards);
-        Assert.DoesNotContain(deck.Items, c => deck.Conflicts(c.Card));
+        Assert.DoesNotContain(deck.Items, c => deck.Conflicts(c.Choice.Card));
         Assert.NotEmpty(deck.Items);
 
         // 開いている間に入れると、同じ一覧から減る。
         var items = deck.Items;
-        deck.AddCommand.Execute(deck.Items[0]);
+        deck.AddCommand.Execute(deck.Items[0].Choice);
         Assert.Same(items, deck.Items);
 
         while (deck.CanAdd)
         {
-            deck.AddCommand.Execute(deck.Items[0]);
+            deck.AddCommand.Execute(deck.Items[0].Choice);
         }
 
         Assert.Equal(6, deck.Cards.Count);
@@ -552,7 +718,7 @@ public sealed class ViewModelTests : IDisposable
     {
         var deck = new DeckViewModel("本育成", Supports) { IsOpen = true, SearchText = "本領発揮" };
         Assert.NotEmpty(deck.Items);
-        Assert.All(deck.Items, c => Assert.Contains("本領発揮", c.SkillNames));
+        Assert.All(deck.Items, c => Assert.Contains("本領発揮", c.Choice.SkillNames));
 
         deck.SearchText = "ぬくもりのノエル";
         Assert.Single(deck.Items);

@@ -7,6 +7,7 @@ using UmaFactorPlanner.Core.Racing;
 using UmaFactorPlanner.Core.Scenarios;
 using UmaFactorPlanner.Core.Skills;
 using UmaFactorPlanner.Core.Succession;
+using UmaFactorPlanner.Core.Training;
 
 namespace UmaFactorPlanner.Core.Updates;
 
@@ -24,7 +25,7 @@ public sealed record DataManifest(int Format, string Version, IReadOnlyDictionar
 public static partial class DataPackage
 {
     /// <summary>このアプリが読めるデータの形式。データの形を変えたら上げる。</summary>
-    public const int SupportedFormat = 1;
+    public const int SupportedFormat = 2;
 
     /// <summary>データのリリースのタグの頭。</summary>
     public const string TagPrefix = "data-";
@@ -89,6 +90,7 @@ public static partial class DataPackage
         _ = TrainingEventCatalog.LoadDefault();
         _ = RaceEventCatalog.LoadDefault();
         _ = ScenarioCatalog.LoadDefault();
+        _ = TrainingCatalog.LoadDefault();
         _ = CourseCatalog.LoadDefault();
         _ = SkillCatalog.LoadDefault();
         _ = AffinityCalculator.LoadDefault();

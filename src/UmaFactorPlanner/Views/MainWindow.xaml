@@ -34,6 +34,12 @@
             <TabItem Header="因子周回" Padding="16,4">
                 <views:PlannerView DataContext="{Binding Planner}" />
             </TabItem>
+            <TabItem Header="本育成のスキル" Padding="16,4">
+                <views:DeckSkillsView DataContext="{Binding DeckSkills}" />
+            </TabItem>
+            <TabItem Header="トレーニング" Padding="16,4">
+                <views:TrainingView DataContext="{Binding Training}" />
+            </TabItem>
             <TabItem Header="終盤の加速" Padding="16,4" IsSelected="{Binding Acceleration.IsActive}">
                 <views:AccelerationView DataContext="{Binding DataContext.Acceleration, RelativeSource={RelativeSource AncestorType=Window}}" />
             </TabItem>

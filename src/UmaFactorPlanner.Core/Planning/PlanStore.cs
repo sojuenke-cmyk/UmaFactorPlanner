@@ -5,6 +5,11 @@ using UmaFactorPlanner.Core.Succession;
 
 namespace UmaFactorPlanner.Core.Planning;
 
+/// <summary>トレーニングの画面の設定。本育成とは別に持つ。</summary>
+/// <param name="CharacterCardId">育成ウマ娘。決めていなければ null。</param>
+/// <param name="Deck">サポートカード。</param>
+public sealed record TrainingSetup(int ScenarioId, int? CharacterCardId, IReadOnlyList<int> Deck);
+
 /// <summary>保存するデータ。</summary>
 public sealed record PlanData
 {
@@ -16,6 +21,12 @@ public sealed record PlanData
     public IReadOnlyList<FactorPlan> Plans { get; init; } = [];
 
     public IReadOnlyList<Blueprint> Blueprints { get; init; } = [];
+
+    /// <summary>トレーニングの画面の設定。決めていなければ null。</summary>
+    public TrainingSetup? Training { get; init; }
+
+    /// <summary>サポートカードの性能解放の段階。無いものは完凸とする。</summary>
+    public IReadOnlyDictionary<int, int> SupportStages { get; init; } = new Dictionary<int, int>();
 }
 
 /// <summary>データを読み込み、変更を JSON で保存する。1 つ前の内容を「.bak」に残す。</summary>

@@ -11,6 +11,7 @@ using UmaFactorPlanner.Core.Racing;
 using UmaFactorPlanner.Core.Scenarios;
 using UmaFactorPlanner.Core.Skills;
 using UmaFactorPlanner.Core.Succession;
+using UmaFactorPlanner.Core.Training;
 using UmaFactorPlanner.Core.Updates;
 using UmaFactorPlanner.Services;
 using UmaFactorPlanner.ViewModels;
@@ -39,6 +40,8 @@ public partial class App : Application
         builder.Services.AddSingleton(_ => TrainingEventCatalog.LoadDefault());
         builder.Services.AddSingleton(_ => RaceEventCatalog.LoadDefault());
         builder.Services.AddSingleton(_ => ScenarioCatalog.LoadDefault());
+        builder.Services.AddSingleton(_ => TrainingCatalog.LoadDefault());
+        builder.Services.AddSingleton<TrainingCalculator>();
         builder.Services.AddSingleton(_ => CourseCatalog.LoadDefault());
         builder.Services.AddSingleton(_ => SkillCatalog.LoadDefault());
         builder.Services.AddSingleton(_ => AffinityCalculator.LoadDefault());
@@ -46,6 +49,7 @@ public partial class App : Application
         builder.Services.AddSingleton<PedigreeCalculator>();
         builder.Services.AddSingleton<DeckAnalyzer>();
         builder.Services.AddSingleton<SupportScorer>();
+        builder.Services.AddSingleton<SupportSkillCalculator>();
         builder.Services.AddSingleton<TargetSelector>();
         builder.Services.AddSingleton<CharacterGainCalculator>();
         builder.Services.AddSingleton(_ => new PlanStore(GetDataPath("plans.json")));
@@ -62,6 +66,8 @@ public partial class App : Application
         builder.Services.AddSingleton<CharacterChoices>();
         builder.Services.AddSingleton<SupportChoices>();
         builder.Services.AddSingleton<PlannerViewModel>();
+        builder.Services.AddSingleton<DeckSkillsViewModel>();
+        builder.Services.AddSingleton<TrainingViewModel>();
         builder.Services.AddSingleton<AccelerationViewModel>();
         builder.Services.AddSingleton<BlueprintViewModel>();
         builder.Services.AddSingleton<MainViewModel>();

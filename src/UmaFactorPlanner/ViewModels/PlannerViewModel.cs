@@ -31,6 +31,7 @@ public sealed partial class PlannerViewModel : ObservableObject
     private readonly SupportScorer _scorer;
     private readonly TargetSelector _selector;
     private readonly CharacterGainCalculator _characterGains;
+    private readonly SupportSkillCalculator _supportSkills;
     private readonly SupportChoices _supports;
     private readonly CharacterChoices _characters;
     private readonly Dictionary<int, CharacterChoice> _inheritedOwners;
@@ -50,7 +51,8 @@ public sealed partial class PlannerViewModel : ObservableObject
 
     public PlannerViewModel(
         PlanStore store, CourseCatalog courses, SkillCatalog skills, DeckAnalyzer analyzer, SupportScorer scorer,
-        TargetSelector selector, CharacterGainCalculator characterGains, SupportChoices supports, CharacterChoices characters,
+        TargetSelector selector, CharacterGainCalculator characterGains, SupportSkillCalculator supportSkills,
+        SupportChoices supports, CharacterChoices characters,
         ScenarioCatalog scenarios, RaceEventCatalog events, IDialogService dialogs)
     {
         _store = store;
@@ -60,6 +62,7 @@ public sealed partial class PlannerViewModel : ObservableObject
         _scorer = scorer;
         _selector = selector;
         _characterGains = characterGains;
+        _supportSkills = supportSkills;
         _supports = supports;
         _characters = characters;
         _inheritedOwners = characters.All
@@ -100,6 +103,10 @@ public sealed partial class PlannerViewModel : ObservableObject
     public DeckViewModel MainDeck { get; }
 
     public DeckViewModel FarmDeck { get; }
+
+    /// <summary>今の条件での、サポートカードの収益と得るスキル。評価の前は空。</summary>
+    [ObservableProperty]
+    public partial IReadOnlyDictionary<int, SupportGainViewModel> SupportGains { get; private set; } = new Dictionary<int, SupportGainViewModel>();
 
     /// <summary>本育成で選べる育成シナリオ。新しい順。</summary>
     public IReadOnlyList<Scenario> MainScenarios => _scenarios.Selectable;
@@ -285,13 +292,21 @@ public sealed partial class PlannerViewModel : ObservableObject
             }
 
             Message = EvaluatingMessage;
-            var evaluations = await Task.Run(() => Evaluate(plan, source.Token));
+            var (evaluations, supportGains) = await Task.Run(() =>
+            {
+                var result = Evaluate(plan, source.Token);
+                return (result, _supportSkills.CalculateAll(result.ToDictionary(e => e.Skill.Id))
+                    .ToDictionary(s => s.Key, s => new SupportGainViewModel(s.Value)));
+            });
             if (source.IsCancellationRequested)
             {
                 return;
             }
 
             _evaluations = evaluations;
+            SupportGains = supportGains;
+            MainDeck.SetGains(supportGains);
+            FarmDeck.SetGains(supportGains);
             Message = "";
             RefreshTargets();
             await Refreshing;

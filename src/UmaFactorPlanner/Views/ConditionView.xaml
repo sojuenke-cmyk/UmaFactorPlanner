@@ -3,8 +3,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:sys="clr-namespace:System;assembly=System.Runtime"
              xmlns:vm="clr-namespace:UmaFactorPlanner.ViewModels"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance Type=vm:ConditionViewModel}">
+    <UserControl.Resources>
+        <!-- 季節・天候の「指定なし」 -->
+        <sys:Int32 x:Key="Unspecified">0</sys:Int32>
+    </UserControl.Resources>
     <WrapPanel>
         <TextBlock Style="{StaticResource Label}" Margin="0,0,4,0" Text="コース" />
         <ComboBox Width="130" ItemsSource="{Binding Tracks}" SelectedItem="{Binding Track}" MaxDropDownHeight="420" ToolTip="レース場" />
@@ -15,9 +20,9 @@
         <TextBlock Style="{StaticResource Label}" Text="バ場" />
         <ComboBox Width="68" ItemsSource="{x:Static vm:Labels.Grounds}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Ground}" />
         <TextBlock Style="{StaticResource Label}" Text="季節" />
-        <ComboBox Width="98" ItemsSource="{x:Static vm:Labels.Seasons}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Season}" />
+        <ComboBox Width="98" ItemsSource="{x:Static vm:Labels.Seasons}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Season, TargetNullValue={StaticResource Unspecified}}" />
         <TextBlock Style="{StaticResource Label}" Text="天候" />
-        <ComboBox Width="98" ItemsSource="{x:Static vm:Labels.Weathers}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Weather}" />
+        <ComboBox Width="98" ItemsSource="{x:Static vm:Labels.Weathers}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Weather, TargetNullValue={StaticResource Unspecified}}" />
         <TextBlock Style="{StaticResource Label}" Text="能力" />
         <TextBox Width="52" Text="{Binding Speed, Delay=300, UpdateSourceTrigger=PropertyChanged}" ToolTip="スピード" />
         <TextBox Width="52" Text="{Binding Stamina, Delay=300, UpdateSourceTrigger=PropertyChanged}" ToolTip="スタミナ" />

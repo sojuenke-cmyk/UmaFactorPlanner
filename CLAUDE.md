@@ -34,11 +34,12 @@ dotnet run --project src/UmaFactorPlanner
   - `Cards/` : 育成ウマ娘とサポートカード、育成イベント
   - `Scenarios/` : 育成シナリオで取れるスキル。本育成で選べるのは `selectable` のものだけ、因子周回ではすべて(新シナリオが出たら `Data/scenarios.json` に足して切り替える)
   - `Decks/` : 編成で取れるスキル(択一の判定)、サポートカードの点数、編成のカバー
+  - `Training/` : トレーニングの上昇量、サポートカードの性能(凸数と固有効果)、駿大祭の効果。シナリオ独自の効果に対応しているのは駿大祭だけ
   - `Planning/` : 計画、狙うスキルの選び方、保存
   - `Succession/` : 設計図、適性・遺伝子・相性の計算
   - `Images/` : 不足画像の取得
   - `Updates/` : データだけのリリースの取得と検証(`DataPackage.SupportedFormat` がアプリの読めるデータの形式)
-  - `Data/` : コース・係数表・スキル・カード・シナリオ・相性・画像の取得元の JSON(埋め込みリソース)。数値の変更はここで行う
+  - `Data/` : コース・係数表・スキル・カード・シナリオ・トレーニング・相性・画像の取得元の JSON(埋め込みリソース)。数値の変更はここで行う
     - JSON は 2 スペースで整形する。値だけの配列は 120 桁まで 1 行にする。1 要素 1 行に詰めた形にしない
 - `tests/UmaFactorPlanner.Tests` : Core と ViewModel のテスト
 - `tools/New-DataPackage.ps1` : データだけのリリースの zip と manifest を作る

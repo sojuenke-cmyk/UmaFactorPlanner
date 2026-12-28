@@ -1,0 +1,304 @@
+<UserControl x:Class="UmaFactorPlanner.Views.TrainingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:views="clr-namespace:UmaFactorPlanner.Views"
+             xmlns:vm="clr-namespace:UmaFactorPlanner.ViewModels"
+             mc:Ignorable="d" d:DataContext="{d:DesignInstance Type=vm:TrainingViewModel}">
+    <UserControl.Resources>
+        <ItemsPanelTemplate x:Key="Horizontal">
+            <StackPanel Orientation="Horizontal" />
+        </ItemsPanelTemplate>
+        <Style x:Key="NumberBox" TargetType="TextBox">
+            <Setter Property="Width" Value="40" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+    </UserControl.Resources>
+    <DockPanel Margin="8">
+        <!-- 条件 -->
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Margin="0,0,16,0">
+                <views:CharacterPickerView DataContext="{Binding Character}" Margin="0,0,8,0" />
+                <views:DeckView DataContext="{Binding Deck}" />
+                <StackPanel VerticalAlignment="Center" Margin="4,0,0,0">
+                    <Button Style="{StaticResource CommandButton}" Content="本育成から写す" Command="{Binding CopyPlannerCommand}"
+                            ToolTip="因子周回のタブの、本育成のウマ娘・シナリオ・サポートカードを写します。その後は別々に変えられます" />
+                    <Button Style="{StaticResource CommandButton}" Margin="0,4,8,0" Content="空にする" Command="{Binding Deck.ClearCommand}" />
+                </StackPanel>
+            </StackPanel>
+            <StackPanel VerticalAlignment="Center">
+                <WrapPanel>
+                    <TextBlock Style="{StaticResource Label}" Margin="0,0,4,0" Text="シナリオ" />
+                    <ComboBox Width="190" ItemsSource="{Binding Scenarios}" DisplayMemberPath="Name" SelectedItem="{Binding Scenario}" />
+                    <TextBlock Style="{StaticResource Label}" Text="やる気" />
+                    <ComboBox Width="90" ItemsSource="{x:Static vm:Labels.Moods}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Mood}" />
+                    <StackPanel Orientation="Horizontal" Visibility="{Binding IsFestival, Converter={StaticResource HideEmpty}}">
+                        <TextBlock Style="{StaticResource Label}" Text="発表会" />
+                        <ComboBox Width="130" ItemsSource="{Binding Bonuses}" DisplayMemberPath="Name" SelectedItem="{Binding Bonus}" ToolTip="発表会の結果で付く友情ボーナス" />
+                        <CheckBox Margin="8,0,0,0" VerticalAlignment="Center" Content="助力の支え" IsChecked="{Binding IsSupporting}" />
+                    </StackPanel>
+                    <TextBlock Margin="16,0,0,0" VerticalAlignment="Center" Text="{Binding CharacterText}" />
+                    <TextBlock Margin="16,0,0,0" VerticalAlignment="Center" Foreground="#B00020" Text="{Binding Message}" />
+                </WrapPanel>
+                <WrapPanel Margin="0,4,0,0" ToolTip="固有効果の条件になるもの。関係するカードだけに影響します">
+                    <TextBlock Style="{StaticResource Label}" Margin="0,0,4,0" Text="固有効果の条件　体力" />
+                    <TextBox Style="{StaticResource NumberBox}" Text="{Binding Energy, Delay=300, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Style="{StaticResource Label}" Text="最大体力" />
+                    <TextBox Style="{StaticResource NumberBox}" Text="{Binding MaxEnergy, Delay=300, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Style="{StaticResource Label}" Text="ファン数" />
+                    <TextBox Style="{StaticResource NumberBox}" Width="70" Text="{Binding Fans, Delay=300, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Style="{StaticResource Label}" Text="友情トレの回数" />
+                    <TextBox Style="{StaticResource NumberBox}" Text="{Binding FriendshipTrainings, Delay=300, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Style="{StaticResource Label}" Text="所持スキル　速度" />
+                    <TextBox Style="{StaticResource NumberBox}" Text="{Binding SpeedSkills, Delay=300, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Style="{StaticResource Label}" Text="加速" />
+                    <TextBox Style="{StaticResource NumberBox}" Text="{Binding AccelerationSkills, Delay=300, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Style="{StaticResource Label}" Text="回復" />
+                    <TextBox Style="{StaticResource NumberBox}" Text="{Binding RecoverySkills, Delay=300, UpdateSourceTrigger=PropertyChanged}" />
+                </WrapPanel>
+            </StackPanel>
+        </DockPanel>
+        <TabControl>
+            <TabItem Header="配置シミュレーター" Padding="12,2">
+                <DockPanel Margin="8">
+                    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                        <Button Style="{StaticResource CommandButton}" Content="得意トレーニングに置く" Command="{Binding PlaceSpecialtyCommand}" />
+                        <Button Style="{StaticResource CommandButton}" Content="配置を空にする" Command="{Binding ClearPlacementCommand}" />
+                        <TextBlock Style="{StaticResource Label}" Text="まとめて" />
+                        <ItemsControl ItemsSource="{Binding OptionNames}" ItemsPanel="{StaticResource Horizontal}" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Margin="0,0,2,0" Padding="6,3" Content="{Binding}" CommandParameter="{Binding}"
+                                            Command="{Binding DataContext.SetAllOptionsCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </WrapPanel>
+                    <TextBlock DockPanel.Dock="Bottom" Margin="0,4,0,0" Foreground="Gray" FontSize="10.25pt" TextWrapping="Wrap"
+                               Text="編成は、この画面だけのものです(本育成には影響しません)。トレーニングは 1 つずつ別に計算するので、同じカードを複数に置いて比べられます。成功したときの上昇量で、小さい字は 下段(サポートカードなど)+上段(シナリオ)。カード名にマウスを置くと、固有効果が出ます。能力が 1200 を超えた分の減少、失敗率、ヒントは含みません。ウマ娘・シナリオ・編成・凸数は保存されます" />
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Focusable="False">
+                        <StackPanel HorizontalAlignment="Left">
+                            <!-- トレーニング -->
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel Width="470">
+                                    <TextBlock Height="26" Style="{StaticResource Head}" Text="サポートカード" />
+                                    <TextBlock Height="28" Padding="0,4" TextAlignment="Right" Margin="0,0,12,0" Foreground="Gray" Text="トレーニング Lv" />
+                                    <StackPanel Visibility="{Binding IsFestival, Converter={StaticResource HideEmpty}}">
+                                        <TextBlock Height="28" Padding="0,4" TextAlignment="Right" Margin="0,0,12,0" Foreground="Gray" Text="演目 Lv" />
+                                        <TextBlock Height="28" Padding="0,4" TextAlignment="Right" Margin="0,0,12,0" Foreground="Gray" Text="教え" />
+                                    </StackPanel>
+                                    <TextBlock Height="28" Padding="0,4" TextAlignment="Right" Margin="0,0,12,0" Foreground="Gray" Text="編成の外の参加者(押すと増える)" />
+                                    <TextBlock Margin="0,4,12,0" TextWrapping="Wrap" Foreground="#B04A00" Text="{Binding ScenarioNote}" Visibility="{Binding ScenarioNote, Converter={StaticResource HideEmpty}}" />
+                                </StackPanel>
+                                <ItemsControl ItemsSource="{Binding Columns}" ItemsPanel="{StaticResource Horizontal}" Focusable="False">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Width="190" Margin="0,0,8,0">
+                                                <TextBlock Height="26" Style="{StaticResource Head}" HorizontalAlignment="Center" Text="{Binding Name}" />
+                                                <ComboBox Height="26" Margin="0,0,0,2" ItemsSource="{Binding Options}" DisplayMemberPath="Name" SelectedItem="{Binding Option}" />
+                                                <StackPanel Visibility="{Binding DataContext.IsFestival, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource HideEmpty}}">
+                                                    <DockPanel Height="26" Margin="0,0,0,2">
+                                                        <ComboBox DockPanel.Dock="Right" Width="64" SelectedItem="{Binding PerformanceLevel}" ToolTip="演目 Lv。上限は、SSR の吾妻を編成していれば 10、ほかは 6"
+                                                                  ItemsSource="{Binding DataContext.PerformanceLevels, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                                                        <TextBlock VerticalAlignment="Center" Text="{Binding PerformanceName}" />
+                                                    </DockPanel>
+                                                    <UniformGrid Height="26" Margin="0,0,0,2" Columns="2">
+                                                        <ComboBox SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Teaching}" ToolTip="この演目に割り当てた教え"
+                                                                  ItemsSource="{Binding DataContext.Teachings, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                                                        <ComboBox SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding TransformedFrom}" ToolTip="教えの転成元。転成元の効果の一部が残ります"
+                                                                  ItemsSource="{Binding DataContext.Transforms, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                                                    </UniformGrid>
+                                                </StackPanel>
+                                                <ItemsControl Height="28" ItemsSource="{Binding Guests}" Focusable="False">
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate>
+                                                            <UniformGrid Rows="1" />
+                                                        </ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Button x:Name="Guest" Margin="0,0,2,2" Content="{Binding Text}" Command="{Binding NextCommand}" Background="White"
+                                                                    ToolTip="編成の外の参加者。押すたびに 1 人増え、上限の次は 0 に戻ります" />
+                                                            <DataTemplate.Triggers>
+                                                                <DataTrigger Binding="{Binding Count}" Value="0">
+                                                                    <Setter TargetName="Guest" Property="Foreground" Value="Gray" />
+                                                                </DataTrigger>
+                                                            </DataTemplate.Triggers>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                            <!-- 配置 -->
+                            <ItemsControl ItemsSource="{Binding Supports}" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderBrush="#E4E4E4" BorderThickness="0,1,0,0" Padding="0,2">
+                                            <StackPanel Orientation="Horizontal">
+                                                <DockPanel Width="470">
+                                                    <Image DockPanel.Dock="Left" Width="36" Height="45" Margin="0,0,6,0" views:AsyncImage.Path="{Binding Choice.ImagePath}" RenderOptions.BitmapScalingMode="HighQuality" />
+                                                    <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                                                        <TextBlock TextTrimming="CharacterEllipsis" Text="{Binding Choice.Name}">
+                                                            <TextBlock.ToolTip>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding Choice.Name}" />
+                                                                    <TextBlock Text="{Binding UniqueText, Mode=OneWay}" />
+                                                                </StackPanel>
+                                                            </TextBlock.ToolTip>
+                                                        </TextBlock>
+                                                        <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                                            <ComboBox Width="70" ItemsSource="{x:Static vm:TrainingViewModel.Stages}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Stage}" ToolTip="性能解放の段階" />
+                                                            <TextBlock Style="{StaticResource Label}" Text="絆" />
+                                                            <TextBox Style="{StaticResource NumberBox}" Text="{Binding Bond, Delay=300, UpdateSourceTrigger=PropertyChanged}" ToolTip="80 以上で、得意トレーニングが友情トレーニングになります" />
+                                                            <CheckBox Margin="8,0,0,0" VerticalAlignment="Center" Content="情熱" IsChecked="{Binding IsPassionate}" ToolTip="友情トレーニングが起きる状態にします"
+                                                                      Visibility="{Binding IsGroup, Converter={StaticResource HideEmpty}}" />
+                                                            <ComboBox Width="108" Margin="8,0,0,0" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding Performance}"
+                                                                      ToolTip="担当演目。得意トレーニングからの見込みなので、違うときは選び直してください"
+                                                                      ItemsSource="{Binding DataContext.Performances, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                                      Visibility="{Binding DataContext.IsFestival, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource HideEmpty}}" />
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </DockPanel>
+                                                <ItemsControl ItemsSource="{Binding Cells}" ItemsPanel="{StaticResource Horizontal}" Focusable="False">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <ToggleButton x:Name="Cell" Width="190" Margin="0,2,8,2" IsChecked="{Binding IsOn}" Content="ー" />
+                                                            <DataTemplate.Triggers>
+                                                                <DataTrigger Binding="{Binding IsSpecialty}" Value="True">
+                                                                    <Setter TargetName="Cell" Property="Content" Value="得意" />
+                                                                    <Setter TargetName="Cell" Property="Background" Value="#FFF3C8" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding IsOn}" Value="True">
+                                                                    <Setter TargetName="Cell" Property="Content" Value="参加" />
+                                                                </DataTrigger>
+                                                            </DataTemplate.Triggers>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <!-- 結果 -->
+                            <Border BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Margin="0,4,0,0" Padding="0,6,0,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Width="470" Style="{StaticResource Head}" VerticalAlignment="Top" Text="成功したときの上昇量" />
+                                    <ItemsControl ItemsSource="{Binding Columns}" ItemsPanel="{StaticResource Horizontal}" Focusable="False">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border x:Name="Frame" Width="190" Margin="0,0,8,0" Padding="8,4" CornerRadius="4" Background="#F3F8FC">
+                                                    <StackPanel>
+                                                        <TextBlock x:Name="State" HorizontalAlignment="Center" Text="{Binding Status}" />
+                                                        <ItemsControl ItemsSource="{Binding Lines}" Focusable="False">
+                                                            <ItemsControl.ItemTemplate>
+                                                                <DataTemplate>
+                                                                    <DockPanel x:Name="Line" Margin="0,1">
+                                                                        <TextBlock x:Name="Value" DockPanel.Dock="Right" Width="38" TextAlignment="Right" FontWeight="Bold" Text="{Binding Total}" />
+                                                                        <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="9.5pt" Foreground="Gray" Text="{Binding Detail}" />
+                                                                        <TextBlock Text="{Binding Name}" />
+                                                                    </DockPanel>
+                                                                    <DataTemplate.Triggers>
+                                                                        <DataTrigger Binding="{Binding Total}" Value="0">
+                                                                            <Setter TargetName="Line" Property="Opacity" Value="0.35" />
+                                                                        </DataTrigger>
+                                                                    </DataTemplate.Triggers>
+                                                                </DataTemplate>
+                                                            </ItemsControl.ItemTemplate>
+                                                        </ItemsControl>
+                                                    </StackPanel>
+                                                </Border>
+                                                <DataTemplate.Triggers>
+                                                    <DataTrigger Binding="{Binding IsFriendship}" Value="True">
+                                                        <Setter TargetName="Frame" Property="Background" Value="#FFF3C8" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsOver}" Value="True">
+                                                        <Setter TargetName="State" Property="Foreground" Value="#B00020" />
+                                                    </DataTrigger>
+                                                </DataTemplate.Triggers>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </TabItem>
+            <TabItem Header="サポカの性能比較" Padding="12,2" IsSelected="{Binding IsComparing}">
+                <DockPanel Margin="8">
+                    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                        <TextBox Width="180" VerticalContentAlignment="Center" ToolTip="カード名で絞り込み" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=200}" />
+                        <views:SupportFilterView Margin="8,0" DataContext="{Binding Filter}" />
+                        <ComboBox Width="76" ItemsSource="{x:Static vm:TrainingViewModel.Stages}" SelectedValuePath="Value" DisplayMemberPath="Name" SelectedValue="{Binding ComparisonStage}" ToolTip="性能解放の段階" />
+                        <CheckBox Margin="12,0" VerticalAlignment="Center" Content="選んだカードだけ" IsChecked="{Binding OnlyChecked}" />
+                        <Button Style="{StaticResource CommandButton}" Content="編成のカードを選ぶ" Command="{Binding CheckDeckCommand}" />
+                        <Button Style="{StaticResource CommandButton}" Content="選択を外す" Command="{Binding ClearCheckedCommand}" />
+                        <TextBlock VerticalAlignment="Center" Foreground="Gray" Text="{Binding Comparison.Count, StringFormat={}{0} 枚}" />
+                    </WrapPanel>
+                    <TextBlock DockPanel.Dock="Bottom" Margin="0,4,0,0" Foreground="Gray" FontSize="10.25pt" TextWrapping="Wrap"
+                               Text="固有効果を含む値です。条件のある固有効果は、絆 100 と、上の条件・編成で計算します。友情は、固有効果の分を掛けた合計。能力・SP は、そのカード 1 枚だけで得意トレーニング(友人とグループはスピード)をしたときの下段の上昇量で、配置シミュレーターのシナリオ・トレーニング Lv・やる気・成長率を使います。見出しを押すと並べ替えます" />
+                    <DataGrid ItemsSource="{Binding Comparison}" AutoGenerateColumns="False" HeadersVisibility="Column" CanUserAddRows="False" CanUserDeleteRows="False" SelectionMode="Single"
+                              GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E4E4E4" EnableRowVirtualization="True" VirtualizingPanel.VirtualizationMode="Recycling" FrozenColumnCount="2">
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow">
+                                <Setter Property="ToolTip" Value="{Binding ToolTip}" />
+                            </Style>
+                        </DataGrid.RowStyle>
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="比較" SortMemberPath="IsChecked">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="{Binding IsChecked, UpdateSourceTrigger=PropertyChanged}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="サポートカード" Width="*" MinWidth="280" SortMemberPath="Choice.Card.Name" IsReadOnly="True">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <DockPanel>
+                                            <Image DockPanel.Dock="Left" Width="30" Height="38" Margin="0,0,6,0" views:AsyncImage.Path="{Binding Choice.ImagePath}" RenderOptions.BitmapScalingMode="HighQuality" />
+                                            <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Choice.Name}" />
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="得意" SortMemberPath="Choice.Card.Type" Binding="{Binding Choice.TypeName, Mode=OneWay}" IsReadOnly="True">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="VerticalAlignment" Value="Center" />
+                                        <Setter Property="Margin" Value="4,0" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="能力" Binding="{Binding StatGain, Mode=OneWay}" ElementStyle="{StaticResource CenteredNumber}" IsReadOnly="True" />
+                            <DataGridTextColumn Header="SP" Binding="{Binding SkillPointGain, Mode=OneWay}" ElementStyle="{StaticResource CenteredNumber}" IsReadOnly="True" />
+                            <DataGridTextColumn Header="友情" Binding="{Binding Friendship, Mode=OneWay}" ElementStyle="{StaticResource CenteredNumber}" IsReadOnly="True" />
+                            <DataGridTextColumn Header="やる気" Binding="{Binding Mood, Mode=OneWay}" ElementStyle="{StaticResource CenteredNumber}" IsReadOnly="True" />
+                            <DataGridTextColumn Header="トレ&#10;効果" Binding="{Binding Training, Mode=OneWay}" ElementStyle="{StaticResource CenteredNumber}" IsReadOnly="True" />
+                            <DataGridTextColumn Header="スピ&#10;ボ" Binding="{Binding Speed, Mode=OneWay}" ElementStyle="{StaticResource CenteredNumber}" IsReadOnly="True" />
+                            <DataGridTextColumn Header="スタ&#10;ボ" Binding="{Binding Stamina, Mode=OneWay}" ElementStyle="{StaticResource CenteredNumber}" IsReadOnly="True" />
+                            <DataGridTextColumn Header="パワ&#10;ボ" Binding="{Binding Power, Mode=OneWay}" ElementStyle="{StaticResource CenteredNumber}" IsReadOnly="True" />
+                            <DataGridTextColumn Header="根性&#10;ボ" Binding="{Binding Guts, Mode=OneWay}" ElementStyle="{StaticResource CenteredNumber}" IsReadOnly="True" />
+                            <DataGridTextColumn Header="賢さ&#10;ボ" Binding="{Binding Wisdom, Mode=OneWay}" ElementStyle="{StaticResource CenteredNumber}" IsReadOnly="True" />
+                            <DataGridTextColumn Header="SP&#10;ボ" Binding="{Binding SkillPoint, Mode=OneWay}" ElementStyle="{StaticResource CenteredNumber}" IsReadOnly="True" />
+                            <DataGridTextColumn Header="得意率" Binding="{Binding Specialty, Mode=OneWay}" ElementStyle="{StaticResource CenteredNumber}" IsReadOnly="True" />
+                            <DataGridTextColumn Header="初期絆" Binding="{Binding InitialBond, Mode=OneWay}" ElementStyle="{StaticResource CenteredNumber}" IsReadOnly="True" />
+                            <DataGridTextColumn Header="レース&#10;ボーナス" Binding="{Binding RaceBonus, Mode=OneWay}" ElementStyle="{StaticResource CenteredNumber}" IsReadOnly="True" />
+                            <DataGridTextColumn Header="ファン&#10;ボーナス" Binding="{Binding FanBonus, Mode=OneWay}" ElementStyle="{StaticResource CenteredNumber}" IsReadOnly="True" />
+                            <DataGridTextColumn Header="ヒント&#10;Lv" Binding="{Binding HintLevel, Mode=OneWay}" ElementStyle="{StaticResource CenteredNumber}" IsReadOnly="True" />
+                            <DataGridTextColumn Header="ヒント&#10;発生率" Binding="{Binding HintRate, Mode=OneWay}" ElementStyle="{StaticResource CenteredNumber}" IsReadOnly="True" />
+                            <DataGridTextColumn Header="失敗率&#10;ダウン" Binding="{Binding FailureDown, Mode=OneWay}" ElementStyle="{StaticResource CenteredNumber}" IsReadOnly="True" />
+                            <DataGridTextColumn Header="体力&#10;消費ダウン" Binding="{Binding EnergyDown, Mode=OneWay}" ElementStyle="{StaticResource CenteredNumber}" IsReadOnly="True" />
+                            <DataGridTextColumn Header="賢さ&#10;友情回復" Binding="{Binding WisdomRecovery, Mode=OneWay}" ElementStyle="{StaticResource CenteredNumber}" IsReadOnly="True" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</UserControl>

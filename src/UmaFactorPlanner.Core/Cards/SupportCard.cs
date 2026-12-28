@@ -28,8 +28,9 @@ public sealed record SupportEffect(int Type, string Label, int ActiveLevel, IRea
 public sealed record UniqueEffectItem(int Type, string? Text, int? Value, string? Condition);
 
 /// <summary>固有効果。</summary>
+/// <param name="Parameters">計算に使う値。先頭は効果の種類で、100 以上は条件のあるもの。</param>
 public sealed record SupportUniqueEffect(
-    int Level, string? Title, string? Description, IReadOnlyList<UniqueEffectItem> Effects);
+    int Level, string? Title, string? Description, IReadOnlyList<UniqueEffectItem> Effects, IReadOnlyList<IReadOnlyList<int>> Parameters);
 
 /// <summary>イベントの効果。</summary>
 /// <param name="Type">効果の種類。</param>
