@@ -11203,6 +11203,57 @@
     ]
   },
   {
+    "id": 110901,
+    "name": "高雅たれ、不撓たれ",
+    "kana": null,
+    "description": "レース中盤に先団で詰め寄られると速度が少し上がる、中距離レースならその後最終盤で詰め寄られると少しの間少し前に出る",
+    "kind": "Unique",
+    "rarity": 5,
+    "groupId": 11090,
+    "groupRate": 1,
+    "gradeValue": 340,
+    "category": 5,
+    "tags": [401, 403],
+    "activateLot": 0,
+    "iconId": 20013,
+    "needSkillPoint": null,
+    "characterCardId": 109002,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "inheritedSkillId": 910901,
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "phase==1&order_rate<=40&overtake_target_time>=2",
+        "duration": 50000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 27,
+            "value": 2500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      },
+      {
+        "precondition": "",
+        "condition": "is_activate_other_skill_detail==1&distance_type==3&phase==3&overtake_target_time>=2",
+        "duration": 40000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
+            "value": 2500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": 110911,
     "name": "ジュ・テーム☆バカンス！",
     "kana": "ジュテームバカンス",
@@ -12077,6 +12128,57 @@
         "effects": [
           {
             "type": 27,
+            "value": 4500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 111171,
+    "name": "舞いて踊りて天翔けの夢",
+    "kana": null,
+    "description": "最終コーナー前の第3コーナーのどこかで中団以降だと短い間少し前に出る、2000m以上のレースならその後最終コーナーのどこかで短い間すごく前に出る",
+    "kind": "Unique",
+    "rarity": 5,
+    "groupId": 11117,
+    "groupRate": 1,
+    "gradeValue": 340,
+    "category": 5,
+    "tags": [403],
+    "activateLot": 0,
+    "iconId": 20013,
+    "needSkillPoint": null,
+    "characterCardId": 111702,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "inheritedSkillId": 911171,
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "corner_random==3&order_rate>=40",
+        "duration": 30000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
+            "value": 2500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      },
+      {
+        "precondition": "",
+        "condition": "is_activate_other_skill_detail==1&course_distance>=2000&is_finalcorner_random==1",
+        "duration": 30000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
             "value": 4500,
             "target": 1,
             "targetValue": 0
@@ -18116,7 +18218,7 @@
     "characterCardIds": [100202, 100801, 102401, 107602, 110201],
     "supportCardIds": [
       10007, 10030, 10055, 10098, 10101, 10131, 20007, 20039, 20066, 30005, 30028, 30072, 30139, 30142, 30150, 30152,
-      30173, 30178, 30214, 30261, 30302
+      30173, 30178, 30214, 30261, 30302, 30330
     ],
     "conditionSource": "Master",
     "patterns": [
@@ -18557,7 +18659,7 @@
     "activateLot": 1,
     "iconId": 20012,
     "needSkillPoint": 170,
-    "characterCardIds": [100102, 101902, 102102, 107201, 108201],
+    "characterCardIds": [100102, 101902, 102102, 107201, 108201, 109002],
     "supportCardIds": [],
     "conditionSource": "Master",
     "patterns": [
@@ -18592,11 +18694,14 @@
     "activateLot": 1,
     "iconId": 20011,
     "needSkillPoint": 170,
-    "characterCardIds": [100102, 101302, 101802, 101902, 102102, 103503, 103601, 103801, 104501, 104503, 105301, 106103, 107201, 108201],
+    "characterCardIds": [
+      100102, 101302, 101802, 101902, 102102, 103503, 103601, 103801, 104501, 104503, 105301, 106103, 107201, 108201,
+      109002
+    ],
     "supportCardIds": [
       10019, 10043, 10052, 10058, 10068, 10108, 10111, 10115, 10118, 10121, 10126, 10140, 20015, 20024, 20032, 20077,
       20079, 20081, 20082, 20083, 20087, 20088, 30016, 30032, 30071, 30074, 30089, 30120, 30151, 30163, 30168, 30174,
-      30181, 30191, 30205, 30216, 30217, 30220, 30231, 30251, 30272, 30289
+      30181, 30191, 30205, 30216, 30217, 30220, 30231, 30251, 30272, 30289, 30331
     ],
     "conditionSource": "Master",
     "patterns": [
@@ -18980,7 +19085,7 @@
       10001, 10005, 10007, 10009, 10019, 10058, 10078, 10098, 10113, 10115, 10129, 10143, 10147, 20039, 20043, 20048,
       20074, 20101, 30001, 30005, 30006, 30016, 30024, 30025, 30032, 30094, 30097, 30103, 30120, 30127, 30138, 30163,
       30164, 30168, 30169, 30173, 30186, 30190, 30191, 30203, 30217, 30221, 30226, 30240, 30247, 30256, 30259, 30291,
-      30313, 30321
+      30313, 30321, 30331
     ],
     "conditionSource": "Master",
     "patterns": [
@@ -19814,7 +19919,7 @@
     "activateLot": 1,
     "iconId": 20011,
     "needSkillPoint": 180,
-    "characterCardIds": [100703, 101201, 101202, 103301, 104402, 108401, 108402],
+    "characterCardIds": [100703, 101201, 101202, 103301, 104402, 108401, 108402, 111702],
     "supportCardIds": [10040, 10075, 10119, 20014, 20041, 20072, 20076, 30073, 30077, 30162, 30164, 30197, 30223, 30246],
     "conditionSource": "Master",
     "patterns": [
@@ -20455,7 +20560,7 @@
     "supportCardIds": [
       10005, 10011, 10012, 10023, 10025, 10033, 10036, 10046, 10058, 10081, 10100, 20002, 20004, 20010, 20012, 20018,
       20033, 20040, 20052, 20054, 20059, 20071, 20073, 20075, 20079, 30007, 30024, 30032, 30041, 30047, 30048, 30092,
-      30101, 30104, 30120, 30127, 30146, 30148, 30167, 30175, 30189, 30191, 30213, 30300
+      30101, 30104, 30120, 30127, 30146, 30148, 30167, 30175, 30189, 30191, 30213, 30300, 30329
     ],
     "conditionSource": "Master",
     "patterns": [
@@ -22791,7 +22896,7 @@
       10007, 10011, 10025, 10026, 10033, 10036, 10070, 10072, 10088, 10091, 10099, 10101, 10108, 10133, 20004, 20005,
       20010, 20012, 20035, 20039, 20040, 20059, 20072, 20073, 20077, 30005, 30007, 30044, 30048, 30069, 30084, 30090,
       30101, 30120, 30134, 30135, 30147, 30148, 30158, 30165, 30169, 30175, 30177, 30178, 30190, 30203, 30209, 30233,
-      30250, 30265, 30282, 30320, 30324
+      30250, 30265, 30282, 30320, 30324, 30329
     ],
     "conditionSource": "Master",
     "patterns": [
@@ -22904,7 +23009,7 @@
       10027, 10034, 10036, 10056, 10062, 10070, 10071, 10072, 10078, 10086, 10096, 10106, 10123, 10133, 10137, 20011,
       20012, 20022, 20035, 20038, 20057, 20074, 20084, 20091, 30009, 30029, 30031, 30037, 30038, 30044, 30064, 30069,
       30070, 30084, 30090, 30091, 30097, 30101, 30104, 30120, 30126, 30136, 30147, 30161, 30198, 30204, 30209, 30214,
-      30215, 30245, 30265, 30282, 30320, 30324
+      30215, 30245, 30265, 30282, 30320, 30324, 30329
     ],
     "conditionSource": "Master",
     "patterns": [
@@ -26753,7 +26858,7 @@
     "characterCardIds": [100701, 101901, 101902, 103203, 105502, 105701, 105702, 107702, 110201, 113401, 113501],
     "supportCardIds": [
       10006, 10106, 10108, 10113, 10116, 10122, 10132, 10143, 20061, 20077, 30004, 30057, 30085, 30108, 30138, 30168,
-      30186, 30198, 30206, 30223, 30230, 30232, 30233, 30242, 30264, 30278, 30286, 30291, 30293, 30304, 30318
+      30186, 30198, 30206, 30223, 30230, 30232, 30233, 30242, 30264, 30278, 30286, 30291, 30293, 30304, 30318, 30330
     ],
     "conditionSource": "Master",
     "patterns": [
@@ -26900,7 +27005,8 @@
     "characterCardIds": [100102, 100202, 100303, 102001, 102101, 102102, 103401, 106803, 107202, 107601, 108502, 108901, 110701],
     "supportCardIds": [
       10014, 10043, 10058, 10068, 10078, 10096, 10103, 10122, 10140, 20015, 20032, 20049, 30008, 30032, 30055, 30074,
-      30089, 30097, 30113, 30120, 30131, 30153, 30172, 30187, 30213, 30215, 30233, 30242, 30256, 30287, 30289, 30320
+      30089, 30097, 30113, 30120, 30131, 30153, 30172, 30187, 30213, 30215, 30233, 30242, 30256, 30287, 30289, 30320,
+      30330
     ],
     "conditionSource": "Master",
     "patterns": [
@@ -27005,7 +27111,7 @@
     "activateLot": 0,
     "iconId": 10011,
     "needSkillPoint": 70,
-    "characterCardIds": [110502],
+    "characterCardIds": [109002, 110502, 111702],
     "supportCardIds": [
       10006, 10052, 10054, 10121, 10142, 20024, 20061, 20087, 20089, 20092, 20095, 20099, 20101, 30004, 30027, 30057,
       30071, 30115, 30116, 30191, 30287
@@ -27196,7 +27302,7 @@
     "characterCardIds": [103103, 106401, 110201, 112401],
     "supportCardIds": [
       10035, 10096, 10098, 10103, 10110, 10125, 10135, 10140, 20030, 30011, 30107, 30115, 30154, 30173, 30175, 30187,
-      30209, 30215, 30219, 30222, 30227, 30235, 30249, 30267, 30272, 30273, 30289, 30294
+      30209, 30215, 30219, 30222, 30227, 30235, 30249, 30267, 30272, 30273, 30289, 30294, 30331
     ],
     "conditionSource": "Master",
     "patterns": [
@@ -27933,7 +28039,7 @@
     "iconId": 20011,
     "needSkillPoint": 120,
     "characterCardIds": [100702, 104901],
-    "supportCardIds": [10081, 20052, 20059, 20061, 30108, 30181],
+    "supportCardIds": [10081, 20052, 20059, 20061, 30108, 30181, 30331],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -28856,8 +28962,8 @@
     "activateLot": 1,
     "iconId": 20011,
     "needSkillPoint": 170,
-    "characterCardIds": [102702, 103502, 103902, 104803, 105102, 109101, 114901],
-    "supportCardIds": [10120, 30161, 30195, 30233, 30248, 30263, 30283, 30293, 30304, 30309],
+    "characterCardIds": [102702, 103502, 103902, 104803, 105102, 109002, 109101, 114901],
+    "supportCardIds": [10120, 30161, 30195, 30233, 30248, 30263, 30283, 30293, 30304, 30309, 30331],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -32009,7 +32115,7 @@
     "iconId": 20011,
     "needSkillPoint": 200,
     "characterCardIds": [100503, 110701, 110802, 113501],
-    "supportCardIds": [10101, 10103, 10124, 10140, 30178, 30187, 30233, 30243, 30256, 30280, 30287, 30289],
+    "supportCardIds": [10101, 10103, 10124, 10140, 30178, 30187, 30233, 30243, 30256, 30280, 30287, 30289, 30330],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -32342,7 +32448,7 @@
     "iconId": 20011,
     "needSkillPoint": 160,
     "characterCardIds": [105502, 107002, 108802, 109401, 110202, 110402, 110501, 110502, 110701, 113201],
-    "supportCardIds": [10106, 10132, 10143, 30198, 30264, 30287, 30291, 30300, 30304, 30308, 30310, 30324],
+    "supportCardIds": [10106, 10132, 10143, 30198, 30264, 30287, 30291, 30300, 30304, 30308, 30310, 30324, 30329],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -32630,7 +32736,7 @@
     "characterCardIds": [103203, 106302, 107001, 108401, 108402, 108801, 109101, 109802, 110801],
     "supportCardIds": [
       10099, 10117, 10118, 10123, 10124, 20073, 20075, 20084, 30163, 30177, 30181, 30192, 30200, 30202, 30203, 30211,
-      30216, 30238, 30243, 30245, 30251, 30254, 30263, 30282, 30293, 30294, 30308, 30320
+      30216, 30238, 30243, 30245, 30251, 30254, 30263, 30282, 30293, 30294, 30308, 30320, 30329
     ],
     "conditionSource": "Master",
     "patterns": [
@@ -32932,7 +33038,7 @@
     "iconId": 20041,
     "needSkillPoint": 120,
     "characterCardIds": [100202, 103103, 110702],
-    "supportCardIds": [30252, 30298],
+    "supportCardIds": [30252, 30298, 30329],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -33170,7 +33276,7 @@
     "iconId": 20011,
     "needSkillPoint": 180,
     "characterCardIds": [104202, 109001, 110801, 111701],
-    "supportCardIds": [10101, 10132, 20086, 20089, 20090, 30178, 30264, 30269, 30273],
+    "supportCardIds": [10101, 10132, 20086, 20089, 20090, 30178, 30264, 30269, 30273, 30330],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -33392,7 +33498,7 @@
     "iconId": 20011,
     "needSkillPoint": 180,
     "characterCardIds": [102903, 108601, 110902, 114401],
-    "supportCardIds": [10096, 20099, 30175, 30215, 30234, 30269, 30271, 30283, 30294, 30300],
+    "supportCardIds": [10096, 20099, 30175, 30215, 30234, 30269, 30271, 30283, 30294, 30300, 30329],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -33674,7 +33780,7 @@
     "characterCardIds": [],
     "supportCardIds": [
       10098, 10108, 10143, 10150, 20036, 20073, 20075, 20077, 20078, 20101, 30173, 30191, 30220, 30291, 30299, 30303,
-      30327
+      30327, 30331
     ],
     "conditionSource": "Master",
     "patterns": [
@@ -33745,7 +33851,7 @@
     "iconId": 20011,
     "needSkillPoint": 160,
     "characterCardIds": [110901, 112401],
-    "supportCardIds": [10098, 10111, 10150, 20082, 30173, 30184, 30195, 30206, 30208, 30227, 30233, 30294, 30298, 30327],
+    "supportCardIds": [10098, 10111, 10150, 20082, 30173, 30184, 30195, 30206, 30208, 30227, 30233, 30294, 30298, 30327, 30331],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -34478,7 +34584,7 @@
     "activateLot": 1,
     "iconId": 20011,
     "needSkillPoint": 180,
-    "characterCardIds": [105003, 111701, 112102],
+    "characterCardIds": [105003, 111701, 111702, 112102],
     "supportCardIds": [10119, 30201, 30246, 30280],
     "conditionSource": "Master",
     "patterns": [
@@ -35383,8 +35489,8 @@
     "activateLot": 1,
     "iconId": 20011,
     "needSkillPoint": 180,
-    "characterCardIds": [102203, 110902],
-    "supportCardIds": [10135, 20101, 30208, 30234, 30235, 30252, 30253, 30267, 30274, 30283, 30294, 30298, 30325],
+    "characterCardIds": [102203, 109002, 110902],
+    "supportCardIds": [10135, 20101, 30208, 30234, 30235, 30252, 30253, 30267, 30274, 30283, 30294, 30298, 30325, 30331],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -35524,7 +35630,7 @@
     "iconId": 20011,
     "needSkillPoint": 160,
     "characterCardIds": [109201, 111002, 113202],
-    "supportCardIds": [10134, 30209, 30214, 30266, 30300],
+    "supportCardIds": [10134, 30209, 30214, 30266, 30300, 30329],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -36913,7 +37019,7 @@
     "activateLot": 1,
     "iconId": 20012,
     "needSkillPoint": 180,
-    "characterCardIds": [],
+    "characterCardIds": [111702],
     "supportCardIds": [],
     "conditionSource": "Master",
     "patterns": [
@@ -36948,7 +37054,7 @@
     "activateLot": 1,
     "iconId": 20011,
     "needSkillPoint": 180,
-    "characterCardIds": [104902, 107403],
+    "characterCardIds": [104902, 107403, 111702],
     "supportCardIds": [30226, 30278, 30281, 30306],
     "conditionSource": "Master",
     "patterns": [
@@ -37568,7 +37674,7 @@
     "iconId": 20011,
     "needSkillPoint": 180,
     "characterCardIds": [],
-    "supportCardIds": [10124, 10132, 30230, 30243, 30256, 30264, 30285, 30293, 30326],
+    "supportCardIds": [10124, 10132, 30230, 30243, 30256, 30264, 30285, 30293, 30326, 30330],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -38058,7 +38164,7 @@
     "iconId": 20011,
     "needSkillPoint": 170,
     "characterCardIds": [100503, 104902, 107301, 109102, 111302],
-    "supportCardIds": [10122, 10133, 10137, 10147, 20091, 20102, 30233, 30242, 30250, 30265, 30282, 30313, 30324],
+    "supportCardIds": [10122, 10133, 10137, 10147, 20091, 20102, 30233, 30242, 30250, 30265, 30282, 30313, 30324, 30329],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -38303,7 +38409,7 @@
     "iconId": 20011,
     "needSkillPoint": 180,
     "characterCardIds": [107901, 109201],
-    "supportCardIds": [10148, 30253, 30286, 30298, 30316, 30325],
+    "supportCardIds": [10148, 30253, 30286, 30298, 30316, 30325, 30331],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -38589,7 +38695,7 @@
     "iconId": 20011,
     "needSkillPoint": 200,
     "characterCardIds": [111501, 111902],
-    "supportCardIds": [30262, 30302, 30306],
+    "supportCardIds": [30262, 30302, 30306, 30330],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -39379,7 +39485,7 @@
     "iconId": 20011,
     "needSkillPoint": 180,
     "characterCardIds": [108902, 113301, 113701],
-    "supportCardIds": [10145, 30274, 30275, 30304, 30307],
+    "supportCardIds": [10145, 30274, 30275, 30304, 30307, 30329],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -39519,7 +39625,7 @@
     "iconId": 20011,
     "needSkillPoint": 180,
     "characterCardIds": [],
-    "supportCardIds": [10143, 20098, 30256, 30291],
+    "supportCardIds": [10143, 20098, 30256, 30291, 30330],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -41956,7 +42062,7 @@
     "iconId": 20011,
     "needSkillPoint": 120,
     "characterCardIds": [101803],
-    "supportCardIds": [30282, 30324],
+    "supportCardIds": [30282, 30324, 30329],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -41990,7 +42096,7 @@
     "activateLot": 1,
     "iconId": 20012,
     "needSkillPoint": 180,
-    "characterCardIds": [109201],
+    "characterCardIds": [109002, 109201],
     "supportCardIds": [],
     "conditionSource": "Master",
     "patterns": [
@@ -42025,7 +42131,7 @@
     "activateLot": 1,
     "iconId": 20011,
     "needSkillPoint": 180,
-    "characterCardIds": [102903, 109201, 113001],
+    "characterCardIds": [102903, 109002, 109201, 113001],
     "supportCardIds": [30283, 30287, 30293, 30294, 30320],
     "conditionSource": "Master",
     "patterns": [
@@ -42495,7 +42601,7 @@
     "iconId": 20011,
     "needSkillPoint": 200,
     "characterCardIds": [113501, 114501],
-    "supportCardIds": [10140, 30289, 30320],
+    "supportCardIds": [10140, 30289, 30320, 30330],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -43151,7 +43257,7 @@
     "iconId": 20351,
     "needSkillPoint": 180,
     "characterCardIds": [],
-    "supportCardIds": [10140, 30289, 30306, 30308, 30319, 30320],
+    "supportCardIds": [10140, 30289, 30306, 30308, 30319, 30320, 30329],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -44604,7 +44710,7 @@
     "iconId": 20011,
     "needSkillPoint": 180,
     "characterCardIds": [],
-    "supportCardIds": [30304],
+    "supportCardIds": [30304, 30329],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -45753,7 +45859,7 @@
     "iconId": 20011,
     "needSkillPoint": 180,
     "characterCardIds": [102903, 114901],
-    "supportCardIds": [30325],
+    "supportCardIds": [30325, 30329],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -45963,7 +46069,7 @@
     "iconId": 20011,
     "needSkillPoint": 160,
     "characterCardIds": [],
-    "supportCardIds": [30320],
+    "supportCardIds": [30320, 30329],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -46383,7 +46489,7 @@
     "iconId": 10011,
     "needSkillPoint": 180,
     "characterCardIds": [101703],
-    "supportCardIds": [],
+    "supportCardIds": [30330],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -46537,7 +46643,7 @@
     "iconId": 20011,
     "needSkillPoint": 160,
     "characterCardIds": [],
-    "supportCardIds": [],
+    "supportCardIds": [30331],
     "conditionSource": "Master",
     "patterns": [
       {
@@ -46627,6 +46733,216 @@
     ]
   },
   {
+    "id": 204841,
+    "name": "新風の旗印",
+    "kana": null,
+    "description": "レース中盤のどこかで前方だとしばらくの間速度が少し上がる＜中距離＞",
+    "kind": "Rare",
+    "rarity": 2,
+    "groupId": 20484,
+    "groupRate": 2,
+    "gradeValue": 508,
+    "category": 2,
+    "tags": [203, 302, 401],
+    "activateLot": 1,
+    "iconId": 20012,
+    "needSkillPoint": 160,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "distance_type==3&phase_random==1&order_rate<=50",
+        "duration": 40000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 27,
+            "value": 2500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 204842,
+    "name": "先触れ",
+    "kana": null,
+    "description": "レース中盤のどこかで前方だとしばらくの間速度がちょっと上がる＜中距離＞",
+    "kind": "Common",
+    "rarity": 1,
+    "groupId": 20484,
+    "groupRate": 1,
+    "gradeValue": 217,
+    "category": 2,
+    "tags": [203, 302, 401],
+    "activateLot": 1,
+    "iconId": 20011,
+    "needSkillPoint": 160,
+    "characterCardIds": [],
+    "supportCardIds": [30329],
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "distance_type==3&phase_random==1&order_rate<=50",
+        "duration": 40000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 27,
+            "value": 500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 204852,
+    "name": "芝直線◎",
+    "kana": null,
+    "description": "いずれかの直線のどこかで速度が少し上がる＜芝＞",
+    "kind": "Common",
+    "rarity": 1,
+    "groupId": 20485,
+    "groupRate": 2,
+    "gradeValue": 262,
+    "category": 4,
+    "tags": [401, 501],
+    "activateLot": 1,
+    "iconId": 20011,
+    "needSkillPoint": 110,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "ground_type==1&straight_random==1",
+        "duration": 30000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 27,
+            "value": 2500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 204853,
+    "name": "芝直線○",
+    "kana": null,
+    "description": "いずれかの直線のどこかで速度がわずかに上がる＜芝＞",
+    "kind": "Common",
+    "rarity": 1,
+    "groupId": 20485,
+    "groupRate": 1,
+    "gradeValue": 217,
+    "category": 4,
+    "tags": [401, 501],
+    "activateLot": 1,
+    "iconId": 20011,
+    "needSkillPoint": 100,
+    "characterCardIds": [],
+    "supportCardIds": [30330],
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "ground_type==1&straight_random==1",
+        "duration": 30000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 27,
+            "value": 1500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 204862,
+    "name": "芝コーナー◎",
+    "kana": null,
+    "description": "いずれかのコーナーのどこかで速度が少し上がる＜芝＞",
+    "kind": "Common",
+    "rarity": 1,
+    "groupId": 20486,
+    "groupRate": 2,
+    "gradeValue": 262,
+    "category": 4,
+    "tags": [401, 501],
+    "activateLot": 1,
+    "iconId": 20011,
+    "needSkillPoint": 110,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "ground_type==1&all_corner_random==1",
+        "duration": 30000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 27,
+            "value": 2500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 204863,
+    "name": "芝コーナー○",
+    "kana": null,
+    "description": "いずれかのコーナーのどこかで速度がわずかに上がる＜芝＞",
+    "kind": "Common",
+    "rarity": 1,
+    "groupId": 20486,
+    "groupRate": 1,
+    "gradeValue": 217,
+    "category": 4,
+    "tags": [401, 501],
+    "activateLot": 1,
+    "iconId": 20011,
+    "needSkillPoint": 100,
+    "characterCardIds": [],
+    "supportCardIds": [30330],
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "ground_type==1&all_corner_random==1",
+        "duration": 30000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 27,
+            "value": 1500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": 204892,
     "name": "直情",
     "kana": "チョクジョウ",
@@ -46663,6 +46979,76 @@
         "precondition": "",
         "condition": "running_style==1&phase_random==1",
         "duration": 30000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 27,
+            "value": 1500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 204901,
+    "name": "万事快調",
+    "kana": null,
+    "description": "レース終盤が迫ったどこかで中団以降だと速度が上がる",
+    "kind": "Rare",
+    "rarity": 2,
+    "groupId": 20490,
+    "groupRate": 2,
+    "gradeValue": 508,
+    "category": 2,
+    "tags": [302, 401],
+    "activateLot": 1,
+    "iconId": 20012,
+    "needSkillPoint": 180,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "phase_laterhalf_random==1&order_rate>=40",
+        "duration": 24000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 27,
+            "value": 3500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 204902,
+    "name": "手ごたえ上々",
+    "kana": null,
+    "description": "レース終盤が迫ったどこかで中団以降だと速度がわずかに上がる",
+    "kind": "Common",
+    "rarity": 1,
+    "groupId": 20490,
+    "groupRate": 1,
+    "gradeValue": 217,
+    "category": 2,
+    "tags": [302, 401],
+    "activateLot": 1,
+    "iconId": 20011,
+    "needSkillPoint": 180,
+    "characterCardIds": [],
+    "supportCardIds": [30330],
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "phase_laterhalf_random==1&order_rate>=40",
+        "duration": 24000,
         "cooldown": 5000000,
         "effects": [
           {
@@ -46913,6 +47299,76 @@
           {
             "type": 31,
             "value": 2000,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 204951,
+    "name": "沸き立つ感情",
+    "kana": null,
+    "description": "レース後半のどこかで前に出る＜作戦・追込＞",
+    "kind": "Rare",
+    "rarity": 2,
+    "groupId": 20495,
+    "groupRate": 2,
+    "gradeValue": 508,
+    "category": 4,
+    "tags": [104, 403],
+    "activateLot": 1,
+    "iconId": 20012,
+    "needSkillPoint": 180,
+    "characterCardIds": [111702],
+    "supportCardIds": [],
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "running_style==4&distance_rate_after_random==50",
+        "duration": 30000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
+            "value": 3500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 204952,
+    "name": "想いのままに",
+    "kana": null,
+    "description": "レース後半のどこかでわずかに前に出る＜作戦・追込＞",
+    "kind": "Common",
+    "rarity": 1,
+    "groupId": 20495,
+    "groupRate": 1,
+    "gradeValue": 217,
+    "category": 4,
+    "tags": [104, 403],
+    "activateLot": 1,
+    "iconId": 20011,
+    "needSkillPoint": 180,
+    "characterCardIds": [111702],
+    "supportCardIds": [],
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "running_style==4&distance_rate_after_random==50",
+        "duration": 30000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
+            "value": 1500,
             "target": 1,
             "targetValue": 0
           }
@@ -60941,6 +61397,56 @@
     ]
   },
   {
+    "id": 910901,
+    "name": "高雅たれ、不撓たれ",
+    "kana": null,
+    "description": "レース中盤に先団で詰め寄られると速度がちょっと上がる、中距離レースならその後最終盤で詰め寄られると少しの間ちょっと前に出る",
+    "kind": "InheritedUnique",
+    "rarity": 1,
+    "groupId": 91090,
+    "groupRate": 2,
+    "gradeValue": 180,
+    "category": 5,
+    "tags": [401, 403],
+    "activateLot": 1,
+    "iconId": 20011,
+    "needSkillPoint": 200,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "originalSkillId": 110901,
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "phase==1&order_rate<=40&overtake_target_time>=2",
+        "duration": 30000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 27,
+            "value": 500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      },
+      {
+        "precondition": "",
+        "condition": "is_activate_other_skill_detail==1&distance_type==3&phase==3&overtake_target_time>=2",
+        "duration": 24000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
+            "value": 500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": 910911,
     "name": "ジュ・テーム☆バカンス！",
     "kana": "ジュテームバカンス",
@@ -61661,6 +62167,42 @@
           {
             "type": 27,
             "value": 2500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 911171,
+    "name": "舞いて踊りて天翔けの夢",
+    "kana": null,
+    "description": "最終コーナー前の第3コーナーのどこかで中団以降だと短い間ちょっと前に出る",
+    "kind": "InheritedUnique",
+    "rarity": 1,
+    "groupId": 91117,
+    "groupRate": 2,
+    "gradeValue": 180,
+    "category": 5,
+    "tags": [403],
+    "activateLot": 1,
+    "iconId": 20011,
+    "needSkillPoint": 200,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "originalSkillId": 111171,
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "corner_random==3&order_rate>=40",
+        "duration": 18000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
+            "value": 500,
             "target": 1,
             "targetValue": 0
           }
@@ -93911,6 +94453,80 @@
     ]
   },
   {
+    "id": 108401221,
+    "name": "我が神話に陶酔せよ",
+    "kana": null,
+    "description": "東京の2400mのレースならスピードとパワーが上がる、その後最終コーナー前の第3コーナーのどこかで後方だと少し前に出る＜作戦・追込＞",
+    "kind": "Evolved",
+    "rarity": 6,
+    "groupId": 10840122,
+    "groupRate": 1,
+    "gradeValue": 508,
+    "category": 0,
+    "tags": [104, 401, 403, 604],
+    "activateLot": 0,
+    "iconId": 10016,
+    "needSkillPoint": null,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "evolution": {
+      "characterCardId": 108401,
+      "rank": 5,
+      "baseSkillId": 202651,
+      "conditionGroups": [
+        [
+          {
+            "id": 1084010811,
+            "text": "GⅠを4勝以上する"
+          }
+        ],
+        [
+          {
+            "id": 1084010921,
+            "text": "緑スキルを2個以上所持する"
+          }
+        ]
+      ]
+    },
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "track_id==10006&course_distance==2400&running_style==4",
+        "duration": -1,
+        "cooldown": 0,
+        "effects": [
+          {
+            "type": 1,
+            "value": 600000,
+            "target": 1,
+            "targetValue": 0
+          },
+          {
+            "type": 3,
+            "value": 600000,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      },
+      {
+        "precondition": "",
+        "condition": "is_activate_other_skill_detail==1&corner_random==3&order_rate>=50",
+        "duration": 24000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
+            "value": 2500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": 108402111,
     "name": "アレスの進撃",
     "kana": "アレスノシンゲキ",
@@ -95503,6 +96119,122 @@
           {
             "type": 31,
             "value": 4000,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 109002111,
+    "name": "雲上の杜若",
+    "kana": null,
+    "description": "レース後半に追い抜くか近寄られるとしばらくの間速度が上がる＜逃げ/先行＞",
+    "kind": "Evolved",
+    "rarity": 6,
+    "groupId": 10900211,
+    "groupRate": 1,
+    "gradeValue": 633,
+    "category": 4,
+    "tags": [101, 102, 401],
+    "activateLot": 1,
+    "iconId": 20016,
+    "needSkillPoint": null,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "evolution": {
+      "characterCardId": 109002,
+      "rank": 3,
+      "baseSkillId": 200461,
+      "conditionGroups": [
+        [
+          {
+            "id": 1090020111,
+            "text": "GⅠを4勝以上する"
+          },
+          {
+            "id": 1090020212,
+            "text": "基礎能力[賢さ]が800以上になる"
+          }
+        ],
+        [
+          {
+            "id": 1090020321,
+            "text": "基礎能力[根性]が600以上になる"
+          }
+        ]
+      ]
+    },
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "running_style==1@running_style==2",
+        "condition": "distance_rate>=50&change_order_onetime<0@distance_rate>=50&overtake_target_time>=1",
+        "duration": 40000,
+        "cooldown": 300000,
+        "effects": [
+          {
+            "type": 27,
+            "value": 3500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 109002211,
+    "name": "焔蝶乱舞",
+    "kana": null,
+    "description": "レース終盤始めのどこかでしばらくの間前に出る＜マイル/中距離＞",
+    "kind": "Evolved",
+    "rarity": 6,
+    "groupId": 10900221,
+    "groupRate": 1,
+    "gradeValue": 633,
+    "category": 3,
+    "tags": [202, 203, 303, 403],
+    "activateLot": 1,
+    "iconId": 20016,
+    "needSkillPoint": null,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "evolution": {
+      "characterCardId": 109002,
+      "rank": 5,
+      "baseSkillId": 204051,
+      "conditionGroups": [
+        [
+          {
+            "id": 1090020411,
+            "text": "基礎能力[パワー]が800以上になる"
+          }
+        ],
+        [
+          {
+            "id": 1090020521,
+            "text": "＜マイル＞のスキルを2個以上所持する"
+          },
+          {
+            "id": 1090020622,
+            "text": "＜中距離＞のスキルを2個以上所持する"
+          }
+        ]
+      ]
+    },
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "distance_type==2@distance_type==3",
+        "condition": "phase_firsthalf_random==2",
+        "duration": 40000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
+            "value": 3500,
             "target": 1,
             "targetValue": 0
           }
@@ -102017,6 +102749,114 @@
           {
             "type": 22,
             "value": 1500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 111702111,
+    "name": "不滅の熾火",
+    "kana": null,
+    "description": "2000m以上のレースならラストスパートの最中にすごく前に出る＜追込・芝＞",
+    "kind": "Evolved",
+    "rarity": 6,
+    "groupId": 11170211,
+    "groupRate": 1,
+    "gradeValue": 633,
+    "category": 3,
+    "tags": [104, 303, 403, 501],
+    "activateLot": 1,
+    "iconId": 20016,
+    "needSkillPoint": null,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "evolution": {
+      "characterCardId": 111702,
+      "rank": 3,
+      "baseSkillId": 203251,
+      "conditionGroups": [
+        [
+          {
+            "id": 1117020111,
+            "text": "作戦「追込」でGⅠを2勝以上する"
+          }
+        ],
+        [
+          {
+            "id": 1117020221,
+            "text": "基礎能力[パワー]が800以上になる"
+          }
+        ]
+      ]
+    },
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "running_style==4&course_distance>=2000&is_lastspurt==1&ground_type==1",
+        "duration": 30000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
+            "value": 4500,
+            "target": 1,
+            "targetValue": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 111702211,
+    "name": "燎原に舞う白鳥",
+    "kana": null,
+    "description": "レース後半のどこかですごく前に出る＜作戦・追込＞",
+    "kind": "Evolved",
+    "rarity": 6,
+    "groupId": 11170221,
+    "groupRate": 1,
+    "gradeValue": 633,
+    "category": 4,
+    "tags": [104, 403],
+    "activateLot": 1,
+    "iconId": 20016,
+    "needSkillPoint": null,
+    "characterCardIds": [],
+    "supportCardIds": [],
+    "evolution": {
+      "characterCardId": 111702,
+      "rank": 5,
+      "baseSkillId": 204951,
+      "conditionGroups": [
+        [
+          {
+            "id": 1117020311,
+            "text": "基礎能力[根性]が600以上になる"
+          }
+        ],
+        [
+          {
+            "id": 1117020421,
+            "text": "＜追込＞のスキルを2個以上所持する"
+          }
+        ]
+      ]
+    },
+    "conditionSource": "Master",
+    "patterns": [
+      {
+        "precondition": "",
+        "condition": "running_style==4&distance_rate_after_random==50",
+        "duration": 30000,
+        "cooldown": 5000000,
+        "effects": [
+          {
+            "type": 22,
+            "value": 4500,
             "target": 1,
             "targetValue": 0
           }

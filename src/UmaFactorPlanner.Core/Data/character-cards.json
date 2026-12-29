@@ -16104,6 +16104,82 @@
     ]
   },
   {
+    "id": 109002,
+    "characterId": 1090,
+    "characterName": "ヴィルシーナ",
+    "title": "[青藍なるアネモネ]",
+    "commonName": "正月シーナ",
+    "dressId": 109010,
+    "rarity": 3,
+    "publishedAt": "2026-12-28T03:00:00.000Z",
+    "limited": false,
+    "growth": {
+      "speed": 0,
+      "stamina": 0,
+      "power": 14,
+      "guts": 8,
+      "wisdom": 8
+    },
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "short": "D",
+      "mile": "A",
+      "middle": "A",
+      "long": "G",
+      "runner": "A",
+      "leader": "A",
+      "betweener": "E",
+      "chaser": "G"
+    },
+    "baseStats": [
+      {
+        "star": 3,
+        "speed": 99,
+        "stamina": 86,
+        "power": 78,
+        "guts": 94,
+        "wisdom": 93
+      },
+      {
+        "star": 4,
+        "speed": 110,
+        "stamina": 95,
+        "power": 87,
+        "guts": 104,
+        "wisdom": 104
+      },
+      {
+        "star": 5,
+        "speed": 121,
+        "stamina": 105,
+        "power": 95,
+        "guts": 114,
+        "wisdom": 115
+      }
+    ],
+    "uniqueSkillIds": [110901],
+    "initialSkillIds": [200462, 204052, 202172],
+    "awakeningSkills": [
+      {
+        "level": 2,
+        "skillId": 203032
+      },
+      {
+        "level": 3,
+        "skillId": 200461
+      },
+      {
+        "level": 4,
+        "skillId": 201631
+      },
+      {
+        "level": 5,
+        "skillId": 204051
+      }
+    ]
+  },
+  {
     "id": 109101,
     "characterId": 1091,
     "characterName": "ヴィブロス",
@@ -19376,6 +19452,82 @@
       {
         "level": 5,
         "skillId": 202721
+      }
+    ]
+  },
+  {
+    "id": 111702,
+    "characterId": 1117,
+    "characterName": "ウインバリアシオン",
+    "title": "[レゾルート・スワン]",
+    "commonName": "正月シオン",
+    "dressId": 111710,
+    "rarity": 3,
+    "publishedAt": "2026-12-28T03:00:00.000Z",
+    "limited": false,
+    "growth": {
+      "speed": 0,
+      "stamina": 8,
+      "power": 14,
+      "guts": 8,
+      "wisdom": 0
+    },
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "short": "G",
+      "mile": "E",
+      "middle": "A",
+      "long": "A",
+      "runner": "G",
+      "leader": "E",
+      "betweener": "A",
+      "chaser": "A"
+    },
+    "baseStats": [
+      {
+        "star": 3,
+        "speed": 97,
+        "stamina": 81,
+        "power": 92,
+        "guts": 94,
+        "wisdom": 86
+      },
+      {
+        "star": 4,
+        "speed": 107,
+        "stamina": 90,
+        "power": 102,
+        "guts": 105,
+        "wisdom": 96
+      },
+      {
+        "star": 5,
+        "speed": 118,
+        "stamina": 99,
+        "power": 112,
+        "guts": 115,
+        "wisdom": 106
+      }
+    ],
+    "uniqueSkillIds": [111171],
+    "initialSkillIds": [203252, 200632, 204952],
+    "awakeningSkills": [
+      {
+        "level": 2,
+        "skillId": 202902
+      },
+      {
+        "level": 3,
+        "skillId": 203251
+      },
+      {
+        "level": 4,
+        "skillId": 201631
+      },
+      {
+        "level": 5,
+        "skillId": 204951
       }
     ]
   },

@@ -12,11 +12,11 @@ public class CardCatalogTests
     [Fact]
     public void 全件を読み込める()
     {
-        Assert.Equal(276, Catalog.Characters.Count);
-        Assert.Equal(572, Catalog.Supports.Count);
+        Assert.Equal(278, Catalog.Characters.Count);
+        Assert.Equal(575, Catalog.Supports.Count);
         Assert.Equal(148, Catalog.Supports.Count(s => s.Rarity == SupportRarity.R));
         Assert.Equal(102, Catalog.Supports.Count(s => s.Rarity == SupportRarity.SR));
-        Assert.Equal(322, Catalog.Supports.Count(s => s.Rarity == SupportRarity.SSR));
+        Assert.Equal(325, Catalog.Supports.Count(s => s.Rarity == SupportRarity.SSR));
     }
 
     [Fact]
@@ -98,6 +98,6 @@ public class CardCatalogTests
     public void イベントで得るスキルから引ける()
     {
         Assert.Contains(Catalog.GetSupportsByEventSkill(200332), s => s.Id == 30241);
-        Assert.Equal(511, Catalog.Supports.SelectMany(s => s.GetEventSkillIds()).Distinct().Count());
+        Assert.Equal(518, Catalog.Supports.SelectMany(s => s.GetEventSkillIds()).Distinct().Count());
     }
 }

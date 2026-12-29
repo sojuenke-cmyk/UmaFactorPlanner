@@ -14535,6 +14535,101 @@
     "fastLearner": []
   },
   {
+    "cardId": 109002,
+    "status": "Filled",
+    "skills": [
+      {
+        "section": "Random",
+        "event": "闇にのべる手",
+        "choice": "まだ眠そうじゃない？",
+        "skillId": 203032,
+        "hintLevel": 1,
+        "detail": "素直な一歩Lv1"
+      },
+      {
+        "section": "Random",
+        "event": "描くべき姿を",
+        "choice": "最後まで詰めよう！時間は私が見る！",
+        "skillId": 201052,
+        "hintLevel": 3,
+        "detail": "成功：体力+10 パワー+20 ギアシフトLv3\n失敗：ギアシフトLv1"
+      },
+      {
+        "section": "Random",
+        "event": "描くべき姿を",
+        "choice": "最後まで詰めよう！時間は私が見る！",
+        "skillId": 201052,
+        "hintLevel": 1,
+        "detail": "成功：体力+10 パワー+20 ギアシフトLv3\n失敗：ギアシフトLv1"
+      },
+      {
+        "section": "GoalRace",
+        "event": "桜花賞の後に・Not a Miracle (クラシック級4月前半)",
+        "choice": "桜花賞に勝利",
+        "skillId": 200682,
+        "hintLevel": 3,
+        "detail": "目標達成ボーナス、積極策Lv3"
+      },
+      {
+        "section": "GoalRace",
+        "event": "オークスの後に・Fear Looms (クラシック級5月後半)",
+        "choice": "オークスに勝利",
+        "skillId": 202532,
+        "hintLevel": 3,
+        "detail": "目標達成ボーナス、しとやかな足取りLv3"
+      },
+      {
+        "section": "GoalRace",
+        "event": "秋華賞の後に・Victoria!（クラシック級10月後半）",
+        "choice": "1着時",
+        "skillId": 202652,
+        "hintLevel": 3,
+        "detail": "通常のGⅠ入着報酬、自信家Lv3\nスキルPt+30\n体力+20 クラシック級11月後半は出走不可"
+      },
+      {
+        "section": "GoalRace",
+        "event": "「大阪杯の後に・Rebirth（シニア級3月後半）",
+        "choice": "大阪杯で1着",
+        "skillId": 202552,
+        "hintLevel": 3,
+        "detail": "通常のGⅠ入着報酬\nスキルPt+30\n快速Lv3"
+      },
+      {
+        "section": "Special",
+        "event": "My Very Own Triple Tiara",
+        "choice": "トリプルティアラ達成",
+        "skillId": 203472,
+        "hintLevel": 2,
+        "detail": "スピード+15 みなぎる闘志Lv2"
+      },
+      {
+        "section": "GoalRace",
+        "event": "ヴィクトリアマイルの後(シニア級5月前半)",
+        "choice": "1着",
+        "skillId": 201042,
+        "hintLevel": 1,
+        "detail": "マイルコーナー○Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "運も女王にふさわしく",
+        "choice": "",
+        "skillId": 204692,
+        "hintLevel": 1,
+        "detail": "スピード+20 立ち合いLv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "完璧はひとりにしてならず",
+        "choice": "下",
+        "skillId": 201661,
+        "hintLevel": 1,
+        "detail": "遊びはおしまいっ！Lv1（ランダムで追加：ポジティブ思考）"
+      }
+    ],
+    "fastLearner": []
+  },
+  {
     "cardId": 109101,
     "status": "Filled",
     "skills": [
@@ -17713,6 +17808,101 @@
         "skillId": 203152,
         "hintLevel": 1,
         "detail": "むきだしの情熱Lv1"
+      }
+    ],
+    "fastLearner": []
+  },
+  {
+    "cardId": 111702,
+    "status": "Filled",
+    "skills": [
+      {
+        "section": "Random",
+        "event": "王のことなら彼女にお任せ",
+        "choice": "ライバルについて学び続けたのが偉い！",
+        "skillId": 202892,
+        "hintLevel": 1,
+        "detail": "不動の心Lv1"
+      },
+      {
+        "section": "Random",
+        "event": "つい、くるりと（3回目）",
+        "choice": "キレイなピルエットだったな",
+        "skillId": 202522,
+        "hintLevel": 2,
+        "detail": "スピード+5 スキルpt+25 型破りLv2"
+      },
+      {
+        "section": "GoalRace",
+        "event": "日本ダービーの後に・弾み（クラシック5月後半）",
+        "choice": "日本ダービーに勝利",
+        "skillId": 202942,
+        "hintLevel": 3,
+        "detail": "目標達成ボーナス＋スキルPt+30 鬼気迫ってLv3"
+      },
+      {
+        "section": "GoalRace",
+        "event": "菊花賞の後に・さらに高く（クラシック10月後半）",
+        "choice": "菊花賞に勝利",
+        "skillId": 201462,
+        "hintLevel": 3,
+        "detail": "目標達成ボーナス＋スキルPt+30 追込コーナー〇Lv3"
+      },
+      {
+        "section": "GoalRace",
+        "event": "日経賞の後に・アンコール（シニア3月後半）",
+        "choice": "日経賞に勝利",
+        "skillId": 202382,
+        "hintLevel": 1,
+        "detail": "目標達成ボーナス 打開策Lv1"
+      },
+      {
+        "section": "OtherRace",
+        "event": "皐月賞の後に・天性のスター（クラシック4月前半）",
+        "choice": "皐月賞に勝利",
+        "skillId": 202922,
+        "hintLevel": 3,
+        "detail": "体力-15 ランダム3種ステ+10 スキルPt+75 惜しみなしLv3（レスボ対象）"
+      },
+      {
+        "section": "Special",
+        "event": "あいつがいたから（シニア級12月後半後）",
+        "choice": "オルフェーヴルが出走するGⅠを6勝以上",
+        "skillId": 203152,
+        "hintLevel": 2,
+        "detail": "パワー+20 スキルpt+20 むきだしの情熱Lv2 (レスボ対象)"
+      },
+      {
+        "section": "Special",
+        "event": "あいつがいたから（シニア級12月後半後）",
+        "choice": "オルフェーヴルが出走するGⅠを4勝以上",
+        "skillId": 203152,
+        "hintLevel": 1,
+        "detail": "パワー+10 スキルpt+10 むきだしの情熱Lv1 (レスボ対象)"
+      },
+      {
+        "section": "Special",
+        "event": "あいつがいたから（シニア級12月後半後）",
+        "choice": "その他の場合",
+        "skillId": 203152,
+        "hintLevel": 1,
+        "detail": "むきだしの情熱Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "父と屋台と私とあなた",
+        "choice": "",
+        "skillId": 202882,
+        "hintLevel": 1,
+        "detail": "賢さ+20 たぎる血潮Lv1"
+      },
+      {
+        "section": "Outfit",
+        "event": "努力根性vs王様根性",
+        "choice": "上",
+        "skillId": 203532,
+        "hintLevel": 1,
+        "detail": "登竜門Lv1（ランダムで追加：愛嬌○）"
       }
     ],
     "fastLearner": []
