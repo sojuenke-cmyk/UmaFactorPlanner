@@ -54,6 +54,10 @@ public sealed class GameScreen : IGameScreen
         session.IsCursorCaptureEnabled = false;
         session.IsBorderRequired = false;
         session.StartCapture();
+
+        // Windows に渡した配列は、すぐには回収されない。1 枚ごとに作ると溜まるので、受け取る配列を使い回す。
+        byte[] pixels = [];
+        var buffer = pixels.AsBuffer();
         while (!isClosed)
         {
             await Task.Delay(Interval, cancellationToken);
@@ -70,7 +74,16 @@ public sealed class GameScreen : IGameScreen
                 continue;
             }
 
-            yield return await CopyAsync(frame);
+            using var bitmap = await SoftwareBitmap.CreateCopyFromSurfaceAsync(frame.Surface, BitmapAlphaMode.Ignore);
+            var length = bitmap.PixelWidth * bitmap.PixelHeight * 4;
+            if (pixels.Length != length)
+            {
+                pixels = new byte[length];
+                buffer = pixels.AsBuffer();
+            }
+
+            bitmap.CopyToBuffer(buffer);
+            yield return new(bitmap.PixelWidth, bitmap.PixelHeight, [.. pixels]);
         }
     }
 
@@ -114,14 +127,6 @@ public sealed class GameScreen : IGameScreen
         {
             throw new InvalidOperationException("ゲームのウィンドウを読み取れません。", e);
         }
-    }
-
-    private static async Task<PixelImage> CopyAsync(Direct3D11CaptureFrame frame)
-    {
-        using var bitmap = await SoftwareBitmap.CreateCopyFromSurfaceAsync(frame.Surface, BitmapAlphaMode.Ignore);
-        var pixels = new byte[bitmap.PixelWidth * bitmap.PixelHeight * 4];
-        bitmap.CopyToBuffer(pixels.AsBuffer());
-        return new(bitmap.PixelWidth, bitmap.PixelHeight, pixels);
     }
 
     private static IDirect3DDevice CreateDevice()
