@@ -49,7 +49,7 @@ public sealed partial class UncertainFactor(ReadFactor factor, string owner, Fac
 
 /// <summary>読み込んだウマ娘 1 人(本人と継承元 2 人)の因子。比較の表の 1 列。</summary>
 /// <param name="title">見分けるための名前。</param>
-/// <param name="source">読んだ画像のファイル名。ゲームの画面なら null。</param>
+/// <param name="source">読んだ画像の名前。ゲームの画面なら null。</param>
 /// <param name="onChanged">名前を選び直して、持っている因子が変わったときに呼ぶ。</param>
 public sealed partial class FactorSetViewModel(string title, string? source, Action onChanged) : ObservableObject
 {

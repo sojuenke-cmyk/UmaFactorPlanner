@@ -30,6 +30,7 @@ public sealed partial class FactorCheckViewModel : ObservableObject
     private readonly IImageLoader _loader;
     private readonly IGameScreen _screen;
     private readonly IDialogService _dialogs;
+    private readonly IClipboardService _clipboard;
 
     // 画面から読んでいるウマ娘。まだ因子が見えていなければ null。
     private FactorSetViewModel? _current;
@@ -38,13 +39,19 @@ public sealed partial class FactorCheckViewModel : ObservableObject
     private bool _nextRequested;
 
     public FactorCheckViewModel(
-        PlannerViewModel planner, FactorReader reader, IImageLoader loader, IGameScreen screen, IDialogService dialogs)
+        PlannerViewModel planner,
+        FactorReader reader,
+        IImageLoader loader,
+        IGameScreen screen,
+        IDialogService dialogs,
+        IClipboardService clipboard)
     {
         _planner = planner;
         _reader = reader;
         _loader = loader;
         _screen = screen;
         _dialogs = dialogs;
+        _clipboard = clipboard;
         planner.PropertyChanged += OnPlannerChanged;
         RefreshRows();
     }
@@ -68,9 +75,14 @@ public sealed partial class FactorCheckViewModel : ObservableObject
     [ObservableProperty]
     public partial string Message { get; private set; } = "";
 
+    /// <summary>このタブを開いているか。ほかのタブでは Ctrl+V に応じない。</summary>
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(PasteCommand))]
+    public partial bool IsActive { get; set; }
+
     /// <summary>画像か画面を読んでいるか。</summary>
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(OpenCommand), nameof(DropCommand), nameof(CaptureCommand), nameof(RemoveCommand), nameof(ClearCommand))]
+    [NotifyCanExecuteChangedFor(nameof(OpenCommand), nameof(DropCommand), nameof(PasteCommand), nameof(CaptureCommand), nameof(RemoveCommand), nameof(ClearCommand))]
     public partial bool IsReading { get; private set; }
 
     /// <summary>画面を読んでいるか。</summary>
@@ -85,6 +97,32 @@ public sealed partial class FactorCheckViewModel : ObservableObject
     /// <summary>落とされた画像を読む。</summary>
     [RelayCommand(CanExecute = nameof(CanRead))]
     private Task DropAsync(string[] paths) => ReadAsync(paths);
+
+    /// <summary>クリップボードの画像か、コピーした画像のファイルを読む。</summary>
+    [RelayCommand(CanExecute = nameof(CanPaste))]
+    private async Task PasteAsync()
+    {
+        try
+        {
+            var content = _clipboard.Read();
+            if (content.Image is { } image)
+            {
+                await ReadAsync([("貼り付けた画像", () => image)]);
+            }
+            else if (content.Files.Count > 0)
+            {
+                await ReadAsync(content.Files);
+            }
+            else
+            {
+                Message = "クリップボードに画像がありません";
+            }
+        }
+        catch (Exception e) when (e is InvalidDataException or IOException)
+        {
+            Message = $"貼り付けられませんでした: {e.Message}";
+        }
+    }
 
     /// <summary>画面の読み取りを始める。止めるまで、見えた因子を加える。別のウマ娘を開くと、次の列に分ける。</summary>
     [RelayCommand(IncludeCancelCommand = true, CanExecute = nameof(CanRead))]
@@ -195,24 +233,29 @@ public sealed partial class FactorCheckViewModel : ObservableObject
 
     private bool CanRead() => !IsReading;
 
-    private async Task ReadAsync(IReadOnlyList<string> paths)
+    private bool CanPaste() => IsActive && CanRead();
+
+    private Task ReadAsync(IReadOnlyList<string> paths) =>
+        ReadAsync([.. paths.Select(p => (Path.GetFileName(p), (Func<PixelImage>)(() => _loader.Load(p))))]);
+
+    /// <summary>画像を順に読み、それぞれを 1 列にする。</summary>
+    private async Task ReadAsync(IReadOnlyList<(string Name, Func<PixelImage> Load)> images)
     {
-        if (paths.Count == 0)
+        if (images.Count == 0)
         {
             return;
         }
 
         IsReading = true;
         var messages = new List<string>();
-        foreach (var (index, path) in paths.Index())
+        foreach (var (index, (name, load)) in images.Index())
         {
-            var file = Path.GetFileName(path);
-            Message = paths.Count == 1 ? "読み取っています" : $"読み取っています({index + 1}/{paths.Count})";
+            Message = images.Count == 1 ? "読み取っています" : $"読み取っています({index + 1}/{images.Count})";
             try
             {
-                await Task.Run(() => _reader.ReadImage(_loader.Load(path)));
+                await Task.Run(() => _reader.ReadImage(load()));
                 var sections = _reader.Sections;
-                var set = AddSet(file);
+                var set = AddSet(name);
                 set.SetFactors(sections);
                 set.Trim();
                 RefreshRows();
@@ -222,7 +265,7 @@ public sealed partial class FactorCheckViewModel : ObservableObject
             }
             catch (Exception e) when (e is InvalidDataException or IOException or UnauthorizedAccessException)
             {
-                messages.Add($"{file} を読み取れませんでした: {e.Message}");
+                messages.Add($"{name} を読み取れませんでした: {e.Message}");
             }
         }
 

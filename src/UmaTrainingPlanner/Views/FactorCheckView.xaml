@@ -31,6 +31,8 @@
                     ToolTip="読み取り中のウマ娘を捨てて、最初から読みます" />
             <Button Style="{StaticResource CommandButton}" Margin="16,0,8,0" Content="因子画像を開く" Command="{Binding OpenCommand}"
                     ToolTip="縦につなげた因子の画像を読み取ります。複数を選べます。この画面に画像を落としても読めます" />
+            <Button Style="{StaticResource CommandButton}" Content="貼り付け" Command="{Binding PasteCommand}"
+                    ToolTip="コピーした因子の画像か、画像のファイルを読み取ります(Ctrl+V)" />
             <Button Style="{StaticResource CommandButton}" Margin="16,0,8,0" Content="すべて消す" Command="{Binding ClearCommand}" />
         </WrapPanel>
         <TextBlock DockPanel.Dock="Top" Margin="0,0,0,4" TextWrapping="Wrap" Text="{Binding Message}" />

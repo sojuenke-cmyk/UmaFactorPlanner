@@ -148,7 +148,8 @@ public sealed class ViewModelTests : IDisposable
 
         // 1 人目を読み、一覧に戻ってから、1 人目の継承元だった人を開く。
         var screen = new StubScreen([.. Scroll(sheets[0]), blank, blank, .. Scroll(sheets[1])]);
-        var view = new FactorCheckViewModel(planner, new(SharedMatcher.Instance), new StubLoader(sheets[0]), screen, new YesDialogs());
+        var clipboard = new StubClipboard();
+        var view = new FactorCheckViewModel(planner, new(SharedMatcher.Instance), new StubLoader(sheets[0]), screen, new YesDialogs(), clipboard);
         Assert.Equal(("折れない心", false, 0), (view.Rows[0].Name, view.Rows[0].IsOwned, view.Rows[0].Cells.Count));
 
         await view.CaptureCommand.ExecuteAsync(null);
@@ -180,6 +181,23 @@ public sealed class ViewModelTests : IDisposable
         await planner.Refreshing;
         Assert.DoesNotContain(view.Rows, r => r.Name == "右回り○");
         Assert.All(view.Sets, s => Assert.Equal("1/2 個", s.OwnedText));
+
+        // 貼り付けは、画像でもファイルでも読める。
+        view.ClearCommand.Execute(null);
+        Assert.False(view.PasteCommand.CanExecute(null));
+        view.IsActive = true;
+        Assert.True(view.PasteCommand.CanExecute(null));
+        await view.PasteCommand.ExecuteAsync(null);
+        Assert.Contains("画像がありません", view.Message);
+        clipboard.Content = new([], sheets[1]);
+        await view.PasteCommand.ExecuteAsync(null);
+        clipboard.Content = new(["c.png", "d.png"], null);
+        await view.PasteCommand.ExecuteAsync(null);
+        Assert.Equal(["貼り付けた画像", "c.png", "d.png"], view.Sets.Select(s => s.Source));
+        clipboard.Content = null;
+        await view.PasteCommand.ExecuteAsync(null);
+        Assert.Contains("使用中", view.Message);
+        Assert.Equal(3, view.Sets.Count);
 
         view.ClearCommand.Execute(null);
         Assert.Empty(view.Sets);
@@ -231,7 +249,7 @@ public sealed class ViewModelTests : IDisposable
                 view.NextCommand.Execute(null);
             }
         });
-        view = new(planner, new(SharedMatcher.Instance), new StubLoader(null), screen, new YesDialogs());
+        view = new(planner, new(SharedMatcher.Instance), new StubLoader(null), screen, new YesDialogs(), new StubClipboard());
         Assert.False(view.RestartCommand.CanExecute(null));
 
         await view.CaptureCommand.ExecuteAsync(null);
@@ -251,7 +269,7 @@ public sealed class ViewModelTests : IDisposable
         planner.Rows.First(r => r.Name == "右回り○").IsTarget = true;
         await planner.Refreshing;
 
-        var view = new FactorCheckViewModel(planner, new(SharedMatcher.Instance), new StubLoader(null), new StubScreen(null), new YesDialogs());
+        var view = new FactorCheckViewModel(planner, new(SharedMatcher.Instance), new StubLoader(null), new StubScreen(null), new YesDialogs(), new StubClipboard());
         await view.CaptureCommand.ExecuteAsync(null);
         Assert.Equal("ウィンドウが無い", view.Message);
         await view.DropCommand.ExecuteAsync(["a.png"]);
@@ -1366,6 +1384,14 @@ public sealed class ViewModelTests : IDisposable
     private sealed class StubLoader(PixelImage? image) : IImageLoader
     {
         public PixelImage Load(string path) => image ?? throw new InvalidDataException("壊れた画像");
+    }
+
+    /// <summary>内容が null なら、開けない。</summary>
+    private sealed class StubClipboard : IClipboardService
+    {
+        public ClipboardContent? Content { get; set; } = new([], null);
+
+        public ClipboardContent Read() => Content ?? throw new IOException("使用中");
     }
 
     private sealed class StubScreen(IReadOnlyList<PixelImage>? images, Action<int>? before = null) : IGameScreen

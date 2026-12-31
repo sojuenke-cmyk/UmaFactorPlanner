@@ -80,6 +80,7 @@ public partial class App : Application
         builder.Services.AddSingleton<FactorNameMatcher>();
         builder.Services.AddSingleton<FactorReader>();
         builder.Services.AddSingleton<IImageLoader, WpfImageLoader>();
+        builder.Services.AddSingleton<IClipboardService, WpfClipboardService>();
         builder.Services.AddSingleton<IGameScreen, GameScreen>();
         builder.Services.AddSingleton<FactorCheckViewModel>();
         builder.Services.AddSingleton<MainViewModel>();
