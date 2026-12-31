@@ -6,7 +6,7 @@
 
 ## ダウンロード
 
-[Releases](https://github.com/sojuenke-cmyk/UmaTrainingPlanner/releases/latest) から zip をダウンロードし、好きな場所に展開して `UmaTrainingPlanner.exe`(v1.4.0 までは `UmaFactorPlanner.exe`)を実行します。Windows 11(64 ビット)で動作を確認しています。.NET のインストールは不要です。
+[Releases](https://github.com/sojuenke-cmyk/UmaTrainingPlanner/releases/latest) から zip をダウンロードし、好きな場所に展開して `UmaTrainingPlanner.exe`を実行します。Windows 11(64 ビット)で動作を確認しています。.NET のインストールは不要です。
 
 ### ウイルス対策ソフトの警告について
 
@@ -15,7 +15,7 @@
 - 上の Releases からダウンロードしたものであることを確かめる。リリースに記載した SHA-256 と、次のコマンドの結果が一致すれば、公開したファイルと同じものです
 
   ```powershell
-  Get-FileHash .\UmaFactorPlanner-v1.4.0-win-x64.zip
+  Get-FileHash .\UmaTrainingPlanner-v1.5.0-win-x64.zip
   ```
 
 - ウイルス対策ソフトの除外リスト(例外)に、展開したフォルダーを加える。隔離されたファイルは、ウイルス対策ソフトから復元するか、展開し直す。ウイルス対策ソフト自体は無効にしない
