@@ -15,7 +15,7 @@
 - 上の Releases からダウンロードしたものであることを確かめる。リリースに記載した SHA-256 と、次のコマンドの結果が一致すれば、公開したファイルと同じものです
 
   ```powershell
-  Get-FileHash .\UmaTrainingPlanner-v1.5.0-win-x64.zip
+  Get-FileHash .\UmaTrainingPlanner-v1.6.0-win-x64.zip
   ```
 
 - ウイルス対策ソフトの除外リスト(例外)に、展開したフォルダーを加える。隔離されたファイルは、ウイルス対策ソフトから復元するか、展開し直す。ウイルス対策ソフト自体は無効にしない
@@ -137,6 +137,6 @@ MVVM には [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet)�
 
 [MIT License](LICENSE)
 
-配布する zip には .NET と CommunityToolkit.Mvvm を含みます。それぞれのライセンスは、zip の `licenses` フォルダーにあります。
+配布する zip には .NET、CommunityToolkit.Mvvm、Windows SDK の .NET 用の部品(Microsoft.Windows.SDK.NET と C#/WinRT)を含みます。それぞれのライセンスは、zip の `licenses` フォルダーにあります。
 
 ゲームに由来する名称・文章・画像は MIT License の対象外です。これらの権利は、それぞれの権利者に帰属します。
