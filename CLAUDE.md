@@ -1,6 +1,9 @@
-# UmaFactorPlanner
+# UmaTrainingPlanner
 
-『ウマ娘 プリティーダービー』の因子周回を計画する Windows デスクトップアプリ。
+『ウマ娘 プリティーダービー』の育成をサポートする Windows デスクトップアプリ(育成プランナー)。v1.4.0 までの名前は UmaFactorPlanner(因子周回プランナー)。
+
+- GitHub の旧リポジトリ名 `UmaFactorPlanner` で新しいリポジトリを作らない。公開済みのアプリのデータ更新が、旧 URL からの転送に頼っているため
+- 保存先は `AppDataFolder` が決め、前の名前のフォルダーを引き継ぐ
 
 ## 環境
 
@@ -13,21 +16,21 @@
 | MVVM | CommunityToolkit.Mvvm 8.4.2 |
 | DI・起動 | Microsoft.Extensions.Hosting 11.0.0 |
 | テスト | xUnit 2.9.3 |
-| ソリューション | `UmaFactorPlanner.slnx` |
+| ソリューション | `UmaTrainingPlanner.slnx` |
 | Git | 既定ブランチ `main` |
 
 ## コマンド
 
 ```powershell
-dotnet build UmaFactorPlanner.slnx
-dotnet test UmaFactorPlanner.slnx
-dotnet run --project src/UmaFactorPlanner
+dotnet build UmaTrainingPlanner.slnx
+dotnet test UmaTrainingPlanner.slnx
+dotnet run --project src/UmaTrainingPlanner
 ```
 
 ## 構成
 
-- `src/UmaFactorPlanner` : WPF アプリ。`Views/`、`ViewModels/`、`Services/`(WPF を使うサービス)、`App.xaml.cs`(DI の構成)
-- `src/UmaFactorPlanner.Core` : Model とドメインロジック。`net11.0` で、WPF に依存しない
+- `src/UmaTrainingPlanner` : WPF アプリ。`Views/`、`ViewModels/`、`Services/`(WPF を使うサービス)、`App.xaml.cs`(DI の構成)
+- `src/UmaTrainingPlanner.Core` : Model とドメインロジック。`net11.0` で、WPF に依存しない
   - `Racing/` : コース、計算式、発動位置、シミュレーター
   - `Skills/` : スキル、条件式の解析、ID による紐付け
   - `Evaluation/` : コースでの発動判定と、スキルのバ身評価
@@ -41,7 +44,7 @@ dotnet run --project src/UmaFactorPlanner
   - `Updates/` : データだけのリリースの取得と検証(`DataPackage.SupportedFormat` がアプリの読めるデータの形式)
   - `Data/` : コース・係数表・スキル・カード・シナリオ(トレーニングの上昇量を含む)・相性・画像の取得元の JSON(埋め込みリソース)。数値の変更はここで行う
     - JSON は 2 スペースで整形する。値だけの配列は 120 桁まで 1 行にする。1 要素 1 行に詰めた形にしない
-- `tests/UmaFactorPlanner.Tests` : Core と ViewModel のテスト
+- `tests/UmaTrainingPlanner.Tests` : Core と ViewModel のテスト
 - `tools/New-DataPackage.ps1` : データだけのリリースの zip と manifest を作る
 
 ## MVVM の規約
@@ -59,7 +62,7 @@ dotnet run --project src/UmaFactorPlanner
 
 ## リリース
 
-- 版は `src/UmaFactorPlanner/UmaFactorPlanner.csproj` の `Version`。README の zip の名前も合わせる
+- 版は `src/UmaTrainingPlanner/UmaTrainingPlanner.csproj` の `Version`。README の zip の名前も合わせる
 - win-x64 の自己完結で発行し(単一ファイルにすると、WPF の DirectWriteForwarder を読み込めず起動しない)、`LICENSE` と同梱ライブラリのライセンス表記を入れた zip にする。zip を展開して起動を確かめ、SHA-256 をリリースに書く
 
 ### データだけのリリース
@@ -82,6 +85,6 @@ dotnet run --project src/UmaFactorPlanner
 
 - 計算式の明確な不具合は実装時に修正し、テストを付ける
 - 非公式の検証値はコードに埋め込まず、更新できるデータとして分離する
-- アプリで使うゲームの画像は、リポジトリにもリリースにも入れない。初回起動時とデータ更新時に、不足分だけを U-tools から取得して `%LOCALAPPDATA%/UmaFactorPlanner/images` に置く(2026-11-29 ユーザー決定)
+- アプリで使うゲームの画像は、リポジトリにもリリースにも入れない。初回起動時とデータ更新時に、不足分だけを U-tools から取得して `%LOCALAPPDATA%/UmaTrainingPlanner/images` に置く(2026-11-29 ユーザー決定)
   - 1 件ずつ間隔を空けて取得し、403/429 で止める。中断・再開でき、画像が無くてもアプリは動く
 - スキルの説明文などの文章はデータに含める(2026-11-29 ユーザー決定)

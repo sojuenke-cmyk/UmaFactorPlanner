@@ -3,7 +3,7 @@
 データだけのリリースに置く data.zip と data-manifest.json を作る。
 
 .DESCRIPTION
-src/UmaFactorPlanner.Core/Data の JSON(data-package.json を除く)を zip にし、
+src/UmaTrainingPlanner.Core/Data の JSON(data-package.json を除く)を zip にし、
 ファイルごとの SHA-256 と、data-package.json の形式・版を manifest に書く。
 作ったファイルは、タグ data-<版> のリリースに置く。
 
@@ -19,7 +19,7 @@ $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
-$dataDirectory = Join-Path $PSScriptRoot '..\src\UmaFactorPlanner.Core\Data' | Resolve-Path
+$dataDirectory = Join-Path $PSScriptRoot '..\src\UmaTrainingPlanner.Core\Data' | Resolve-Path
 $info = Get-Content (Join-Path $dataDirectory 'data-package.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 if ($info.version -notmatch '^\d{4}-\d{2}-\d{2}(\.[1-9]\d{0,2})?$') {
     throw "data-package.json の version の形式が違います: $($info.version)"

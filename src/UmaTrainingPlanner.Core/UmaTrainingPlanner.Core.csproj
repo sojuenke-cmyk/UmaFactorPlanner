@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Data\*.json" LogicalName="UmaTrainingPlanner.Core.Data.%(Filename)%(Extension)" />
+    <!-- データのリリースに入れず、アプリの版と一緒に変えるもの -->
+    <EmbeddedResource Include="Data\BuiltIn\*.json" LogicalName="UmaTrainingPlanner.Core.BuiltIn.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

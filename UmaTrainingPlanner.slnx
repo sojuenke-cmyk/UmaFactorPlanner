@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/UmaTrainingPlanner.Core/UmaTrainingPlanner.Core.csproj" />
+    <Project Path="src/UmaTrainingPlanner/UmaTrainingPlanner.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/UmaTrainingPlanner.Tests/UmaTrainingPlanner.Tests.csproj" />
+  </Folder>
+</Solution>

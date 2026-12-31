@@ -1,12 +1,12 @@
-# UmaFactorPlanner
+# UmaTrainingPlanner
 
-『ウマ娘 プリティーダービー』の因子周回を計画する Windows デスクトップアプリです。
+『ウマ娘 プリティーダービー』の育成をサポートする Windows デスクトップアプリです。以前の名前は UmaFactorPlanner(因子周回プランナー)です。
 
-レースの条件から収益の高いスキルを出し、本育成で取れないものを、因子周回のサポートカードで集める計画を立てます。
+レースの条件から収益の高いスキルを出し、本育成で取れないものを因子周回で集める計画を立てます。サポートカードごとのスキルの収益、トレーニングの上昇量、加速スキルの収益、因子の設計図も確かめられます。
 
 ## ダウンロード
 
-[Releases](https://github.com/sojuenke-cmyk/UmaFactorPlanner/releases/latest) から zip をダウンロードし、好きな場所に展開して `UmaFactorPlanner.exe` を実行します。Windows 11(64 ビット)で動作を確認しています。.NET のインストールは不要です。
+[Releases](https://github.com/sojuenke-cmyk/UmaTrainingPlanner/releases/latest) から zip をダウンロードし、好きな場所に展開して `UmaTrainingPlanner.exe`(v1.4.0 までは `UmaFactorPlanner.exe`)を実行します。Windows 11(64 ビット)で動作を確認しています。.NET のインストールは不要です。
 
 ### ウイルス対策ソフトの警告について
 
@@ -28,16 +28,16 @@
 [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) が必要です。
 
 ```powershell
-git clone https://github.com/sojuenke-cmyk/UmaFactorPlanner.git
-cd UmaFactorPlanner
-dotnet build UmaFactorPlanner.slnx
-dotnet run --project src/UmaFactorPlanner
+git clone https://github.com/sojuenke-cmyk/UmaTrainingPlanner.git
+cd UmaTrainingPlanner
+dotnet build UmaTrainingPlanner.slnx
+dotnet run --project src/UmaTrainingPlanner
 ```
 
 テスト:
 
 ```powershell
-dotnet test UmaFactorPlanner.slnx
+dotnet test UmaTrainingPlanner.slnx
 ```
 
 ## 因子周回
@@ -90,22 +90,24 @@ dotnet test UmaFactorPlanner.slnx
 
 育成ウマ娘・サポートカード・スキルなどのデータは、アプリを入れ替えなくても更新できます。起動時(または画面下の「データを確認」)に、この GitHub の Releases に `data-` で始まるタグのデータがあるかを確かめ、手元より新しいものがあれば取得します。取得したデータは、再起動すると反映されます(画面下の「再起動して反映」)。
 
-- 取得したデータは、SHA-256 と読み込みを確かめてから `%LOCALAPPDATA%/UmaFactorPlanner/data` に置きます。確かめられないもの、アプリより新しい形式のもの、同梱のデータより古いものは使いません
+- 取得したデータは、SHA-256 と読み込みを確かめてから `%LOCALAPPDATA%/UmaTrainingPlanner/data` に置きます。確かめられないもの、アプリより新しい形式のもの、同梱のデータより古いものは使いません
 - GitHub につながらないときは、手元のデータで動きます
 - 計算の変更が要るデータの更新は、アプリのリリースで行います
 
 ## 保存するデータ
 
-計画と設計図、トレーニングの設定、サポートカードの凸数を `%LOCALAPPDATA%/UmaFactorPlanner/plans.json` に保存します。1 つ前の内容は `plans.json.bak` に残ります。
+計画と設計図、トレーニングの設定、サポートカードの凸数を `%LOCALAPPDATA%/UmaTrainingPlanner/plans.json` に保存します。1 つ前の内容は `plans.json.bak` に残ります。
+
+v1.4.0 までは `%LOCALAPPDATA%/UmaFactorPlanner` に保存していました。新しい名前の版を初めて起動したときに、フォルダーの名前を変えて、計画・画像・取得したデータを引き継ぎます。
 
 ## 構成
 
 | パス | 内容 |
 | --- | --- |
-| `src/UmaFactorPlanner` | WPF アプリ(View・ViewModel) |
-| `src/UmaFactorPlanner.Core` | モデルとドメインロジック。`Racing` にレースの計算、`Skills` にスキル、`Evaluation` にコースでのスキル評価、`Cards` に育成ウマ娘とサポートカード、`Scenarios` に育成シナリオ、`Decks` に編成で取れるスキルとサポートカードの点数、`Training` にトレーニングの上昇量とサポートカードの性能、`Planning` に計画と保存、`Succession` に設計図と相性、`Images` に画像の取得、`Updates` にデータの取得、`Data` に各データ(JSON) |
+| `src/UmaTrainingPlanner` | WPF アプリ(View・ViewModel) |
+| `src/UmaTrainingPlanner.Core` | モデルとドメインロジック。`Racing` にレースの計算、`Skills` にスキル、`Evaluation` にコースでのスキル評価、`Cards` に育成ウマ娘とサポートカード、`Scenarios` に育成シナリオ、`Decks` に編成で取れるスキルとサポートカードの点数、`Training` にトレーニングの上昇量とサポートカードの性能、`Planning` に計画と保存、`Succession` に設計図と相性、`Images` に画像の取得、`Updates` にデータの取得、`Data` に各データ(JSON) |
 | `tools` | データだけのリリースを作るスクリプト |
-| `tests/UmaFactorPlanner.Tests` | テスト |
+| `tests/UmaTrainingPlanner.Tests` | テスト |
 
 MVVM には [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet)、DI には Microsoft.Extensions.Hosting を使っています。
 
@@ -115,7 +117,7 @@ MVVM には [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet)�
 
 ## 画像について
 
-カードの画像は同梱していません。起動時に、手元に無い画像だけを [U-tools](https://xn--gck1f423k.xn--1bvt37a.tools) から 1 件ずつ取得し、`%LOCALAPPDATA%/UmaFactorPlanner/images` に保存します(全部で約 220 MB)。途中で中断でき、次回は続きから取得します。
+カードの画像は同梱していません。起動時に、手元に無い画像だけを [U-tools](https://xn--gck1f423k.xn--1bvt37a.tools) から 1 件ずつ取得し、`%LOCALAPPDATA%/UmaTrainingPlanner/images` に保存します(全部で約 220 MB)。途中で中断でき、次回は続きから取得します。
 
 ## 免責
 
