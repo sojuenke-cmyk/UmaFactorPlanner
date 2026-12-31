@@ -34,6 +34,9 @@
             <TabItem Header="因子周回" Padding="16,4">
                 <views:PlannerView DataContext="{Binding Planner}" />
             </TabItem>
+            <TabItem Header="因子の確認" Padding="16,4">
+                <views:FactorCheckView DataContext="{Binding FactorCheck}" />
+            </TabItem>
             <TabItem Header="本育成のスキル" Padding="16,4">
                 <views:DeckSkillsView DataContext="{Binding DeckSkills}" />
             </TabItem>

@@ -1,6 +1,7 @@
 using UmaTrainingPlanner.Core.Cards;
 using UmaTrainingPlanner.Core.Decks;
 using UmaTrainingPlanner.Core.Evaluation;
+using UmaTrainingPlanner.Core.Planning;
 using UmaTrainingPlanner.Core.Racing;
 using UmaTrainingPlanner.Core.Skills;
 using UmaTrainingPlanner.Core.Training;
@@ -74,6 +75,13 @@ public static class Labels
         SupportType.Power => "パワ",
         SupportType.Group => "グル",
         _ => Get(type),
+    };
+
+    public static string Get(TargetPriority priority) => priority switch
+    {
+        TargetPriority.High => "高",
+        TargetPriority.Low => "低",
+        _ => "中",
     };
 
     public static string Get(SkillForm form) => form switch

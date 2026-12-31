@@ -38,6 +38,7 @@ public sealed partial class PlannerViewModel : ObservableObject
     private readonly ScenarioCatalog _scenarios;
     private readonly IDialogService _dialogs;
     private Dictionary<int, bool> _overrides = [];
+    private Dictionary<int, TargetPriority> _priorities = [];
     private IReadOnlyList<SkillEvaluation> _evaluations = [];
     private IReadOnlyList<SkillRowViewModel> _rows = [];
     private Dictionary<int, SkillRowViewModel> _rowById = [];
@@ -107,6 +108,10 @@ public sealed partial class PlannerViewModel : ObservableObject
     /// <summary>今の条件での、サポートカードの収益と得るスキル。評価の前は空。</summary>
     [ObservableProperty]
     public partial IReadOnlyDictionary<int, SupportGainViewModel> SupportGains { get; private set; } = new Dictionary<int, SupportGainViewModel>();
+
+    /// <summary>因子周回で狙うスキル。優先度と重みの大きい順。</summary>
+    [ObservableProperty]
+    public partial IReadOnlyList<TargetSkill> Targets { get; private set; } = [];
 
     /// <summary>本育成で選べる育成シナリオ。新しい順。</summary>
     public IReadOnlyList<Scenario> MainScenarios => _scenarios.Selectable;
@@ -528,6 +533,7 @@ public sealed partial class PlannerViewModel : ObservableObject
         Emphasis = Emphasis,
         TargetCount = Math.Max(0, TargetCount),
         Overrides = new Dictionary<int, bool>(_overrides),
+        Priorities = new Dictionary<int, TargetPriority>(_priorities),
     });
 
     private Task LoadPlanAsync(FactorPlan plan)
@@ -546,6 +552,7 @@ public sealed partial class PlannerViewModel : ObservableObject
         Emphasis = plan.Emphasis;
         TargetCount = plan.TargetCount;
         _overrides = new(plan.Overrides);
+        _priorities = new(plan.Priorities);
         _loading = false;
         Message = "";
         return EvaluateAsync();
@@ -622,10 +629,15 @@ public sealed partial class PlannerViewModel : ObservableObject
         ApplyRows(result);
         TargetText = $"狙うスキル {_weights.Count} 個" + (_overrides.Count == 0 ? "" : $"(手 {_overrides.Count})");
         Coverage = result.CoverageRows;
+        Targets = [.. result.Gains
+            .Where(g => g.Gain.IsTarget)
+            .OrderByDescending(g => g.Gain.Priority)
+            .ThenByDescending(g => _weights[g.Gain.Skill.Id])
+            .Select(g => new TargetSkill(g.Gain.Skill.Id, g.Gain.Skill.Name, g.Gain.Priority))];
         CertainRate = result.Coverage.CertainRate * 100;
         PossibleRate = result.Coverage.PossibleRate * 100;
         CoverageText = _weights.Count == 0 ? "" :
-            $"{Coverage.Count(r => r.Kind != AvailabilityKind.None)} / {_weights.Count} 個、収益の {CertainRate:F0}%"
+            $"{Coverage.Count(r => r.Kind != AvailabilityKind.None)} / {_weights.Count} 個、{(_priorities.Count == 0 ? "収益" : "優先度を掛けた収益")}の {CertainRate:F0}%"
             + (PossibleRate > CertainRate ? $"(択一などを含めると {PossibleRate:F0}%)" : "");
 
         var selected = SelectedCandidate?.Choice.Card.Id;
@@ -674,7 +686,7 @@ public sealed partial class PlannerViewModel : ObservableObject
             [.. gains.OrderByDescending(g => g.Evaluation.Bashin.Average).Select(g => (g, GetText(g.Main), GetText(farm.GetValueOrDefault(g.Skill.Id) ?? SkillAvailability.None)))],
             coverage,
             [.. coverage.Skills
-                .Select(s => new CoverageRow(s.SkillId, _skills.Get(s.SkillId).Name, s.Weight, s.Availability.Kind, GetCards(s.Availability)))
+                .Select(s => new CoverageRow(s.SkillId, _skills.Get(s.SkillId).Name, s.Weight, s.Availability.Kind, GetCards(s.Availability), byId[s.SkillId].Priority))
                 .OrderBy(r => r.Kind)
                 .ThenByDescending(r => r.Weight)],
             [.. _scorer.Rank(onlyMissing ? missing : weights)
@@ -712,7 +724,8 @@ public sealed partial class PlannerViewModel : ObservableObject
                     gain, main, farm,
                     string.Join("、", _analyzer.FindScenarios(gain.Skill.Id).Select(s => s.Scenario.Name).Distinct()),
                     GetInheritedOwner(gain.Skill),
-                    OnToggled);
+                    OnToggled,
+                    OnPrioritized);
             }
 
             rows.Add(row);
@@ -758,6 +771,20 @@ public sealed partial class PlannerViewModel : ObservableObject
     private void OnToggled(SkillRowViewModel row, bool isTarget)
     {
         _overrides[row.Skill.Id] = isTarget;
+        RefreshTargets();
+    }
+
+    private void OnPrioritized(SkillRowViewModel row, TargetPriority priority)
+    {
+        if (priority == TargetPriority.Middle)
+        {
+            _priorities.Remove(row.Skill.Id);
+        }
+        else
+        {
+            _priorities[row.Skill.Id] = priority;
+        }
+
         RefreshTargets();
     }
 

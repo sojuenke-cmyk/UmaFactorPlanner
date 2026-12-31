@@ -12,7 +12,7 @@
 | OS | Windows 11 |
 | SDK | .NET SDK 11.0.100(`global.json` で固定、`rollForward: latestFeature`) |
 | 言語 | C#(`LangVersion: latest`、.NET 11 SDK の既定)、Nullable 有効、警告はエラー扱い |
-| UI | WPF(`net11.0-windows`) |
+| UI | WPF(`net11.0-windows10.0.22621.0`。ゲームのウィンドウを撮る Windows の API を使うため) |
 | MVVM | CommunityToolkit.Mvvm 8.4.2 |
 | DI・起動 | Microsoft.Extensions.Hosting 11.0.0 |
 | テスト | xUnit 2.9.3 |
@@ -41,6 +41,7 @@ dotnet run --project src/UmaTrainingPlanner
   - `Planning/` : 計画、狙うスキルの選び方、保存
   - `Succession/` : 設計図、適性・遺伝子・相性の計算
   - `Images/` : 不足画像の取得
+  - `Importing/` : 因子の画像の読み取り。白因子の名前はスキルのデータと `Data/BuiltIn/factor-names.json`(レースやシナリオなどの因子。増えたら足す)から作る
   - `Updates/` : データだけのリリースの取得と検証(`DataPackage.SupportedFormat` がアプリの読めるデータの形式)
   - `Data/` : コース・係数表・スキル・カード・シナリオ(トレーニングの上昇量を含む)・相性・画像の取得元の JSON(埋め込みリソース)。数値の変更はここで行う
     - JSON は 2 スペースで整形する。値だけの配列は 120 桁まで 1 行にする。1 要素 1 行に詰めた形にしない

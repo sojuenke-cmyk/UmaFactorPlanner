@@ -209,6 +209,16 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="優先" MinWidth="46" SortMemberPath="PriorityKey">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource IconButton}" Padding="0" HorizontalAlignment="Center" Command="{Binding SwitchPriorityCommand}"
+                                            Content="{Binding Priority}" ContentTemplate="{StaticResource PriorityMark}"
+                                            ToolTip="狙うスキルの優先度。押すと、中 → 高 → 低 の順に変わります"
+                                            Visibility="{Binding IsTarget, Converter={StaticResource HideEmpty}}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
                         <DataGridTemplateColumn Header="スキル" Width="*" MinWidth="250" SortMemberPath="Name" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
@@ -338,7 +348,8 @@
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <DockPanel>
-                                <TextBlock DockPanel.Dock="Right" Foreground="Gray" Text="{Binding Weight, StringFormat=F2}" />
+                                <TextBlock DockPanel.Dock="Right" MinWidth="40" TextAlignment="Right" Foreground="Gray" Text="{Binding Weight, StringFormat=F2}" />
+                                <ContentControl DockPanel.Dock="Right" Margin="6,0,0,0" VerticalAlignment="Center" Focusable="False" Content="{Binding Priority}" ContentTemplate="{StaticResource PriorityMark}" />
                                 <TextBlock x:Name="Mark" Width="22" Text="×" Foreground="#B00020" FontWeight="Bold" />
                                 <StackPanel>
                                     <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />

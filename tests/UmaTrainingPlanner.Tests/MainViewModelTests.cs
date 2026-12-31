@@ -15,7 +15,7 @@ public class MainViewModelTests
         var store = new CardImageStore("", new CardCatalog([], []), sources);
         var downloader = new CardImageDownloader(new HttpClient(), store, sources, TimeProvider.System);
         var viewModel = new MainViewModel(
-            null!, null!, null!, null!, null!, new ImageUpdateViewModel(downloader), new DataUpdateViewModel(null!, new DataStore(""), null!));
+            null!, null!, null!, null!, null!, null!, new ImageUpdateViewModel(downloader), new DataUpdateViewModel(null!, new DataStore(""), null!));
 
         Assert.PropertyChanged(viewModel, nameof(MainViewModel.Title), () => viewModel.Title = "変更後");
     }

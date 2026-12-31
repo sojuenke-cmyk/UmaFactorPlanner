@@ -108,6 +108,25 @@ public sealed class PlanningTests : IDisposable
     }
 
     [Fact]
+    public void 優先度は重みに掛かる()
+    {
+        var plain = TargetSelector.GetWeights(Select(Plan), Plan);
+        var plan = Plan with
+        {
+            Priorities = new Dictionary<int, TargetPriority>
+            {
+                [Skill("直線巧者").Id] = TargetPriority.High,
+                [Skill("本領発揮").Id] = TargetPriority.Low,
+            },
+        };
+        var weights = TargetSelector.GetWeights(Select(plan), plan);
+
+        Assert.Equal(plain[Skill("直線巧者").Id] * 3, weights[Skill("直線巧者").Id], 9);
+        Assert.Equal(plain[Skill("本領発揮").Id] / 3, weights[Skill("本領発揮").Id], 9);
+        Assert.Equal(plain[Skill("右回り○").Id], weights[Skill("右回り○").Id], 9);
+    }
+
+    [Fact]
     public async Task 保存して読み込むと同じ内容()
     {
         var store = new PlanStore(FilePath);
@@ -117,6 +136,7 @@ public sealed class PlanningTests : IDisposable
             MainDeck = [30001, 30002],
             FarmDeck = [30003],
             Overrides = new Dictionary<int, bool> { [200012] = true, [200362] = false },
+            Priorities = new Dictionary<int, TargetPriority> { [200012] = TargetPriority.High },
             Season = 4,
         };
         var node = new PedigreeNode { Red = new(AptitudeKind.Dirt, 3) };

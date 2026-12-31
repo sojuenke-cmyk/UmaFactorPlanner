@@ -1,12 +1,34 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:planning="clr-namespace:UmaTrainingPlanner.Core.Planning;assembly=UmaTrainingPlanner.Core"
                     xmlns:views="clr-namespace:UmaTrainingPlanner.Views">
     <views:HideEmptyConverter x:Key="HideEmpty" />
+    <views:PixelImageConverter x:Key="PixelImage" />
 
     <!-- 画面の文字の大きさは、説明には引き継がれない -->
     <Style TargetType="ToolTip" BasedOn="{StaticResource {x:Type ToolTip}}">
         <Setter Property="FontSize" Value="11pt" />
     </Style>
+
+    <!-- 狙うスキルの優先度 -->
+    <DataTemplate x:Key="PriorityMark">
+        <Border x:Name="Frame" Width="24" CornerRadius="4" Background="#E4E4E4">
+            <TextBlock x:Name="Label" HorizontalAlignment="Center" FontSize="9.5pt" FontWeight="Bold" Foreground="#606060" Text="中" />
+        </Border>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding}" Value="{x:Static planning:TargetPriority.High}">
+                <Setter TargetName="Frame" Property="Background" Value="#D8433B" />
+                <Setter TargetName="Label" Property="Foreground" Value="White" />
+                <Setter TargetName="Label" Property="Text" Value="高" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding}" Value="{x:Static planning:TargetPriority.Low}">
+                <Setter TargetName="Frame" Property="Background" Value="White" />
+                <Setter TargetName="Frame" Property="BorderBrush" Value="#B0B0B0" />
+                <Setter TargetName="Frame" Property="BorderThickness" Value="1" />
+                <Setter TargetName="Label" Property="Text" Value="低" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
 
     <!-- 「切れ者」の印 -->
     <DataTemplate x:Key="FastLearnerMark">

@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using UmaTrainingPlanner.Core.Decks;
 using UmaTrainingPlanner.Core.Evaluation;
 using UmaTrainingPlanner.Core.Planning;
@@ -60,12 +61,15 @@ public sealed class RankCell
 public sealed partial class SkillRowViewModel : ObservableObject
 {
     private readonly Action<SkillRowViewModel, bool> _toggle;
+    private readonly Action<SkillRowViewModel, TargetPriority> _prioritize;
     private bool _isTarget;
 
     public SkillRowViewModel(SkillGain gain, string mainText, string farmText, string scenarioText, CharacterChoice? owner,
-        Action<SkillRowViewModel, bool> toggle)
+        Action<SkillRowViewModel, bool> toggle, Action<SkillRowViewModel, TargetPriority> prioritize)
     {
         _toggle = toggle;
+        _prioritize = prioritize;
+        Priority = gain.Priority;
         Owner = owner;
         ScenarioText = scenarioText;
         EffectGroups = gain.Skill.EffectGroups;
@@ -86,7 +90,12 @@ public sealed partial class SkillRowViewModel : ObservableObject
         Gain = gain;
         MainText = mainText;
         FarmText = farmText;
-        SetProperty(ref _isTarget, gain.IsTarget, nameof(IsTarget));
+        if (SetProperty(ref _isTarget, gain.IsTarget, nameof(IsTarget)))
+        {
+            OnPropertyChanged(nameof(PriorityKey));
+        }
+
+        Priority = gain.Priority;
     }
 
     public Skill Skill => Gain.Skill;
@@ -149,9 +158,31 @@ public sealed partial class SkillRowViewModel : ObservableObject
         {
             if (SetProperty(ref _isTarget, value))
             {
+                OnPropertyChanged(nameof(PriorityKey));
                 _toggle(this, value);
             }
         }
+    }
+
+    /// <summary>狙うときの優先度。</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PriorityKey))]
+    public partial TargetPriority Priority { get; private set; }
+
+    /// <summary>優先度の並べ替えに使う値。狙わなければ null。</summary>
+    public TargetPriority? PriorityKey => IsTarget ? Priority : null;
+
+    /// <summary>優先度を、中・高・低の順に切り替える。</summary>
+    [RelayCommand]
+    private void SwitchPriority()
+    {
+        Priority = Priority switch
+        {
+            TargetPriority.Middle => TargetPriority.High,
+            TargetPriority.High => TargetPriority.Low,
+            _ => TargetPriority.Middle,
+        };
+        _prioritize(this, Priority);
     }
 
     /// <summary>注意の印。ラ=区間の中のどこか、展=展開などに左右される、他=バ身に入らない効果、推=条件が推定。</summary>
@@ -241,7 +272,11 @@ public sealed record CandidateViewModel(
     SupportChoice Choice, double Points, double AllPoints, string HintText, IReadOnlyList<CandidateSkill> Skills);
 
 /// <summary>因子周回の編成での、狙うスキル 1 つ。</summary>
-public sealed record CoverageRow(int SkillId, string Name, double Weight, AvailabilityKind Kind, string Cards);
+public sealed record CoverageRow(
+    int SkillId, string Name, double Weight, AvailabilityKind Kind, string Cards, TargetPriority Priority);
+
+/// <summary>因子周回で狙うスキル 1 つ。</summary>
+public sealed record TargetSkill(int SkillId, string Name, TargetPriority Priority);
 
 /// <summary>逆引きした、スキルを得られるサポートカード。</summary>
 /// <param name="Kind">得やすさ。</param>

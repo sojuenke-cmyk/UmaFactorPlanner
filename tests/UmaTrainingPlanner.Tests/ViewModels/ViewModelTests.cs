@@ -1,7 +1,9 @@
 using System.IO;
+using System.Runtime.CompilerServices;
 using UmaTrainingPlanner.Core.Cards;
 using UmaTrainingPlanner.Core.Decks;
 using UmaTrainingPlanner.Core.Images;
+using UmaTrainingPlanner.Core.Importing;
 using UmaTrainingPlanner.Core.Planning;
 using UmaTrainingPlanner.Core.Racing;
 using UmaTrainingPlanner.Core.Scenarios;
@@ -9,6 +11,7 @@ using UmaTrainingPlanner.Core.Skills;
 using UmaTrainingPlanner.Core.Succession;
 using UmaTrainingPlanner.Core.Training;
 using UmaTrainingPlanner.Services;
+using UmaTrainingPlanner.Tests.Importing;
 using UmaTrainingPlanner.ViewModels;
 
 namespace UmaTrainingPlanner.Tests.ViewModels;
@@ -90,6 +93,182 @@ public sealed class ViewModelTests : IDisposable
         planner.ResetOverridesCommand.Execute(null);
         await planner.Refreshing;
         Assert.False(planner.Rows.Single(r => r.Skill.Id == hint.Skill.Id).IsTarget);
+    }
+
+    [Fact]
+    public async Task 優先度を切り替えると重みと並びに反映し保存できる()
+    {
+        var store = CreateStore();
+        var planner = CreatePlanner(store);
+        planner.Condition.Course = Courses.Get("東京", Surface.Turf, 2400);
+        await planner.EvaluateAsync();
+        var row = planner.Rows.Last(r => r.IsTarget);
+        var weight = planner.Coverage.Single(c => c.SkillId == row.Skill.Id).Weight;
+        Assert.All(planner.Targets, t => Assert.Equal(TargetPriority.Middle, t.Priority));
+
+        row.SwitchPriorityCommand.Execute(null);
+        await planner.Refreshing;
+        Assert.Equal((TargetPriority.High, TargetPriority.High), (row.Priority, row.PriorityKey!.Value));
+        Assert.Equal(row.Skill.Id, planner.Targets[0].SkillId);
+        Assert.Equal(weight * TargetSelector.PriorityStep, planner.Coverage.Single(c => c.SkillId == row.Skill.Id).Weight, 9);
+        Assert.Equal(TargetPriority.High, planner.CreatePlan().Priorities[row.Skill.Id]);
+
+        row.SwitchPriorityCommand.Execute(null);
+        await planner.Refreshing;
+        Assert.Equal(row.Skill.Id, planner.Targets[^1].SkillId);
+
+        // 中に戻すと、何も残らない。
+        row.SwitchPriorityCommand.Execute(null);
+        await planner.Refreshing;
+        Assert.Empty(planner.CreatePlan().Priorities);
+
+        row.IsTarget = false;
+        Assert.Null(row.PriorityKey);
+    }
+
+    [Fact]
+    public async Task 画面と画像から狙うスキルの因子を数える()
+    {
+        var planner = CreatePlanner(CreateStore(), targetCount: 0);
+        planner.Condition.Course = Courses.Get("中山", Surface.Turf, 2500);
+        await planner.EvaluateAsync();
+        planner.ShowObtainable = true;
+        planner.HideUncertain = false;
+        foreach (var name in new[] { "右回り○", "折れない心", "直線巧者" })
+        {
+            planner.Rows.First(r => r.Name == name).IsTarget = true;
+            await planner.Refreshing;
+        }
+
+        planner.Rows.First(r => r.Name == "折れない心").SwitchPriorityCommand.Execute(null);
+        await planner.Refreshing;
+        var people = FactorReaderTests.People;
+        PixelImage[] sheets = [SheetImage.Create(people, 2), SheetImage.Create([people[1], people[2], people[0]], 2)];
+        var blank = new PixelImage(sheets[0].Width, 900, new byte[sheets[0].Width * 900 * 4]);
+
+        // 1 人目を読み、一覧に戻ってから、1 人目の継承元だった人を開く。
+        var screen = new StubScreen([.. Scroll(sheets[0]), blank, blank, .. Scroll(sheets[1])]);
+        var view = new FactorCheckViewModel(planner, new(SharedMatcher.Instance), new StubLoader(sheets[0]), screen, new YesDialogs());
+        Assert.Equal(("折れない心", false, 0), (view.Rows[0].Name, view.Rows[0].IsOwned, view.Rows[0].Cells.Count));
+
+        await view.CaptureCommand.ExecuteAsync(null);
+        Assert.Equal(["ウマ娘 1", "ウマ娘 2"], view.Sets.Select(s => s.Title));
+        Assert.Contains("ウマ娘 2: 3 人分、因子 26 個", view.Message);
+        AssertRows(view.Sets[0], 0, 1, 2);
+        AssertRows(view.Sets[1], 1, 2, 0);
+        Assert.Contains("本人 0 個(高 0/1、中 0/2)", view.Sets[0].Summary);
+        Assert.Contains("本人 2 個(高 1/1、中 1/2)", view.Sets[1].Summary);
+        var row = view.Rows.Single(r => r.Name == "右回り○");
+        Assert.True(row.IsOwned);
+        Assert.Equal(["", "★1", "★2"], new[] { row.Cells[0].Self, row.Cells[0].Parent1, row.Cells[0].Parent2 }.Select(s => s.ShortText));
+        Assert.Equal(["★1", "★2", ""], new[] { row.Cells[1].Self, row.Cells[1].Parent1, row.Cells[1].Parent2 }.Select(s => s.ShortText));
+        Assert.Equal("★2?", new OwnedStars(2, false).ShortText);
+        Assert.False(view.Rows.Single(r => r.Name == "直線巧者").IsOwned);
+
+        // 画像は続けて読め、選んだウマ娘だけを消せる。
+        await view.DropCommand.ExecuteAsync(["a.png", "b.png"]);
+        Assert.Equal((4, "b.png"), (view.Sets.Count, view.Selected!.Source));
+        AssertRows(view.Selected, 0, 1, 2);
+        view.RemoveCommand.Execute(view.Sets[0]);
+        Assert.Equal(["ウマ娘 2", "ウマ娘 3", "ウマ娘 4"], view.Sets.Select(s => s.Title));
+        Assert.All(view.Rows, r => Assert.Equal(3, r.Cells.Count));
+        view.RemoveCommand.Execute(view.Selected);
+        Assert.Same(view.Sets[1], view.Selected);
+
+        // 狙いから外すと、行も消える。
+        planner.Rows.First(r => r.Name == "右回り○").IsTarget = false;
+        await planner.Refreshing;
+        Assert.DoesNotContain(view.Rows, r => r.Name == "右回り○");
+        Assert.All(view.Sets, s => Assert.Equal("1/2 個", s.OwnedText));
+
+        view.ClearCommand.Execute(null);
+        Assert.Empty(view.Sets);
+        Assert.Null(view.Selected);
+        Assert.All(view.Rows, r => Assert.Empty(r.Cells));
+
+        // 開いてすぐは、同じ画面が続く。
+        static IEnumerable<PixelImage> Scroll(PixelImage sheet) => new[] { 0, 0, 0 }
+            .Concat(Enumerable.Range(0, (sheet.Height - 900) / 200 + 1).Select(i => i * 200))
+            .Append(sheet.Height - 900)
+            .Select(y => sheet.Crop(0, y, sheet.Width, 900));
+
+        // 人の並びに合わせて、因子の星が並ぶ。
+        static void AssertRows(FactorSetViewModel set, params int[] order)
+        {
+            var right = set.Rows.Single(r => r.Name == "右回り○");
+            Assert.Equal(order.Select(i => new[] { 0, 1, 2 }[i]), [right.Self.Stars, right.Parent1.Stars, right.Parent2.Stars]);
+            Assert.Equal(2, right.Holders);
+            var heart = set.Rows.Single(r => r.Name == "折れない心");
+            Assert.Equal(order.Select(i => i == 1 ? 1 : 0), [heart.Self.Stars, heart.Parent1.Stars, heart.Parent2.Stars]);
+            Assert.Equal(0, set.Rows.Single(r => r.Name == "直線巧者").Holders);
+            Assert.Contains("3 人のどれか 2 個(高 1/1、中 1/2)", set.Summary);
+        }
+    }
+
+    [Fact]
+    public async Task 読み取り中のやり直しと次のウマ娘()
+    {
+        var planner = CreatePlanner(CreateStore(), targetCount: 0);
+        var people = FactorReaderTests.People;
+        PixelImage[] tops = [.. new[] { people, [people[1], people[2], people[0]] }.Select(p => SheetImage.Create(p, 2)).Select(s => s.Crop(0, 0, s.Width, 700))];
+        FactorCheckViewModel? view = null;
+        string[] titles = [];
+        var screen = new StubScreen([tops[0], tops[0], tops[1], tops[1], tops[1], tops[1], tops[1]], i =>
+        {
+            if (i == 1)
+            {
+                Assert.Equal("ウマ娘 1", view!.Sets.Single().Title);
+                view.RestartCommand.Execute(null);
+            }
+            else if (i == 2)
+            {
+                // 捨てた後は、次に見えた画面から読み直す。
+                Assert.Empty(view!.Sets);
+            }
+            else if (i == 4)
+            {
+                titles = [.. view!.Sets.Select(s => s.Title)];
+                view.NextCommand.Execute(null);
+            }
+        });
+        view = new(planner, new(SharedMatcher.Instance), new StubLoader(null), screen, new YesDialogs());
+        Assert.False(view.RestartCommand.CanExecute(null));
+
+        await view.CaptureCommand.ExecuteAsync(null);
+        Assert.Equal(["ウマ娘 2"], titles);
+
+        // 「次のウマ娘へ」を押しても、同じウマ娘が見えている間は分けない。
+        Assert.Single(view.Sets);
+        Assert.False(view.IsReading || view.IsCapturing);
+    }
+
+    [Fact]
+    public async Task 読めないときは理由を出し名前は直せる()
+    {
+        var planner = CreatePlanner(CreateStore(), targetCount: 0);
+        planner.Condition.Course = Courses.Get("中山", Surface.Turf, 2500);
+        await planner.EvaluateAsync();
+        planner.Rows.First(r => r.Name == "右回り○").IsTarget = true;
+        await planner.Refreshing;
+
+        var view = new FactorCheckViewModel(planner, new(SharedMatcher.Instance), new StubLoader(null), new StubScreen(null), new YesDialogs());
+        await view.CaptureCommand.ExecuteAsync(null);
+        Assert.Equal("ウィンドウが無い", view.Message);
+        await view.DropCommand.ExecuteAsync(["a.png"]);
+        Assert.Contains("壊れた画像", view.Message);
+        Assert.False(view.IsReading);
+        Assert.True(view.OpenCommand.CanExecute(null));
+
+        FactorCandidate[] candidates = [.. new[] { "左回り○", "右回り○" }
+            .Select(n => new FactorCandidate(SharedMatcher.Names.Names.Single(x => x.Name == n), 0.6))];
+        var factor = new ReadFactor(FactorColor.White, 2, new(1, 1, new byte[4]), candidates);
+        Assert.False(factor.IsCertain);
+        UncertainFactor? selected = null;
+        var uncertain = new UncertainFactor(factor, "本人", null, f => selected = f);
+        Assert.Equal("左回り○", uncertain.Selected!.Name);
+        uncertain.Selected = uncertain.Names[1];
+        Assert.Same(uncertain, selected);
+        Assert.Same(factor.Key, (factor with { Stars = 3 }).Key);
     }
 
     [Fact]
@@ -192,6 +371,9 @@ public sealed class ViewModelTests : IDisposable
         Assert.Equal(ScenarioCatalog.LoadDefault().Scenarios.Count, training.Scenarios.Count);
         training.ClearPlacementCommand.Execute(null);
         Assert.False(speed.IsFriendship);
+
+        // 自動の保存が終わる前に、フォルダーを消さない。
+        await training.Saving;
     }
 
     [Fact]
@@ -1181,8 +1363,28 @@ public sealed class ViewModelTests : IDisposable
         Assert.Contains("能力", view.Message);
     }
 
+    private sealed class StubLoader(PixelImage? image) : IImageLoader
+    {
+        public PixelImage Load(string path) => image ?? throw new InvalidDataException("壊れた画像");
+    }
+
+    private sealed class StubScreen(IReadOnlyList<PixelImage>? images, Action<int>? before = null) : IGameScreen
+    {
+        public async IAsyncEnumerable<PixelImage> CaptureAsync([EnumeratorCancellation] CancellationToken cancellationToken)
+        {
+            foreach (var (index, image) in (images ?? throw new InvalidOperationException("ウィンドウが無い")).Index())
+            {
+                await Task.Yield();
+                before?.Invoke(index);
+                yield return image;
+            }
+        }
+    }
+
     private sealed class YesDialogs : IDialogService
     {
+        public IReadOnlyList<string> PickImages() => [];
+
         public bool Confirm(string message) => true;
     }
 }

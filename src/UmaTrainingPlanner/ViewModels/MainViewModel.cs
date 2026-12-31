@@ -4,8 +4,8 @@ namespace UmaTrainingPlanner.ViewModels;
 
 /// <summary>メイン画面の ViewModel。</summary>
 public sealed partial class MainViewModel(
-    PlannerViewModel planner, DeckSkillsViewModel deckSkills, TrainingViewModel training, AccelerationViewModel acceleration, BlueprintViewModel blueprint, ImageUpdateViewModel imageUpdate,
-    DataUpdateViewModel dataUpdate)
+    PlannerViewModel planner, DeckSkillsViewModel deckSkills, TrainingViewModel training, AccelerationViewModel acceleration, BlueprintViewModel blueprint,
+    FactorCheckViewModel factorCheck, ImageUpdateViewModel imageUpdate, DataUpdateViewModel dataUpdate)
     : ObservableObject
 {
     [ObservableProperty]
@@ -20,6 +20,8 @@ public sealed partial class MainViewModel(
     public AccelerationViewModel Acceleration { get; } = acceleration;
 
     public BlueprintViewModel Blueprint { get; } = blueprint;
+
+    public FactorCheckViewModel FactorCheck { get; } = factorCheck;
 
     public ImageUpdateViewModel ImageUpdate { get; } = imageUpdate;
 

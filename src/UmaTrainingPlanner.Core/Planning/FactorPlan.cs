@@ -13,6 +13,14 @@ public enum GainMetric
     Bashin,
 }
 
+/// <summary>狙うスキルの優先度。</summary>
+public enum TargetPriority
+{
+    Low,
+    Middle,
+    High,
+}
+
 /// <summary>因子周回の計画。レースの条件、本育成の編成、因子周回の編成。</summary>
 public sealed record FactorPlan
 {
@@ -74,6 +82,9 @@ public sealed record FactorPlan
 
     /// <summary>手で決めたスキル。true なら狙い、false なら除く。</summary>
     public IReadOnlyDictionary<int, bool> Overrides { get; init; } = new Dictionary<int, bool>();
+
+    /// <summary>狙うスキルの優先度。無いものは <see cref="TargetPriority.Middle"/> とする。狙わない間も残す。</summary>
+    public IReadOnlyDictionary<int, TargetPriority> Priorities { get; init; } = new Dictionary<int, TargetPriority>();
 
     /// <summary>評価の条件を作る。</summary>
     public RaceContext CreateContext(CourseCatalog courses) => new()
